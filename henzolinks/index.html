@@ -222,6 +222,14 @@
 @media (prefers-reduced-motion: reduce) { .link-card { transition: none; } .link-card:hover, .link-card:active { transform: none; } }
 .brand-icon { width: 30px; height: 30px; display: block; object-fit: contain; }
 .social-icon { width: 25px; height: 25px; filter: invert(1); }
+.intro { color:var(--text-secondary);font-size:16px;line-height:1.5;margin:18px 0 0; }
+.profile-tools { display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:22px; }
+.profile-tools[hidden] { display:none; }
+.profile-tools button { font:inherit;font-size:14px;min-height:44px;padding:10px 16px;border-radius:24px;background:var(--bg-elevated);color:var(--text);border:1px solid var(--separator);cursor:pointer; }
+.profile-tools button:hover { background:var(--card-hover); }
+.profile-tools button:focus-visible { outline:3px solid var(--focus);outline-offset:3px; }
+.share-status { font-size:14px;color:var(--text-secondary);margin:8px 0 0;min-height:20px; }
+.links { margin-top:24px; }
 </style>
   </head>
   <body>
@@ -229,28 +237,47 @@
       <section class="profile" aria-label="Perfil">
         <div class="avatar" aria-hidden="true">H</div>
         <h1>Henzo</h1>
-        <p class="handle">@renzorfx</p>
+        <p class="handle">@renzorfx</p><p class="intro">Meus projetos, minhas redes.<br>Tudo começa com uma conexão.</p>
+<div class="profile-tools" hidden id="share-tools"><button type="button" id="share-page">Compartilhar perfil</button><button type="button" id="copy-page">Copiar link</button></div><p id="share-status" role="status" class="share-status"></p>
       </section>
 
-      <div class="links"><section aria-labelledby="sites-title"><h2 id="sites-title">Sites</h2><nav class="link-group" aria-label="Sites de Henzo"><a class="link-card" href="https://ziezo.com.br/stream" target="_blank" rel="noopener noreferrer"><span class="icon-wrap" style="background:#17171a" aria-hidden="true"><img class="brand-icon" src="/henzolinks/assets/ziezo-stream.png" alt="" width="28" height="28" /></span><span class="link-text"><span class="link-title">ZIEZO STREAM</span><span class="link-sub">Cinema e entretenimento</span></span><span class="link-action">Abrir</span></a><a class="link-card" href="https://ziezo.com.br/ziezo-mkt" target="_blank" rel="noopener noreferrer"><span class="icon-wrap" style="background:#17171a" aria-hidden="true"><img class="brand-icon" src="/henzolinks/assets/ziezo-mkt.png" alt="" width="28" height="28" /></span><span class="link-text"><span class="link-title">ZIEZO MKT</span><span class="link-sub">Marketing, design e tecnologia</span></span><span class="link-action">Abrir</span></a><a class="link-card" href="https://ziezoti.com.br" target="_blank" rel="noopener noreferrer"><span class="icon-wrap" style="background:#17171a" aria-hidden="true"><img class="brand-icon" src="/henzolinks/assets/ziezo-ti.png" alt="" width="28" height="28" /></span><span class="link-text"><span class="link-title">ZIEZO T.I</span><span class="link-sub">Soluções em tecnologia</span></span><span class="link-action">Abrir</span></a></nav></section><section aria-labelledby="social-title"><h2 id="social-title">Redes sociais</h2><nav class="link-group" aria-label="Redes sociais e contato"><a class="link-card" href="https://www.instagram.com/renzorfx" target="_blank" rel="noopener noreferrer">
+      <div class="links"><section aria-labelledby="sites-title"><h2 id="sites-title">Sites</h2><nav class="link-group" aria-label="Sites de Henzo"><a class="link-card" href="https://ziezo.com.br/stream" target="_blank" rel="noopener noreferrer"><span class="icon-wrap" style="background:#17171a" aria-hidden="true"><img class="brand-icon" src="/stream/icons/icon-192.png" alt="" width="28" height="28" /></span><span class="link-text"><span class="link-title">ZIEZO STREAM</span><span class="link-sub">Cinema e entretenimento</span></span><span class="link-action">Abrir</span></a><a class="link-card" href="https://ziezo.com.br/ziezo-mkt" target="_blank" rel="noopener noreferrer"><span class="icon-wrap" style="background:#17171a" aria-hidden="true"><img class="brand-icon" src="/ziezo-mkt/favicon-ziezo.png" alt="" width="28" height="28" /></span><span class="link-text"><span class="link-title">ZIEZO MKT</span><span class="link-sub">Marketing, design e tecnologia</span></span><span class="link-action">Abrir</span></a><a class="link-card" href="https://ziezoti.com.br" target="_blank" rel="noopener noreferrer"><span class="icon-wrap" style="background:#17171a" aria-hidden="true"><img class="brand-icon" src="https://ziezoti.com.br/logo-app.png" alt="" width="28" height="28" /></span><span class="link-text"><span class="link-title">ZIEZO T.I</span><span class="link-sub">Soluções em tecnologia</span></span><span class="link-action">Abrir</span></a></nav></section><section aria-labelledby="social-title"><h2 id="social-title">Redes sociais</h2><nav class="link-group" aria-label="Redes sociais e contato"><a class="link-card" href="https://www.instagram.com/renzorfx" target="_blank" rel="noopener noreferrer">
           <span class="icon-wrap icon-wrap--instagram" style="" aria-hidden="true"><img class="brand-icon social-icon" src="/henzolinks/assets/instagram.svg" alt="" width="28" height="28" /></span>
           <span class="link-text">
             <span class="link-title">Instagram</span>
             <span class="link-sub">@renzorfx</span>
           </span>
-          <span class="chevron" aria-hidden="true">›</span>
+          <span class="link-action">Abrir</span>
         </a><a class="link-card" href="https://www.tiktok.com/@renzorfx" target="_blank" rel="noopener noreferrer"><span class="icon-wrap" style="background:#17171a" aria-hidden="true"><img class="brand-icon social-icon" src="/henzolinks/assets/tiktok.svg" alt="" width="28" height="28" /></span><span class="link-text"><span class="link-title">TikTok</span><span class="link-sub">@renzorfx</span></span><span class="link-action">Abrir</span></a><a class="link-card" href="https://wa.me/5534991952876" target="_blank" rel="noopener noreferrer">
           <span class="icon-wrap icon-wrap--whatsapp" style="" aria-hidden="true"><img class="brand-icon social-icon" src="/henzolinks/assets/whatsapp.svg" alt="" width="28" height="28" /></span>
           <span class="link-text">
             <span class="link-title">WhatsApp</span>
             <span class="link-sub">(34) 99195-2876</span>
           </span>
-          <span class="chevron" aria-hidden="true">›</span>
+          <span class="link-action">Abrir</span>
         </a></nav></section></div>
 
       <footer>
         <p>Henzo</p>
       </footer>
     </main>
-  </body>
+  <script>
+(() => {
+ const url = 'https://ziezo.com.br/henzolinks/';
+ const iconVersion = new Date().toISOString().slice(0, 10);
+ document.querySelectorAll('img.brand-icon:not(.social-icon)').forEach(icon => { const source = new URL(icon.src); source.searchParams.set('v', iconVersion); icon.src = source.href; });
+ const status = document.getElementById('share-status');
+ const copy = async () => {
+   try { await navigator.clipboard.writeText(url); status.textContent = 'Link copiado.'; }
+   catch { status.textContent = 'Copie este endereço: ' + url; }
+ };
+ document.getElementById('share-tools').hidden = false;
+ document.getElementById('copy-page').addEventListener('click', copy);
+ document.getElementById('share-page').addEventListener('click', async () => {
+   if (!navigator.share) { await copy(); return; }
+   try { await navigator.share({title: 'Henzo — Links e projetos', url}); status.textContent = 'Perfil compartilhado.'; }
+   catch (error) { if (error.name !== 'AbortError') await copy(); }
+ });
+})();
+</script></body>
 </html>
