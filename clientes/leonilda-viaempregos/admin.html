@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow" />
 <title>Painel da agência | Via Empregos</title>
 <script src="./theme.js"></script>
-<link rel="stylesheet" href="./styles.css?v=editorial" />
+<link rel="stylesheet" href="./styles.css?v=busca-triagem" />
 </head>
 <body class="agency-page ios-demo via-editorial">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -70,8 +70,9 @@
       <div class="admin-title"><div><h1 tabindex="-1">Candidaturas</h1><p class="dim">Confira o currículo e as respostas. Se aprovar, o sistema encaminha o currículo por e-mail. Nesta prévia, o envio é simulado.</p></div><button class="btn-big btn-ghost admin-simple-action" type="button" id="seed-triage">Carregar exemplo</button></div>
       <div class="card admin-filter">
        <div><label for="triage-query" class="field-label">Buscar candidato ou vaga</label><input id="triage-query" class="field" type="search" placeholder="Ex.: Limpeza"/></div>
-       <div><label for="triage-status" class="field-label">Etapa</label><select id="triage-status" class="field"><option value="">Todas as etapas</option><option value="em_analise">Recebidas</option><option value="em_revisao">A conferir</option><option value="encaminhado">Encaminhadas</option><option value="aprovado">Selecionadas pela empresa</option><option value="reprovado">Não aprovadas</option></select></div>
+       <div hidden><label for="triage-status" class="field-label">Etapa</label><select id="triage-status" class="field"><option value="">Todas as etapas</option><option value="em_analise">Recebidas</option><option value="em_revisao">A conferir</option><option value="encaminhado">Encaminhadas</option><option value="aprovado">Selecionadas pela empresa</option><option value="reprovado">Não aprovadas</option></select></div>
       </div>
+      <div class="queue-filters" role="group" aria-label="Filtrar candidaturas por etapa"><button class="queue-filter" type="button" data-queue="" aria-pressed="true">Todas <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="em_analise" aria-pressed="false">Recebidas <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="em_revisao" aria-pressed="false">A conferir <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="encaminhado" aria-pressed="false">Encaminhadas <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="aprovado" aria-pressed="false">Selecionadas <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="reprovado" aria-pressed="false">Não aprovadas <small data-queue-count>0</small></button></div>
       <p id="triage-result" class="dim" role="status"></p>
       <div class="kanban" id="kanban" aria-label="Candidaturas por etapa" tabindex="0"></div>
     </section>
@@ -120,6 +121,6 @@
    </form>
   </dialog>
 <div class="toast hidden" id="toast" role="status"></div>
-<script src="./app.js?v=editorial"></script>
+<script src="./app.js?v=busca-triagem"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 <meta name="description" content="Via Empregos, agência de recrutamento e seleção em Araxá. Explore as vagas e conheça a agência." />
 <meta name="theme-color" content="#f6f9fb" />
 <script src="../theme.js"></script>
-<link rel="stylesheet" href="../styles.css?v=editorial" />
+<link rel="stylesheet" href="../styles.css?v=busca-triagem" />
 </head>
 <body class="ios-demo via-editorial">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -37,7 +37,11 @@
       <p class="kicker">Agência de empregos · Araxá, MG</p>
       <h1>Vagas de emprego<br class="wide-only"> em Araxá e região</h1>
       <p class="hero-sub">Veja as vagas abertas, mande seu currículo e acompanhe a resposta na sua área.</p>
-      <div class="hero-actions"><a class="btn-big hero-primary" data-nav="vagas" href="../vagas/">Ver vagas</a><button class="btn-big hero-secondary" type="button" data-login>Entrar na minha conta</button></div><span class="hero-count" id="hero-count" hidden></span><p class="hero-demo">Prévia do portal. Use apenas dados de exemplo.</p>
+      <form class="home-search" action="../vagas/" method="get" aria-label="Buscar vagas no portal">
+    <div><label class="field-label" for="home-q">Cargo ou palavra-chave</label><input class="field" name="q" id="home-q" type="search" maxlength="100" placeholder="Ex.: Auxiliar de limpeza" /></div>
+    <div><label class="field-label" for="home-city">Cidade</label><select class="field" name="cidade" id="home-city"><option value="">Todas as cidades</option><option>Araxá</option><option>Patos de Minas</option><option>Serra do Salitre</option></select></div>
+    <button class="btn-big btn-primary" type="submit">Buscar vagas</button>
+  </form><div class="hero-actions"><button class="btn-big hero-secondary" type="button" data-login>Entrar na minha conta</button></div><span class="hero-count" id="hero-count" hidden></span><p class="hero-demo">Prévia do portal. Use apenas dados de exemplo.</p>
     </div>
     <aside class="local-directory" aria-labelledby="local-heading">
       <p class="kicker">Vagas por cidade</p>
@@ -306,6 +310,6 @@
 </div>
 
 <div class="toast hidden" id="toast" role="status"></div>
-<script src="../app.js?v=editorial"></script>
+<script src="../app.js?v=busca-triagem"></script>
 </body>
 </html>

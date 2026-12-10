@@ -181,6 +181,7 @@ function go(tab, {write=true, scroll=true, focus=false}={}) {
     heading?.setAttribute("tabindex","-1");heading?.focus({preventScroll:true});
   }
 }
+$(".home-search")?.setAttribute("action",new URL("vagas/",appRoot).href);
 $$("[data-nav]").forEach(b=>{
   const tab=b.dataset.nav;
   if(b.tagName==="A" && Object.hasOwn(publicPaths,tab)) b.href=new URL(publicPaths[tab],appRoot);
@@ -632,6 +633,10 @@ function updateAdminKPIs() {
 }
 $("#triage-query")?.addEventListener("input",renderKanban);
 $("#triage-status")?.addEventListener("change",renderKanban);
+$$("[data-queue]").forEach(btn=>btn.addEventListener("click",()=>{
+  $("#triage-status").value=btn.dataset.queue;
+  renderKanban();
+}));
 $("#seed-triage")?.addEventListener("click",()=>{
   if(S.applications.some(a=>a.sample&&["em_analise","em_revisao"].includes(a.status))){$("#triage-query").value="";$("#triage-status").value="em_analise";renderPanel();toast("O exemplo já está na fila.");return;}
   S.applications.unshift({id:Date.now(),jobId:"D01",jobTitle:"Auxiliar de limpeza",candidate:"Marina Exemplo",status:"em_analise",
@@ -709,6 +714,11 @@ function renderKanban() {
   const term=normalize($("#triage-query")?.value.trim()||""), stageFilter=$("#triage-status")?.value||"";
   const byName=S.applications.filter(a=>!term||normalize(`${a.candidate} ${a.jobTitle}`).includes(term));
   const shown=byName.filter(a=>!stageFilter||a.status===stageFilter);
+  document.querySelectorAll("[data-queue]").forEach(b=>{
+    const filter=b.dataset.queue;
+    b.setAttribute("aria-pressed",String(filter===stageFilter));
+    b.querySelector("[data-queue-count]").textContent=String(filter?byName.filter(a=>a.status===filter).length:byName.length);
+  });
   if($("#triage-result"))$("#triage-result").textContent=`${shown.length} ${shown.length===1?"candidatura encontrada":"candidaturas encontradas"}`;
   kb.classList.toggle("filtered",!!stageFilter);
   if (!shown.length) {
@@ -777,7 +787,10 @@ function initializePage() {
   updateNavConta();
   const route=publicTabFromPath();
   if(route==="vagas"){
-    const city=new URLSearchParams(location.search).get("cidade");
+    const params=new URLSearchParams(location.search);
+    const city=params.get("cidade");
+    const q=params.get("q");
+    if(q!==null)$("#q").value=q.slice(0,100);
     const field=$("#city");
     if(city&&Array.from(field.options).some(o=>o.value===city))field.value=city;
   }
