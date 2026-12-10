@@ -488,3 +488,40 @@ h3{line-height:1.25}
 }
 
 #forward-preview{margin:12px 0;overflow-wrap:anywhere}#forward-preview p{margin:4px 0}.admin-content .kan-card .btn-mini,.admin-dialog .btn-mini{min-height:44px}
+
+/* Paleta Via Empregos: azul vivo, laranja pontual e superfícies neutras. */
+.ios-demo{
+  --via-blue:#174fdb;--via-hover:#123eb1;--via-blue-ink:#1543b8;--via-on-blue:#fff;--via-tint:#eaf0ff;
+  --via-orange:#f78b38;--via-orange-tint:#fff0e3;--via-orange-ink:#883a12;
+  --bg:#f6f7fa;--surface:#fff;--text:#172031;--dim:#47546a;--border:#dce3ef;
+  --green-800:var(--via-blue);--green-600:var(--via-blue-ink);--green-200:#c7d6fc;--green-100:#e0e9ff;--green-50:#f1f5ff;
+  background:radial-gradient(ellipse at 86% 0%,#dce7ff 0%,transparent 39%),var(--bg);
+}
+[data-theme="dark"] .ios-demo{
+  --via-blue:#82acff;--via-hover:#a4c2ff;--via-blue-ink:#a4c2ff;--via-on-blue:#0d1a35;--via-tint:#23386a;
+  --via-orange:#ffad70;--via-orange-tint:#402b21;--via-orange-ink:#ffc49a;
+  --bg:#151821;--surface:#202531;--text:#f4f6fb;--dim:#bec7d7;--border:#3b465b;
+  --green-800:var(--via-blue);--green-600:var(--via-blue-ink);--green-200:#455a83;--green-100:#273a5f;--green-50:#263149;
+  background:radial-gradient(ellipse at 86% 0%,#25385e 0%,transparent 48%),var(--bg);
+}
+.ios-demo .brand-mark{background:linear-gradient(160deg,#316aff,#1643c5);color:white}
+.ios-demo :is(.hero h1 em,.quiz-step,.screening-details summary,.admin-stat strong),
+[data-theme="dark"] .ios-demo :is(.hero h1 em,.quiz-step,.screening-details summary,.admin-stat strong){color:var(--via-blue-ink)}
+.ios-demo .hero .dot,[data-theme="dark"] .ios-demo .hero .dot{background:var(--via-orange)}
+.ios-demo :is(.btn-primary,.btn-mini.primary,.hero-primary),
+[data-theme="dark"] .ios-demo :is(.btn-primary,.btn-mini.primary,.hero-primary){background:var(--via-blue);border-color:var(--via-blue);color:var(--via-on-blue)}
+.ios-demo :is(.btn-primary,.btn-mini.primary,.hero-primary):hover,
+[data-theme="dark"] .ios-demo :is(.btn-primary,.btn-mini.primary,.hero-primary):hover{background:var(--via-hover);border-color:var(--via-hover);color:var(--via-on-blue)}
+.ios-demo :is(.footer,.cta-band){background:#17284d;color:white}
+[data-theme="dark"] .ios-demo :is(.footer,.cta-band){background:#1b2641}
+.ios-demo .cta-band .btn-light{background:var(--via-orange);border-color:var(--via-orange);color:#351909}
+.ios-demo .cta-band .btn-light:hover{background:#ffad70;color:#351909}
+.ios-demo :is(.admin-demo-tag,.agency-demo,.plan-warning),
+[data-theme="dark"] .ios-demo :is(.admin-demo-tag,.agency-demo,.plan-warning){color:var(--via-orange-ink);background:var(--via-orange-tint);border-color:transparent}
+.ios-demo :is(.admin-menu a[aria-current],.admin-menu a:hover,.sidebar-mark,.kan-person>span),
+[data-theme="dark"] .ios-demo :is(.admin-menu a[aria-current],.admin-menu a:hover,.sidebar-mark,.kan-person>span){background:var(--via-tint);color:var(--via-blue-ink)}
+.ios-demo .job-card.selected,[data-theme="dark"] .ios-demo .job-card.selected{background:var(--via-tint);border-color:var(--via-blue)}
+.ios-demo .admin-stat:has(#stat-review){border-inline-start:4px solid var(--via-orange)}
+.ios-demo .admin-stat #stat-review,.ios-demo .admin-content .kan-col[data-stage="em_revisao"] h3{color:var(--via-orange-ink)}
+.ios-demo :focus-visible{outline-color:var(--via-blue)}
+.ios-demo :is(.cta-band,.footer) :focus-visible{outline-color:#ffad70}
