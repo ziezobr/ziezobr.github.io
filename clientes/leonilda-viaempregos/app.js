@@ -774,7 +774,14 @@ $("#admin-course-form")?.addEventListener("submit", (e) => {
 /* ---- Início ---- */
 function initializePage() {
   if ($("#view-painel")) { adminRoute(); renderPanel(); return; }
-  updateNavConta(); go(publicTabFromPath(),{write:false,scroll:false}); animateCount();
+  updateNavConta();
+  const route=publicTabFromPath();
+  if(route==="vagas"){
+    const city=new URLSearchParams(location.search).get("cidade");
+    const field=$("#city");
+    if(city&&Array.from(field.options).some(o=>o.value===city))field.value=city;
+  }
+  go(route,{write:false,scroll:false}); animateCount();
   if(location.hash){
     const target=document.getElementById(location.hash.slice(1));
     if(target)requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
