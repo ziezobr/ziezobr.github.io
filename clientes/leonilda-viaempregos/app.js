@@ -104,9 +104,9 @@ const EDU_ORDER = ["Não terminei o ensino fundamental", "Ensino fundamental com
 const STAGES = [
   { id: "em_analise", label: "Recebidas" },
   { id: "em_revisao", label: "Conferir à mão" },
-  { id: "encaminhado", label: "Enviadas à empresa" },
-  { id: "aprovado", label: "Aprovadas" },
-  { id: "reprovado", label: "Reprovadas" }
+  { id: "encaminhado", label: "Currículo encaminhado" },
+  { id: "aprovado", label: "Selecionadas pela empresa" },
+  { id: "reprovado", label: "Não aprovadas" }
 ];
 const STAGE_LABEL = Object.fromEntries(STAGES.map((s) => [s.id, s.label]));
 STAGE_LABEL.bloqueado = "Não seguiu (sem o perfil da vaga)";
@@ -605,27 +605,40 @@ function updateAdminKPIs() {
 $("#triage-query")?.addEventListener("input",renderKanban);
 $("#triage-status")?.addEventListener("change",renderKanban);
 $("#seed-triage")?.addEventListener("click",()=>{
-  if(S.applications.some(a=>a.sample)){toast("O exemplo já está no painel.");return;}
-  S.applications.unshift({id:Date.now(),jobId:"D01",jobTitle:"Auxiliar de limpeza",candidate:"Marina Exemplo",status:"em_revisao",
+  if(S.applications.some(a=>a.sample&&["em_analise","em_revisao"].includes(a.status))){$("#triage-query").value="";$("#triage-status").value="em_analise";renderPanel();toast("O exemplo já está na fila.");return;}
+  S.applications.unshift({id:Date.now(),jobId:"D01",jobTitle:"Auxiliar de limpeza",candidate:"Marina Exemplo",status:"em_analise",
     screening:"Exemplo para conferir conhecimento e disponibilidade.",sample:true,demoResume:"Curriculo-de-exemplo.pdf",
     resumeSummary:{jobSought:"Serviços gerais",education:"Ensino fundamental completo"},
     questionAnswers:[{label:"Qual horário você prefere?",value:"Manhã"},{label:"Pode começar nas próximas duas semanas?",value:"Sim"}],createdAt:Date.now()});
-  save();$("#triage-query").value="";$("#triage-status").value="em_revisao";renderPanel();
+  save();$("#triage-query").value="";$("#triage-status").value="";renderPanel();
   toast("Candidatura fictícia adicionada à fila.");
 });
 let pendingDecision=null;
+const demoEmployerEmail = "recrutamento@empresa-exemplo.test";
+const waitingForDecision = app => ["em_analise","em_revisao"].includes(app.status);
 $("#decision-cancel")?.addEventListener("click",()=>$("#decision-dialog").close());
 $("#decision-dialog")?.addEventListener("close",()=>{pendingDecision=null;});
 $("#decision-form")?.addEventListener("submit",e=>{
-  e.preventDefault();if(!pendingDecision)return;
-  const {app,stage}=pendingDecision;app.adminNote=$("#decision-note").value.trim();
-  $("#decision-dialog").close();setStage(app,stage);
+  e.preventDefault();
+  if(!pendingDecision)return;
+  const {id, stage, previousStatus}=pendingDecision;
+  pendingDecision=null;
+  $("#decision-dialog").close();
+  const app=S.applications.find(a=>String(a.id)===id);
+  if(!app||app.status!==previousStatus){toast("A candidatura mudou. Confira a etapa antes de decidir.");renderPanel();return;}
+  if(stage==="encaminhado"){
+    if(!waitingForDecision(app)||app.forwarding)return;
+    app.forwarding={outcome:"simulado",to:demoEmployerEmail,subject:"Currículo para: "+app.jobTitle,file:app.demoResume||"Currículo de exemplo do perfil",date:Date.now()};
+  }
+  app.adminNote=$("#decision-note").value.trim();
+  setStage(app,stage);
 });
 function setStage(app, stage) {
   app.status=stage;
-  if (!app.sample && stage==="aprovado") notify("Você foi aprovado(a)!",`Boa notícia: você foi aprovado(a) na vaga ${app.jobTitle}.`);
+  if (!app.sample && stage==="encaminhado") notify("Currículo encaminhado", `Em uma operação real, o currículo para a vaga ${app.jobTitle} seria enviado à empresa nesta etapa. Nesta prévia nenhum e-mail foi enviado.`);
+  if (!app.sample && stage==="aprovado") notify("Você foi selecionado(a)!",`A empresa selecionou você para a vaga ${app.jobTitle} nesta demonstração.`);
   if (!app.sample && stage==="reprovado") notify(`Resposta da vaga ${app.jobTitle}`,"Desta vez sua candidatura não foi aprovada. Você pode tentar outras vagas com o mesmo currículo.");
-  save();renderPanel();toast(stage==="encaminhado"?"Candidatura encaminhada.":"Decisão de teste registrada.");
+  save();$("#triage-status").value=stage;renderPanel();toast(stage==="encaminhado"?"Envio simulado. Nenhum e-mail real foi enviado.":"Decisão de teste registrada.");
 }
 
 function renderPanel() {
@@ -688,9 +701,9 @@ function renderKanban() {
       </details>` : ""}
       ${a.screening ? `<p class="dim">${esc(a.screening)}</p>` : ""}
       ${a.adminNote ? `<p class="admin-note"><strong>Nota interna:</strong> ${esc(a.adminNote)}</p>` : ""}
-      ${st.id === "em_analise" || st.id === "em_revisao" ? `<button class="btn-mini primary" type="button" data-move="${a.id}|encaminhado">Enviar à empresa</button>` : ""}
-      ${st.id === "encaminhado" ? `<button class="btn-mini primary" type="button" data-move="${a.id}|aprovado">Aprovado</button><button class="btn-mini danger" type="button" data-move="${a.id}|reprovado">Não aprovado</button>` : ""}
-      ${st.id === "em_revisao" ? `<button class="btn-mini danger" type="button" data-move="${a.id}|reprovado">Não aprovado</button>` : ""}
+      ${a.forwarding?.outcome==="simulado" ? `<details class="screening-details"><summary>E-mail simulado · ${fmtDate(a.forwarding.date)}</summary><p><strong>Para:</strong> ${esc(a.forwarding.to)}<br><strong>Assunto:</strong> ${esc(a.forwarding.subject)}<br><strong>Currículo:</strong> ${esc(a.forwarding.file)}</p><p class="dim">Nenhum e-mail real foi enviado.</p></details>` : ""}
+      ${waitingForDecision(a) ? `<button class="btn-mini primary" type="button" data-move="${a.id}|encaminhado">Aprovar e enviar currículo</button><button class="btn-mini danger" type="button" data-move="${a.id}|reprovado">Não encaminhar</button>` : ""}
+      ${st.id === "encaminhado" ? `<button class="btn-mini primary" type="button" data-move="${a.id}|aprovado">Empresa selecionou</button><button class="btn-mini danger" type="button" data-move="${a.id}|reprovado">Empresa não selecionou</button>` : ""}
       </div>`).join("") || `<p class="dim">—</p>`}</div>`;
   }).join("") + (() => {
     const blocked = shown.filter((a) => a.status === "bloqueado");
@@ -699,14 +712,18 @@ function renderKanban() {
   $$("[data-move]", kb).forEach((b) => b.addEventListener("click", () => {
     const [id, stage] = b.dataset.move.split("|");
     const app = S.applications.find((a) => String(a.id) === id); if (!app) return;
-    if (stage==="aprovado"||stage==="reprovado") {
-      pendingDecision={app,stage};
-      $("#decision-title").textContent=stage==="aprovado"?"Aprovar candidatura":"Reprovar candidatura";
-      $("#decision-caption").textContent=`${app.candidate} · ${app.jobTitle}`;
-      $("#decision-note").value=app.adminNote||"";
-      $("#decision-save").classList.toggle("decision-danger",stage==="reprovado");
-      $("#decision-dialog").showModal();
-    } else setStage(app,stage);
+    const forward=stage==="encaminhado";
+    pendingDecision={id,stage,previousStatus:app.status};
+    $("#decision-title").textContent=forward?"Aprovar e enviar currículo":stage==="aprovado"?"Registrar seleção pela empresa":waitingForDecision(app)?"Não encaminhar currículo":"Registrar que a empresa não selecionou";
+    $("#decision-caption").textContent=`${app.candidate} · ${app.jobTitle}`;
+    $("#decision-note").value=app.adminNote||"";
+    $("#forward-preview").hidden=!forward;
+    $("#forward-to").textContent=demoEmployerEmail;
+    $("#forward-subject").textContent="Currículo para: "+app.jobTitle;
+    $("#forward-file").textContent=app.demoResume||"Currículo de exemplo do perfil";
+    $("#decision-save").textContent=forward?"Confirmar envio de teste":"Confirmar decisão";
+    $("#decision-save").classList.toggle("decision-danger",stage==="reprovado");
+    $("#decision-dialog").showModal();
   }));
 }
 $("#admin-job-form")?.addEventListener("submit", (e) => {
