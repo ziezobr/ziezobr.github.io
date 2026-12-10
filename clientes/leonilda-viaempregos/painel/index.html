@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#eef5ff" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Painel da agência | Via Empregos</title>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../styles.css?v=ios26" />
+</head>
+<body class="agency-page ios-demo">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="header">
+  <div class="wrap header-inner">
+  <a class="brand" href="../index.html" aria-label="Via Empregos, voltar ao site de vagas">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Via Empregos</strong><small id="brand-sub">Painel da agência</small></span>
+  </a>
+  <div class="agency-top-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Ativar modo escuro" title="Alternar tema"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3a8 8 0 0 1-11.3-11A8.5 8.5 0 1 0 20 15.3Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><span class="theme-caption">Escuro</span></button><a class="agency-back" href="../index.html">Voltar ao site</a></div>
+  </div>
+</header>
+<main id="conteudo">
+<!-- ================= PAINEL DA AGÊNCIA ================= -->
+<section id="view-painel" class="view agency-view">
+  <div class="wrap admin-shell">
+   <aside class="admin-sidebar">
+    <div class="sidebar-heading"><span class="sidebar-mark brand-emblem" aria-hidden="true"></span><div><strong>Área da agência</strong><small>Via Empregos</small></div></div>
+    <nav aria-label="Menu da agência" class="admin-menu"><a href="#visao-geral" data-admin-tab="visao-geral"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Hoje</span></a><a href="#vagas" data-admin-tab="vagas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Vagas</span></a><a href="#candidaturas" data-admin-tab="candidaturas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 21c0-4.3 3.3-7 7.5-7s7.5 2.7 7.5 7"/></svg><span>Candidaturas</span></a><a href="#planos" data-admin-tab="planos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Planos e regras</span></a><a href="#cursos" data-admin-tab="cursos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5-9-5Zm4 3v5c3 3 7 3 10 0v-5"/></svg><span>Cursos</span></a></nav>
+    <p class="sidebar-note">Demonstração<br>Sem dados reais</p>
+   </aside>
+   <div class="admin-content">
+    <div class="admin-bar"><span>PAINEL DA AGÊNCIA</span><span class="admin-demo-tag">Demonstração</span></div>
+    <section data-admin-panel="visao-geral">
+      <div class="admin-title"><div><p class="kicker">Visão geral</p><h1 tabindex="-1">Hoje na agência</h1><p class="dim">Confira as candidaturas e as vagas que estão esperando sua decisão.</p></div><a class="btn-big btn-primary admin-simple-action" href="#nova-vaga">Cadastrar vaga</a></div>
+      <div class="admin-stats"><a class="admin-stat" href="#vagas"><span>Vagas no site</span><strong id="stat-open">0</strong><small>Abrir quadro de vagas</small></a><a class="admin-stat" href="#vagas"><span>Vagas para aprovar</span><strong id="stat-pending">0</strong><small>Enviadas por empresas</small></a><a class="admin-stat" href="#candidaturas"><span>Candidaturas na fila</span><strong id="stat-review">0</strong><small>Recebidas e em conferência</small></a><a class="admin-stat" href="#candidaturas"><span>Decisões registradas</span><strong id="stat-completed">0</strong><small>Aprovadas e reprovadas</small></a></div>
+      <section class="card admin-agenda"><h2>Precisa de atenção</h2><div id="panel-priorities" class="cards-3"></div><div class="row-gap admin-fast"><a class="btn-mini primary" href="#candidaturas">Analisar candidaturas</a><a class="btn-mini" href="#vagas-empresas">Ver pedidos de vagas</a></div></section>
+    </section>
+    <section data-admin-panel="vagas" hidden>
+      <div class="admin-title"><div><p class="kicker">Vagas</p><h1 tabindex="-1">Gestão de vagas</h1><p class="dim">Confira os pedidos das empresas e publique vagas de teste.</p></div></div>
+      <div class="admin-two"><section class="card"><h2 id="vagas-empresas">Vagas para aprovar</h2><div id="panel-pending"></div></section>
+      <section class="card"><h2 id="nova-vaga">Cadastrar vaga</h2><form id="admin-job-form">
+          <label class="field-label" for="aj-title">Nome da vaga</label>
+          <input class="field" id="aj-title" required placeholder="Ex.: Auxiliar de limpeza" />
+          <label class="field-label" for="aj-company">Empresa</label>
+          <input class="field" id="aj-company" required placeholder="Ex.: Empresa parceira" />
+          <div class="grid-2">
+            <div><label class="field-label" for="aj-city">Cidade</label><input class="field" id="aj-city" required placeholder="Araxá" /></div>
+            <div><label class="field-label" for="aj-salary">Salário</label><input class="field" id="aj-salary" placeholder="Ex.: R$ 1.900,00 ou A combinar" /></div>
+          </div>
+          <label class="field-label" for="aj-edu">Estudo mínimo pedido na vaga (opcional)</label>
+          <select class="field" id="aj-edu">
+            <option value="">Nenhuma</option>
+            <option>Ensino fundamental completo</option>
+            <option>Ensino médio completo</option>
+            <option>Curso técnico</option>
+            <option>Ensino superior completo</option>
+          </select>
+          <label class="field-label" for="aj-exp">Quantos meses de experiência a vaga pede? (opcional)</label>
+          <input class="field" id="aj-exp" type="number" min="0" placeholder="Ex.: 12" />
+          <label class="field-label" for="aj-question">Pergunta sobre o trabalho (opcional)</label>
+          <input class="field" id="aj-question" placeholder="Ex.: Conte como você fazia esse trabalho antes" />
+          <label class="field-label" for="aj-proof">O que precisa comprovar? (opcional)</label>
+          <input class="field" id="aj-proof" placeholder="Ex.: Foto do diploma ou do certificado" />
+          <button class="btn-big btn-primary" type="submit">Publicar vaga</button>
+          <p class="ok-msg hidden" id="admin-job-ok">✓ Vaga publicada! Quem tem esse perfil salvo recebeu o aviso.</p>
+        </form></section></div>
+    </section>
+    <section data-admin-panel="candidaturas" hidden>
+      <div class="admin-title"><div><p class="kicker">Triagem</p><h1 tabindex="-1">Candidaturas</h1><p class="dim">Confira o currículo e as respostas. Se aprovar, o sistema encaminha o currículo por e-mail. Nesta prévia, o envio é simulado.</p></div><button class="btn-big btn-ghost admin-simple-action" type="button" id="seed-triage">Carregar exemplo</button></div>
+      <div class="card admin-filter">
+       <div><label for="triage-query" class="field-label">Buscar candidato ou vaga</label><input id="triage-query" class="field" type="search" placeholder="Ex.: Limpeza"/></div>
+       <div><label for="triage-status" class="field-label">Etapa</label><select id="triage-status" class="field"><option value="">Todas as etapas</option><option value="em_analise">Recebidas</option><option value="em_revisao">A conferir</option><option value="encaminhado">Encaminhadas</option><option value="aprovado">Selecionadas pela empresa</option><option value="reprovado">Não aprovadas</option></select></div>
+      </div>
+      <p id="triage-result" class="dim" role="status"></p>
+      <div class="kanban" id="kanban" aria-label="Candidaturas por etapa" tabindex="0"></div>
+    </section>
+    <section data-admin-panel="planos" hidden>
+      <div class="admin-title"><div><p class="kicker">Configurações</p><h1 tabindex="-1">Planos e regras</h1><p class="dim">Veja os acessos e teste as regras de fidelidade e indicação.</p></div></div>
+      <div class="admin-two"><section class="card"><h2>Planos</h2><div id="panel-plans"></div></section><section class="card"><h2>Descontos</h2><form id="rules-form" class="mt">
+          <p class="dim">Descontos de fidelidade e de indicação. Começam em 0% — a agência define os valores.</p>
+          <div class="grid-2">
+            <div><label class="field-label" for="rule-loyalty">Fidelidade (%)</label><input class="field" id="rule-loyalty" type="number" min="0" max="90" /></div>
+            <div><label class="field-label" for="rule-veteran">Cliente desde 2020 (%)</label><input class="field" id="rule-veteran" type="number" min="0" max="90" /></div>
+            <div><label class="field-label" for="rule-ref">Quem indica ganha (%)</label><input class="field" id="rule-ref" type="number" min="0" max="90" /></div>
+            <div><label class="field-label" for="rule-bonus">Quem entra indicado ganha (%)</label><input class="field" id="rule-bonus" type="number" min="0" max="90" /></div>
+          </div>
+          <button class="btn-big btn-primary" type="submit">Salvar regras</button>
+          <p class="ok-msg hidden" id="rules-ok">✓ Regras salvas!</p>
+        </form></section></div>
+    </section>
+    <section data-admin-panel="cursos" hidden>
+      <div class="admin-title"><div><p class="kicker">Cursos</p><h1 tabindex="-1">Gestão de cursos</h1><p class="dim">Cadastre turmas para a demonstração.</p></div></div>
+      <div class="admin-two"><section class="card"><h2>Cadastrar curso</h2><form id="admin-course-form">
+          <label class="field-label" for="ac-title">Nome do curso</label>
+          <input class="field" id="ac-title" required placeholder="Ex.: Atendimento ao cliente" />
+          <label class="field-label" for="ac-mode">Como é</label>
+          <input class="field" id="ac-mode" placeholder="Ex.: Presencial em Araxá" />
+          <label class="field-label" for="ac-price">Valor</label>
+          <input class="field" id="ac-price" placeholder="Ex.: Consulte" />
+          <button class="btn-big btn-primary" type="submit">Publicar curso</button>
+          <p class="ok-msg hidden" id="admin-course-ok">✓ Curso publicado na aba Cursos!</p>
+        </form></section><section class="card"><h2>Cursos no site</h2><div id="panel-course-list"></div></section></div>
+    </section>
+   </div>
+  </div>
+</section>
+</main>
+<footer class="footer"><div class="wrap"><p>Via Empregos · Painel de teste. As alterações só ficam neste navegador.</p></div></footer>
+<dialog class="admin-dialog" id="decision-dialog" aria-labelledby="decision-title">
+   <form id="decision-form"><h2 id="decision-title">Confirmar decisão</h2><p id="decision-caption" class="dim"></p>
+    <div class="app-row" id="forward-preview" hidden>
+      <p><strong>Para:</strong> <span id="forward-to"></span></p>
+      <p><strong>Assunto:</strong> <span id="forward-subject"></span></p>
+      <p><strong>Currículo:</strong> <span id="forward-file"></span></p>
+      <p class="dim">Este é um teste. Nenhum e-mail ou arquivo será enviado de verdade.</p>
+    </div>
+    <label for="decision-note" class="field-label">Observação interna (opcional)</label><textarea class="field" id="decision-note" rows="3" maxlength="500"></textarea>
+    <div class="row-gap"><button class="btn-mini primary" type="submit" id="decision-save">Confirmar</button><button class="btn-mini" type="button" id="decision-cancel">Voltar</button></div>
+   </form>
+  </dialog>
+<div class="toast hidden" id="toast" role="status"></div>
+<script src="../app.js?v=ios26"></script>
+</body>
+</html>

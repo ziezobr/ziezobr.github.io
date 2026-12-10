@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Cursos | Via Empregos</title>
+<meta name="description" content="Via Empregos, agência de recrutamento e seleção em Araxá. Explore as vagas e conheça a agência." />
+<meta name="theme-color" content="#f6f9fb" />
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../styles.css?v=ios26" />
+</head>
+<body class="ios-demo">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="header" id="topo">
+ <div class="header-inner wrap">
+  <a class="brand" href="../" data-nav="inicio" aria-label="Via Empregos, início">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Via Empregos</strong><small id="brand-sub">Recrutamento e seleção</small></span>
+  </a>
+  <nav class="nav-desktop" aria-label="Principal">
+    <button type="button" class="nav-btn" data-nav="vagas">Vagas</button>
+    <button type="button" class="nav-btn" data-nav="cursos">Cursos</button>
+    <button type="button" class="nav-btn" data-nav="empresa">Empresas</button>
+  </nav>
+  <div class="header-actions">
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ativar modo escuro" title="Alternar tema"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3a8 8 0 0 1-11.3-11A8.5 8.5 0 1 0 20 15.3Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><span class="theme-caption">Escuro</span></button>
+    <button type="button" class="nav-btn account-link" data-nav="conta" id="nav-conta">Entrar</button>
+  </div>
+ </div>
+</header>
+<main id="conteudo">
+<section id="view-inicio" class="view hidden">
+ <div class="hero-shell">
+  <div class="hero wrap">
+    <div class="hero-text">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span> Araxá, Minas Gerais</p>
+      <h1>Encontre seu <em>próximo emprego.</em></h1>
+      <p class="hero-sub">Escolha a cidade, veja as vagas e acompanhe sua candidatura num só lugar.</p>
+      <div class="hero-actions"><a class="btn-big hero-primary" data-nav="vagas" href="../vagas/">Ver vagas</a><button class="btn-big hero-secondary" type="button" data-login>Já tenho cadastro</button></div><span class="hero-count" id="hero-count"></span><p class="hero-demo"><strong>Demonstração para a agência.</strong> Tudo é de teste. Não use dados pessoais.</p>
+    </div>
+    <figure class="hero-img">
+      <img src="../assets/hero.webp" alt="Candidato e recrutadora conversam durante uma entrevista" width="970" height="546" fetchpriority="high" />
+      <figcaption><span>RECRUTAMENTO E SELEÇÃO</span><span>Araxá e região</span></figcaption>
+    </figure>
+  </div>
+ </div>
+<section class="wrap route-intro" aria-labelledby="route-title"><p class="kicker">Acesso rápido</p><h2 id="route-title">O que você quer fazer?</h2><div class="route-deck"><a class="route-tile" data-nav="vagas" href="../vagas/"><span class="route-number" aria-hidden="true">1</span><span><strong>Buscar vagas</strong><small>Veja as oportunidades na sua cidade.</small></span><span aria-hidden="true">›</span></a><a class="route-tile" data-nav="conta" href="../minha-area/"><span class="route-number" aria-hidden="true">2</span><span><strong>Minha área</strong><small>Cuide do seu currículo e acompanhe suas vagas.</small></span><span aria-hidden="true">›</span></a><a class="route-tile" data-nav="empresa" href="../empresa/"><span class="route-number" aria-hidden="true">3</span><span><strong>Sou empresa</strong><small>Envie uma vaga para a agência conferir.</small></span><span aria-hidden="true">›</span></a></div></section>
+ <section class="wrap steps">
+    <p class="kicker">Para candidatos</p>
+    <h2>Como mandar seu currículo</h2>
+    <div class="cards-3">
+      <article class="card"><span class="step-no">01</span><h3>Escolha uma vaga</h3><p>Veja o salário e o que a empresa pede.</p></article>
+      <article class="card"><span class="step-no">02</span><h3>Entre e salve seu currículo</h3><p>Entre com sua conta. Preencha uma vez e mude quando precisar.</p></article>
+      <article class="card"><span class="step-no">03</span><h3>Toque em “Me candidatar”</h3><p>Depois, veja a resposta em “Minhas vagas”. Se precisar, o site mostra como pagar ou renovar.</p></article>
+    </div>
+ </section>
+
+  <section class="wrap steps"><p class="kicker">Sobre a agência</p><h2>Gente de perto, oportunidades de verdade</h2><div class="card"><p>A Via Empregos atua com recrutamento em Araxá e região. Este projeto simplifica a busca, o envio de currículo e a resposta para quem se candidata.</p></div></section>
+</section>
+
+<section id="view-vagas" class="view hidden"><div class="wrap route-page-title"><p class="kicker">Para candidatos</p><h1>Encontre vagas perto de você</h1><p class="dim">Busque pelo nome do trabalho ou escolha uma cidade.</p></div>
+ <div class="wrap directory" id="oportunidades">
+  <form class="search-card" id="search-form">
+    <div><label class="field-label" for="q">Qual trabalho você procura?</label><input class="field" id="q" type="search" placeholder="Ex.: vendedor, auxiliar ou cozinha" autocomplete="off" /></div>
+    <div><label class="field-label" for="city">Cidade</label><select class="field" id="city"><option value="">Todas as cidades</option><option>Araxá</option><option>Patos de Minas</option><option>Serra do Salitre</option></select></div>
+    <button class="btn-big btn-primary" type="submit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.6" cy="10.6" r="5.4"/><path d="m15 15 4 4"/></svg>Buscar vagas</button>
+  </form>
+  <div class="directory-heading">
+    <div><p class="kicker">Vagas</p><h2>Vagas abertas</h2><p class="result-count" id="results-count" role="status"></p></div>
+    <div class="filter-row">
+      <label class="field-label" for="area">Área</label>
+      <select class="field field-inline" id="area">
+        <option value="">Todas as áreas</option><option>Alimentação</option><option>Comércio</option><option>Financeiro</option><option>Indústria</option><option>Segurança do trabalho</option><option>Serviços gerais</option>
+      </select>
+    </div>
+  </div>
+  <div class="job-board" id="job-board">
+    <div class="job-list-pane">
+      <section class="jobs" id="jobs-list" aria-label="Lista de vagas"></section>
+      <button class="btn-big btn-ghost" type="button" id="more-jobs" hidden>Mostrar mais vagas</button>
+    </div>
+    <aside class="job-detail" id="job-detail" aria-label="Detalhes da vaga"></aside>
+  </div>
+  <div class="empty hidden" id="jobs-empty"><strong>Nenhuma vaga encontrada</strong><p>Tente outro trabalho ou escolha outra cidade.</p><button class="btn-mini" type="button" id="clear-filters">Limpar filtros</button></div>
+ </div>
+
+</section>
+<section id="view-empresa" class="view hidden"><div class="wrap route-page-title"><p class="kicker">Para empresas</p><h1>Encontre pessoas para a sua equipe</h1><p class="dim">Você informa a vaga. A Via Empregos confere o anúncio e ajuda a encontrar candidatos.</p></div>
+  <section class="wrap reveal">
+    <div class="cta-band" id="para-empresas">
+      <div>
+        <h2>Precisa contratar?</h2>
+        <p>Envie sua vaga sem custo. A agência confere e publica para você.</p>
+      </div>
+      <button class="btn-big btn-light" type="button" id="btn-empresa">Enviar uma vaga</button>
+    </div>
+    <form class="card hidden" id="company-form" aria-label="Enviar vaga da empresa">
+      <h3>Enviar uma vaga (de graça)</h3>
+      <p class="dim">A Leonilda confere e aprova antes de publicar. Nada aparece no site antes da aprovação dela.</p>
+      <label class="field-label" for="emp-title">Nome da vaga</label>
+      <input class="field" id="emp-title" required placeholder="Ex.: Auxiliar de limpeza" />
+      <label class="field-label" for="emp-company">Nome da empresa</label>
+      <input class="field" id="emp-company" required placeholder="Ex.: Padaria do Bairro" />
+      <label class="field-label" for="emp-city">Cidade</label>
+      <input class="field" id="emp-city" required placeholder="Ex.: Araxá" />
+      <label class="field-label" for="emp-contact">Contato fictício para teste</label>
+      <input class="field" id="emp-contact" required value="empresa@example.test" />
+      <label class="field-label" for="emp-desc">Conte um pouco da vaga</label>
+      <textarea class="field" id="emp-desc" rows="3" placeholder="Horário, salário, o que a pessoa vai fazer…"></textarea>
+      <button class="btn-big btn-primary" type="submit">Enviar para a agência conferir</button>
+      <p class="ok-msg hidden" id="company-ok">✓ Recebido! A agência vai conferir sua vaga e publicar se estiver tudo certo.</p>
+    </form>
+  </section>
+
+</section>
+<!-- ================= CURSOS ================= -->
+<section id="view-cursos" class="view">
+  <div class="wrap narrow">
+    <p class="kicker">Cursos</p>
+    <h1>Aprenda uma profissão nova</h1>
+    <p class="dim">Curso ajuda você a conseguir vagas melhores. Toque em “Quero saber” e a agência te avisa das turmas e dos valores.</p>
+    <div id="courses-list" class="cards-1"></div>
+    <p class="empty" id="courses-empty">Ainda não tem curso aberto agora. Quando a agência abrir uma turma, ela aparece aqui. Deixe seu interesse na sua conta para ser avisado.</p>
+  </div>
+</section>
+
+<!-- ================= CONTA / CURRÍCULO ================= -->
+<section id="view-conta" class="view hidden">
+  <div class="wrap narrow">
+    <p class="kicker">Para candidatos</p>
+    <h1 id="conta-title">Minha área</h1>
+    <div id="conta-locked" class="card">
+      <p>Entre para ver seu currículo, seu plano e as vagas que você pediu.</p>
+      <button class="btn-big btn-primary" type="button" data-login>Entrar agora</button>
+    </div>
+    <div id="conta-main" class="hidden"><nav class="account-jumps" aria-label="Atalhos da minha área"><a href="#my-apps-heading">Minhas vagas</a><a href="#resume-heading">Meu currículo</a><a href="#plan-card">Meu plano</a><a href="#my-notifs-heading">Meus avisos</a></nav>
+      <div class="card" id="plan-card"></div>
+      <div class="card">
+        <h2 id="resume-heading">Meu currículo</h2>
+        <p class="dim">Comece pelo trabalho que procura e o que você estudou. Pode mudar tudo depois.</p>
+        <form id="resume-form">
+          <label class="field-label" for="r-headline">Trabalho que você procura</label>
+          <input class="field" id="r-headline" required placeholder="Ex.: Auxiliar de cozinha" />
+          
+          <label class="field-label" for="r-edu">Até onde você estudou?</label>
+          <select class="field" id="r-edu" required>
+            <option value="">Escolha…</option>
+            <option>Não terminei o ensino fundamental</option>
+            <option>Ensino fundamental completo</option>
+            <option>Ensino médio incompleto</option>
+            <option>Ensino médio completo</option>
+            <option>Curso técnico</option>
+            <option>Ensino superior incompleto</option>
+            <option>Ensino superior completo</option>
+          </select>
+          <details class="resume-extra" id="resume-extra"><summary>Adicionar experiência, cursos ou arquivo</summary><div class="resume-extra-body"><label class="field-label" for="r-summary">Conte um pouco de você (opcional)</label><textarea class="field" id="r-summary" rows="2" placeholder="Ex.: Posso trabalhar de manhã"></textarea><label class="field-label" for="r-edu-detail">Onde estudou? (escola, curso ou faculdade)</label>
+          <input class="field" id="r-edu-detail" placeholder="Ex.: Escola Estadual — ensino médio" />
+          <fieldset class="subbox">
+            <legend>Seu trabalho mais recente</legend>
+            <label class="field-label" for="r-role">O que você fazia</label>
+            <input class="field" id="r-role" placeholder="Ex.: Soldador" />
+            <label class="field-label" for="r-company">Nome da empresa</label>
+            <input class="field" id="r-company" placeholder="Ex.: Oficina do Zé" />
+            <div class="grid-2">
+              <div><label class="field-label" for="r-start">Comecei em (mês/ano)</label><input class="field" id="r-start" type="month" /></div>
+              <div><label class="field-label" for="r-end">Saí em (mês/ano)</label><input class="field" id="r-end" type="month" /></div>
+            </div>
+            <label class="check"><input type="checkbox" id="r-current" /> Ainda trabalho lá</label>
+            <p class="hint" id="exp-months"></p>
+          </fieldset>
+          <label class="field-label" for="r-skills">O que você sabe fazer</label>
+          <input class="field" id="r-skills" placeholder="Ex.: solda, atendimento, caixa, dirigir" />
+          <label class="field-label" for="r-courses">Cursos que você já fez</label>
+          <input class="field" id="r-courses" placeholder="Ex.: Informática básica, NR-35" />
+          <label class="field-label" for="upload-box">Currículo de teste</label>
+          <div class="upload"><button class="btn-mini" type="button" id="upload-box">Usar currículo fictício</button><p class="hint">A demonstração usa um currículo inventado e não lê arquivos do seu aparelho.</p>
+            
+            <div class="progress hidden" id="upload-progress"><span></span></div>
+            <p class="ok-msg hidden" id="upload-ok"></p>
+          </div>
+          </div></details>
+          <button class="btn-big btn-primary" type="submit">Salvar meu currículo</button>
+          <button class="btn-big btn-ghost hidden" type="button" id="resume-continue">Voltar para a vaga</button>
+          <p class="ok-msg hidden" id="resume-ok">✓ Currículo salvo!</p>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Quero receber avisos</h2><p class="dim">Diga qual trabalho procura. Nesta prévia, os avisos só aparecem em “Meus avisos”.</p>
+        <form id="alerts-form">
+          <label class="field-label" for="a-role">Trabalho que eu quero</label>
+          <input class="field" id="a-role" placeholder="Ex.: vendedor" />
+          <label class="field-label" for="a-city">Cidade que eu quero</label>
+          <input class="field" id="a-city" placeholder="Ex.: Araxá" />
+          <label class="check"><input type="checkbox" id="a-wa" checked /> Avisar no WhatsApp</label>
+          <label class="check"><input type="checkbox" id="a-email" checked /> Avisar no e-mail</label>
+          <button class="btn-big btn-primary" type="submit">Salvar avisos</button>
+          <p class="ok-msg hidden" id="alerts-ok">✓ Avisos salvos!</p>
+        </form>
+      </div>
+      <div class="card"><h2 id="my-apps-heading">Minhas vagas</h2><div id="my-apps"></div></div>
+      <div class="card"><h2 id="my-notifs-heading">Meus avisos</h2><div id="my-notifs"></div></div>
+      <div class="card">
+        <h2>Opções de teste</h2>
+        <p class="dim">Botão de demonstração: simula o plano vencido para você ver como o site bloqueia a candidatura e pede a renovação.</p>
+        <div class="row-gap">
+          <button class="btn-big btn-ghost" type="button" id="btn-expire">Simular plano vencido (demonstração)</button>
+          <button class="btn-big btn-ghost" type="button" id="btn-logout">Sair da conta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+ <div class="wrap footer-inner">
+  <div><span class="brand-lockup" role="img" aria-label="Via Empregos.com"></span><p>Recrutamento e seleção · Araxá/MG</p></div>
+  <div><a class="agency-preview-link" href="../painel/">Painel demonstrativo da agência</a></div>
+  <p class="demo-note">Demonstração da ZIEZO. Dados fictícios, sem cobranças, uploads ou mensagens reais.</p>
+ </div>
+</footer>
+<nav class="nav-mobile" aria-label="Principal no celular">
+  <button type="button" data-nav="vagas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Vagas</button>
+  <button type="button" data-nav="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3zM9 21v-7h6v7"/></svg>Início</button>
+  <button type="button" data-nav="conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-6 8-6s8 2 8 6"/></svg>Minha área</button>
+  <button type="button" data-nav="empresa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7h8v14M13 21V3h6v18M8 10h2m-2 4h2m5-7h2m-2 4h2"/></svg>Empresas</button>
+</nav>
+
+<!-- Modal: entrar -->
+<div class="modal-bg hidden" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="login-title">
+  <div class="modal">
+    <button class="modal-x" type="button" data-close aria-label="Fechar">×</button>
+    <h2 id="login-title">Entrar na minha conta</h2>
+    <p class="dim">Já tem cadastro? Use a mesma conta para encontrar seu plano e seu currículo.</p>
+    <div id="login-providers">
+      <button class="btn-big btn-social" type="button" data-provider="google">Simular Google</button>
+      <button class="btn-big btn-social" type="button" data-provider="facebook">Simular Facebook</button>
+      <button class="btn-big btn-social" type="button" data-provider="linkedin">Simular LinkedIn</button>
+    </div>
+    <p class="center dim">— ou com seu e-mail —</p>
+    <form id="login-form">
+      <label class="field-label" for="l-name">Nome fictício</label>
+      <input class="field" id="l-name" required placeholder="Ex.: Maria Teste" />
+      <label class="field-label" for="l-email">E-mail fictício</label>
+      <input class="field" id="l-email" type="email" required placeholder="Ex.: maria@example.test" />
+      <label class="field-label" for="l-phone">Telefone fictício (opcional)</label>
+      <input class="field" id="l-phone" placeholder="Ex.: (34) 9 9999-9999" />
+      <label class="field-label" for="l-city">Sua cidade</label>
+      <input class="field" id="l-city" placeholder="Ex.: Araxá" />
+      <p class="err-msg hidden" id="login-err">Para este teste, use um e-mail fictício no formato nome@example.test.</p>
+      <button class="btn-big btn-primary" type="submit" id="login-submit">Entrar com e-mail</button>
+    </form>
+    <p class="hint">Aqui o login é de teste. Não informe dados pessoais.</p>
+  </div>
+</div>
+
+<!-- Modal: planos / pagamento Asaas -->
+<div class="modal-bg hidden" id="modal-plans" role="dialog" aria-modal="true" aria-labelledby="plans-title">
+  <div class="modal">
+    <button class="modal-x" type="button" data-close aria-label="Fechar">×</button>
+    <div id="plans-step">
+      <h2 id="plans-title">Escolha seu plano</h2>
+      <p class="dim">Compare as opções de candidatura. Nesta prévia, o pagamento por Pix, cartão ou boleto é apenas simulado.</p>
+      <div id="plans-list"></div>
+    </div>
+    <div id="pay-step" class="hidden">
+      <h2 id="pay-title">Como quer pagar?</h2>
+      <p id="pay-summary" class="dim"></p>
+      <label class="field-label" for="pay-method">Como quer pagar?</label>
+      <select class="field" id="pay-method">
+        <option value="Pix">Pix</option>
+        <option value="Cartão">Cartão de crédito</option>
+        <option value="Boleto">Boleto</option>
+      </select>
+      <button class="btn-big btn-primary" type="button" id="btn-pay">Simular pagamento</button>
+      <p class="hint">Demonstração: nenhum valor é cobrado de verdade nesta prévia.</p>
+    </div>
+    <div id="pay-done" class="hidden center">
+      <p class="big-check" aria-hidden="true">✓</p>
+      <h2 id="paid-title">Pagamento de teste confirmado</h2>
+      <p id="receipt" class="dim"></p>
+      <button class="btn-big btn-primary" type="button" id="btn-pay-done">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: candidatar -->
+<div class="modal-bg hidden" id="modal-apply" role="dialog" aria-modal="true" aria-labelledby="apply-title">
+  <div class="modal">
+    <button class="modal-x" type="button" data-close aria-label="Fechar">×</button>
+    <div id="apply-main">
+      <h2 id="apply-title">Candidatar-se</h2>
+      <div id="apply-body"></div>
+    </div>
+    <div id="apply-result" class="hidden"></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status"></div>
+<script src="../app.js?v=ios26"></script>
+</body>
+</html>

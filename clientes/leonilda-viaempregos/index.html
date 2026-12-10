@@ -8,20 +8,20 @@
 <meta name="description" content="Via Empregos, agência de recrutamento e seleção em Araxá. Explore as vagas e conheça a agência." />
 <meta name="theme-color" content="#f6f9fb" />
 <script src="./theme.js"></script>
-<link rel="stylesheet" href="./styles.css?v=via-logo" />
+<link rel="stylesheet" href="./styles.css?v=ios26" />
 </head>
 <body class="ios-demo">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="header" id="topo">
  <div class="header-inner wrap">
-  <button class="brand" type="button" data-nav="vagas" aria-label="Via Empregos, página de vagas">
+  <a class="brand" href="./" data-nav="inicio" aria-label="Via Empregos, início">
     <span class="brand-mark" aria-hidden="true"></span>
     <span class="brand-text"><strong>Via Empregos</strong><small id="brand-sub">Recrutamento e seleção</small></span>
-  </button>
+  </a>
   <nav class="nav-desktop" aria-label="Principal">
     <button type="button" class="nav-btn" data-nav="vagas">Vagas</button>
     <button type="button" class="nav-btn" data-nav="cursos">Cursos</button>
-    <button type="button" class="nav-btn" data-company-link>Para empresas</button>
+    <button type="button" class="nav-btn" data-nav="empresa">Empresas</button>
   </nav>
   <div class="header-actions">
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ativar modo escuro" title="Alternar tema"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3a8 8 0 0 1-11.3-11A8.5 8.5 0 1 0 20 15.3Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><span class="theme-caption">Escuro</span></button>
@@ -30,14 +30,14 @@
  </div>
 </header>
 <main id="conteudo">
-<section id="view-vagas" class="view">
+<section id="view-inicio" class="view">
  <div class="hero-shell">
   <div class="hero wrap">
     <div class="hero-text">
       <p class="kicker"><span class="dot" aria-hidden="true"></span> Araxá, Minas Gerais</p>
       <h1>Encontre seu <em>próximo emprego.</em></h1>
       <p class="hero-sub">Escolha a cidade, veja as vagas e acompanhe sua candidatura num só lugar.</p>
-      <div class="hero-actions"><button class="btn-big hero-primary" type="button" id="hero-search">Ver vagas</button><button class="btn-big hero-secondary" type="button" data-login>Já tenho cadastro</button></div><span class="hero-count" id="hero-count"></span><p class="hero-demo"><strong>Demonstração para a agência.</strong> Tudo é de teste. Não use dados pessoais.</p>
+      <div class="hero-actions"><a class="btn-big hero-primary" data-nav="vagas" href="./vagas/">Ver vagas</a><button class="btn-big hero-secondary" type="button" data-login>Já tenho cadastro</button></div><span class="hero-count" id="hero-count"></span><p class="hero-demo"><strong>Demonstração para a agência.</strong> Tudo é de teste. Não use dados pessoais.</p>
     </div>
     <figure class="hero-img">
       <img src="assets/hero.webp" alt="Candidato e recrutadora conversam durante uma entrevista" width="970" height="546" fetchpriority="high" />
@@ -45,6 +45,21 @@
     </figure>
   </div>
  </div>
+<section class="wrap route-intro" aria-labelledby="route-title"><p class="kicker">Acesso rápido</p><h2 id="route-title">O que você quer fazer?</h2><div class="route-deck"><a class="route-tile" data-nav="vagas" href="./vagas/"><span class="route-number" aria-hidden="true">1</span><span><strong>Buscar vagas</strong><small>Veja as oportunidades na sua cidade.</small></span><span aria-hidden="true">›</span></a><a class="route-tile" data-nav="conta" href="./minha-area/"><span class="route-number" aria-hidden="true">2</span><span><strong>Minha área</strong><small>Cuide do seu currículo e acompanhe suas vagas.</small></span><span aria-hidden="true">›</span></a><a class="route-tile" data-nav="empresa" href="./empresa/"><span class="route-number" aria-hidden="true">3</span><span><strong>Sou empresa</strong><small>Envie uma vaga para a agência conferir.</small></span><span aria-hidden="true">›</span></a></div></section>
+ <section class="wrap steps">
+    <p class="kicker">Para candidatos</p>
+    <h2>Como mandar seu currículo</h2>
+    <div class="cards-3">
+      <article class="card"><span class="step-no">01</span><h3>Escolha uma vaga</h3><p>Veja o salário e o que a empresa pede.</p></article>
+      <article class="card"><span class="step-no">02</span><h3>Entre e salve seu currículo</h3><p>Entre com sua conta. Preencha uma vez e mude quando precisar.</p></article>
+      <article class="card"><span class="step-no">03</span><h3>Toque em “Me candidatar”</h3><p>Depois, veja a resposta em “Minhas vagas”. Se precisar, o site mostra como pagar ou renovar.</p></article>
+    </div>
+ </section>
+
+  <section class="wrap steps"><p class="kicker">Sobre a agência</p><h2>Gente de perto, oportunidades de verdade</h2><div class="card"><p>A Via Empregos atua com recrutamento em Araxá e região. Este projeto simplifica a busca, o envio de currículo e a resposta para quem se candidata.</p></div></section>
+</section>
+
+<section id="view-vagas" class="view hidden"><div class="wrap route-page-title"><p class="kicker">Para candidatos</p><h1>Encontre vagas perto de você</h1><p class="dim">Busque pelo nome do trabalho ou escolha uma cidade.</p></div>
  <div class="wrap directory" id="oportunidades">
   <form class="search-card" id="search-form">
     <div><label class="field-label" for="q">Qual trabalho você procura?</label><input class="field" id="q" type="search" placeholder="Ex.: vendedor, auxiliar ou cozinha" autocomplete="off" /></div>
@@ -70,16 +85,8 @@
   <div class="empty hidden" id="jobs-empty"><strong>Nenhuma vaga encontrada</strong><p>Tente outro trabalho ou escolha outra cidade.</p><button class="btn-mini" type="button" id="clear-filters">Limpar filtros</button></div>
  </div>
 
- <section class="wrap steps">
-    <p class="kicker">Para candidatos</p>
-    <h2>Como mandar seu currículo</h2>
-    <div class="cards-3">
-      <article class="card"><span class="step-no">01</span><h3>Escolha uma vaga</h3><p>Veja o salário e o que a empresa pede.</p></article>
-      <article class="card"><span class="step-no">02</span><h3>Entre e salve seu currículo</h3><p>Entre com sua conta. Preencha uma vez e mude quando precisar.</p></article>
-      <article class="card"><span class="step-no">03</span><h3>Toque em “Me candidatar”</h3><p>Depois, veja a resposta em “Minhas vagas”. Se precisar, o site mostra como pagar ou renovar.</p></article>
-    </div>
- </section>
-
+</section>
+<section id="view-empresa" class="view hidden"><div class="wrap route-page-title"><p class="kicker">Para empresas</p><h1>Encontre pessoas para a sua equipe</h1><p class="dim">Você informa a vaga. A Via Empregos confere o anúncio e ajuda a encontrar candidatos.</p></div>
   <section class="wrap reveal">
     <div class="cta-band" id="para-empresas">
       <div>
@@ -106,9 +113,7 @@
     </form>
   </section>
 
-  <section class="wrap steps"><p class="kicker">Sobre a agência</p><h2>Gente de perto, oportunidades de verdade</h2><div class="card"><p>A Via Empregos atua com recrutamento em Araxá e região. Este projeto simplifica a busca, o envio de currículo e a resposta para quem se candidata.</p></div></section>
 </section>
-
 <!-- ================= CURSOS ================= -->
 <section id="view-cursos" class="view hidden">
   <div class="wrap narrow">
@@ -123,16 +128,16 @@
 <!-- ================= CONTA / CURRÍCULO ================= -->
 <section id="view-conta" class="view hidden">
   <div class="wrap narrow">
-    <p class="kicker">Minha conta</p>
-    <h1 id="conta-title">Minha conta</h1>
+    <p class="kicker">Para candidatos</p>
+    <h1 id="conta-title">Minha área</h1>
     <div id="conta-locked" class="card">
       <p>Entre para ver seu currículo, seu plano e as vagas que você pediu.</p>
       <button class="btn-big btn-primary" type="button" data-login>Entrar agora</button>
     </div>
-    <div id="conta-main" class="hidden">
+    <div id="conta-main" class="hidden"><nav class="account-jumps" aria-label="Atalhos da minha área"><a href="#my-apps-heading">Minhas vagas</a><a href="#resume-heading">Meu currículo</a><a href="#plan-card">Meu plano</a><a href="#my-notifs-heading">Meus avisos</a></nav>
       <div class="card" id="plan-card"></div>
       <div class="card">
-        <h2>Meu currículo</h2>
+        <h2 id="resume-heading">Meu currículo</h2>
         <p class="dim">Comece pelo trabalho que procura e o que você estudou. Pode mudar tudo depois.</p>
         <form id="resume-form">
           <label class="field-label" for="r-headline">Trabalho que você procura</label>
@@ -193,8 +198,8 @@
           <p class="ok-msg hidden" id="alerts-ok">✓ Avisos salvos!</p>
         </form>
       </div>
-      <div class="card"><h2>Minhas vagas</h2><div id="my-apps"></div></div>
-      <div class="card"><h2>Meus avisos</h2><div id="my-notifs"></div></div>
+      <div class="card"><h2 id="my-apps-heading">Minhas vagas</h2><div id="my-apps"></div></div>
+      <div class="card"><h2 id="my-notifs-heading">Meus avisos</h2><div id="my-notifs"></div></div>
       <div class="card">
         <h2>Opções de teste</h2>
         <p class="dim">Botão de demonstração: simula o plano vencido para você ver como o site bloqueia a candidatura e pede a renovação.</p>
@@ -212,14 +217,15 @@
 <footer class="footer">
  <div class="wrap footer-inner">
   <div><span class="brand-lockup" role="img" aria-label="Via Empregos.com"></span><p>Recrutamento e seleção · Araxá/MG</p></div>
-  <div><a class="agency-preview-link" href="./admin.html">Painel demonstrativo da agência</a></div>
+  <div><a class="agency-preview-link" href="./painel/">Painel demonstrativo da agência</a></div>
   <p class="demo-note">Demonstração da ZIEZO. Dados fictícios, sem cobranças, uploads ou mensagens reais.</p>
  </div>
 </footer>
 <nav class="nav-mobile" aria-label="Principal no celular">
   <button type="button" data-nav="vagas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Vagas</button>
-  <button type="button" data-nav="cursos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5-9-5Zm4 3v5c3 3 7 3 10 0v-5"/></svg>Cursos</button>
-  <button type="button" data-nav="conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-6 8-6s8 2 8 6"/></svg>Conta</button>
+  <button type="button" data-nav="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3zM9 21v-7h6v7"/></svg>Início</button>
+  <button type="button" data-nav="conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-6 8-6s8 2 8 6"/></svg>Minha área</button>
+  <button type="button" data-nav="empresa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7h8v14M13 21V3h6v18M8 10h2m-2 4h2m5-7h2m-2 4h2"/></svg>Empresas</button>
 </nav>
 
 <!-- Modal: entrar -->
@@ -293,6 +299,6 @@
 </div>
 
 <div class="toast hidden" id="toast" role="status"></div>
-<script src="./app.js?v=encaminhamento"></script>
+<script src="./app.js?v=ios26"></script>
 </body>
 </html>

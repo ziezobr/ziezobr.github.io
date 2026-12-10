@@ -542,3 +542,39 @@ h3{line-height:1.25}
 }
 .ios-demo .agency-intro,.ios-demo .resume-extra,.ios-demo .job-select:hover{background:var(--green-50)}
 .ios-demo .resume-extra summary{color:var(--via-blue-ink)}
+
+/* iOS 26: navegação translúcida, conteúdo em superfícies opacas. */
+.ios-demo{--glass:#ffffffca;--glass-line:#ffffffea;--lift:0 12px 32px #06334013}
+[data-theme="dark"] .ios-demo{--glass:#102235df;--glass-line:#395a68;--lift:0 14px 32px #020a1d62}
+.ios-demo :is(.header-inner,.nav-mobile,.admin-sidebar){background:var(--glass);border-color:var(--glass-line);box-shadow:var(--lift)}
+.ios-demo .admin-sidebar{backdrop-filter:saturate(1.45) blur(16px);-webkit-backdrop-filter:saturate(1.45) blur(16px)}
+.ios-demo :is(.brand,.btn-big){text-decoration:none}
+.route-intro{margin:20px auto 36px}.route-intro h2{margin:.2em 0 .65em;letter-spacing:-.035em}
+.route-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.route-tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--lift);padding:16px;text-decoration:none;color:var(--text)}
+.route-tile strong,.route-tile small{display:block}.route-tile small{color:var(--dim);margin-top:3px}
+.route-number{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--via-tint);color:var(--via-blue-ink);font-weight:800}
+.route-tile>span:last-child{color:var(--via-blue-ink);font-size:1.5em}
+.route-page-title{margin:32px auto 20px}.route-page-title h1{margin:0;letter-spacing:-.042em;font-size:clamp(1.9rem,4vw,3.3rem)}
+.route-page-title p:last-child{margin:.35em 0}
+#view-empresa .reveal{opacity:1;transform:none}
+#view-empresa .cta-band,#view-vagas .directory{margin-top:0}
+.account-jumps,.admin-fast{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.account-jumps a{color:var(--via-blue-ink);background:var(--via-tint);border:1px solid var(--border);padding:9px 12px;border-radius:999px;text-decoration:none;font-weight:670}
+#view-conta :is(h2[id],#plan-card),#vagas-empresas{scroll-margin-top:100px}
+.ios-demo :is(.admin-menu a,.nav-mobile button,.nav-desktop .nav-btn,.route-tile,.account-jumps a){transition:background-color .19s ease,color .19s ease,box-shadow .19s ease,transform .19s ease}
+@media(hover:hover){.route-tile:hover{transform:translateY(-3px);border-color:var(--via-blue)}}
+.ios-demo :is(.nav-mobile button,.admin-menu a):active{transform:scale(.97)}
+.ios-demo .admin-menu a[aria-current]{box-shadow:inset 0 0 0 1px var(--border);border-radius:999px}
+@keyframes via-view-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.ios-demo main>.view:not(.hidden),.ios-demo [data-admin-panel]:not([hidden]){animation:via-view-in .22s cubic-bezier(.2,.7,.3,1) both}}
+@media(prefers-reduced-motion:reduce){.ios-demo :is(.admin-menu a,.nav-mobile button,.nav-desktop .nav-btn,.route-tile,.account-jumps a){transition:none;transform:none}}
+@media(prefers-reduced-transparency:reduce){.ios-demo :is(.header-inner,.nav-mobile,.admin-sidebar){background:var(--surface)!important;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(max-width:760px){
+ .route-deck{grid-template-columns:1fr}.route-tile{min-height:66px}
+ .ios-demo .nav-mobile button[data-nav="inicio"]{order:-1}
+ .ios-demo .nav-mobile button{min-height:48px;font-size:.67rem}
+ .ios-demo .admin-content .kanban,.ios-demo .admin-content .kanban.filtered{grid-template-columns:minmax(0,1fr);overflow:visible}
+ .ios-demo .admin-content .kan-col:not(:has(.kan-card)){display:none}
+ .ios-demo .admin-content .kan-card .btn-mini{margin-inline-end:2px}
+}

@@ -145,28 +145,54 @@ function toast(msg) {
 }
 
 /* ---- Navegação ---- */
-let currentTab = "vagas";
+let currentTab = "inicio";
+const appRoot = new URL("./", document.currentScript.src);
+for(const link of $$("a[href]")){
+  const href=link.getAttribute("href");
+  if(href.startsWith("./")||href.startsWith("../"))link.href=new URL(href,location.href);
+}
+const publicPaths = {inicio:"",vagas:"vagas/",conta:"minha-area/",empresa:"empresa/",cursos:"cursos/"};
+const titles = {inicio:"Via Empregos · Oportunidades em Araxá",vagas:"Vagas | Via Empregos",conta:"Minha área | Via Empregos",empresa:"Para empresas | Via Empregos",cursos:"Cursos | Via Empregos"};
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const scrollBehavior = () => reduceMotion.matches ? "instant" : "smooth";
-function go(tab) {
-  currentTab = tab;
-  ["vagas", "cursos", "conta"].forEach((name) => {
-    $("#view-" + name).classList.toggle("hidden", name !== tab);
-  });
-  $$("nav [data-nav], .header-actions [data-nav]").forEach((b) => {
-    b.classList.toggle("active", b.dataset.nav === tab);
-    if (b.dataset.nav === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
-  });
-  window.scrollTo({ top: 0, behavior: "instant" });
-  if (tab === "vagas") renderJobs();
-  if (tab === "conta") renderConta();
-  if (tab === "cursos") renderCourses();
+function publicTabFromPath(){
+  const part=location.pathname.slice(appRoot.pathname.length).replace(/index\.html$/, "").replace(/\/$/, "");
+  return Object.keys(publicPaths).find(k=>publicPaths[k].replace(/\/$/,"")===part) || "inicio";
 }
-$$("[data-nav]").forEach((b) => b.addEventListener("click", () => go(b.dataset.nav)));
-$("[data-company-link]")?.addEventListener("click", () => {
-  if (currentTab !== "vagas") go("vagas");
-  $("#para-empresas").scrollIntoView({behavior: scrollBehavior()});
-  $("#btn-empresa").focus({preventScroll: true});
+function go(tab, {write=true, scroll=true, focus=false}={}) {
+  if(!Object.hasOwn(publicPaths,tab) || !$("#view-inicio"))return;
+  currentTab = tab;
+  if(write){
+    const dest=new URL(publicPaths[tab],appRoot);
+    if(location.pathname!==dest.pathname) history.pushState(null,"",dest);
+  }
+  document.title=titles[tab];
+  for(const name of Object.keys(publicPaths)) $("#view-"+name).classList.toggle("hidden",name!==tab);
+  $$("nav [data-nav], .header-actions [data-nav]").forEach((b)=>{
+    b.classList.toggle("active",b.dataset.nav===tab);
+    if(b.dataset.nav===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  });
+  if(tab==="vagas")renderJobs();
+  if(tab==="conta")renderConta();
+  if(tab==="cursos")renderCourses();
+  if(scroll)window.scrollTo({top:0,behavior:"instant"});
+  if(focus){
+    const heading=$("#view-"+tab+" h1");
+    heading?.setAttribute("tabindex","-1");heading?.focus({preventScroll:true});
+  }
+}
+$$("[data-nav]").forEach(b=>{
+  const tab=b.dataset.nav;
+  if(b.tagName==="A" && Object.hasOwn(publicPaths,tab)) b.href=new URL(publicPaths[tab],appRoot);
+  b.addEventListener("click",e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(b.tagName==="A")e.preventDefault();
+    go(tab,{focus:true});
+  });
+});
+window.addEventListener("popstate",()=>{
+  const tab=publicTabFromPath();
+  if($("#view-inicio")&&tab!==currentTab)go(tab,{write:false,focus:true});
 });
 
 /* ---- Modais ---- */
@@ -295,7 +321,7 @@ phoneLayout.addEventListener("change", () => { activeJob = null; renderJobs(); }
 
 /* ---- Entrar (demonstrativo, com estados) ---- */
 let pendingJobId = null;
-function updateNavConta() { if ($("#nav-conta")) $("#nav-conta").textContent = S.user ? "Minha conta" : "Entrar"; }
+function updateNavConta() { if ($("#nav-conta")) $("#nav-conta").textContent = "Minha área"; }
 function doLogin(user, btn) {
   const original = btn.innerHTML;
   btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Conectando…';
@@ -587,6 +613,8 @@ function adminRoute(moveFocus=false) {
     if (hash==="nova-vaga") {
       $("#aj-title").focus({preventScroll:true});
       $("#nova-vaga").scrollIntoView({behavior:scrollBehavior()});
+    } else if(hash==="vagas-empresas"){
+      $("#vagas-empresas")?.scrollIntoView({behavior:scrollBehavior()});
     } else $(`[data-admin-panel="${group}"] h1`)?.focus({preventScroll:true});
   }
 }
@@ -746,14 +774,11 @@ $("#admin-course-form")?.addEventListener("submit", (e) => {
 /* ---- Início ---- */
 function initializePage() {
   if ($("#view-painel")) { adminRoute(); renderPanel(); return; }
-  updateNavConta(); renderJobs(); animateCount();
-  $$("nav [data-nav], .header-actions [data-nav]").forEach(b => {
-    const active = b.dataset.nav === currentTab;
-    b.classList.toggle("active", active);
-    if (active) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
-  });
-  if (currentTab === "conta") renderConta();
-  if (currentTab === "cursos") renderCourses();
+  updateNavConta(); go(publicTabFromPath(),{write:false,scroll:false}); animateCount();
+  if(location.hash){
+    const target=document.getElementById(location.hash.slice(1));
+    if(target)requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
+  }
 }
 initializePage();
 window.addEventListener("pageshow", event => {
@@ -761,9 +786,4 @@ window.addEventListener("pageshow", event => {
   try { S = Object.assign(defaultState(), JSON.parse(localStorage.getItem(KEY) || "{}")); }
   catch { S = defaultState(); }
   initializePage();
-});
-$("#hero-search")?.addEventListener("click", () => {
-  $(".directory-heading").scrollIntoView({behavior:scrollBehavior()});
-  $(".directory-heading h2").setAttribute("tabindex","-1");
-  $(".directory-heading h2").focus({preventScroll:true});
 });
