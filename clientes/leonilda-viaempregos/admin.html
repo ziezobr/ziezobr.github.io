@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#eef5ff" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Painel da agência | Via Empregos</title>
+<script src="./theme.js"></script>
 <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="agency-page ios-demo">
@@ -16,31 +17,29 @@
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 10l7 12 4-7m0 7 7-12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     <span class="brand-text"><strong>Via Empregos</strong><small id="brand-sub">Painel da agência</small></span>
   </a>
-  <a class="agency-back" href="./index.html">Voltar ao site</a>
+  <div class="agency-top-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Ativar modo escuro" title="Alternar tema"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3a8 8 0 0 1-11.3-11A8.5 8.5 0 1 0 20 15.3Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg><span class="theme-caption">Escuro</span></button><a class="agency-back" href="./index.html">Voltar ao site</a></div>
   </div>
 </header>
 <main id="conteudo">
 <!-- ================= PAINEL DA AGÊNCIA ================= -->
 <section id="view-painel" class="view agency-view">
-  <div class="wrap">
-    <div class="agency-intro">
-      <div><p class="kicker">Área da agência</p><h1>Gestão de recrutamento</h1>
-      <p>Revise vagas de empresas e acompanhe as candidaturas.</p></div>
-      <span class="agency-demo">Modo demonstração · sem dados reais</span>
-    </div>
-    <nav class="agency-jump" aria-label="Atalhos do painel">
-      <a href="#vagas-empresas">Vagas de empresas</a>
-      <a href="#nova-vaga">Cadastrar vaga</a>
-      <a href="#candidaturas">Candidaturas</a>
-      <a href="#planos-regras">Planos e regras</a>
-    </nav>
-    <div id="panel-priorities" class="cards-3"></div>
-    <div class="panel-grid">
-      <div class="card">
-        <h2 id="vagas-empresas">Vagas para aprovar</h2>
-        <div id="panel-pending"></div>
-        <h2 class="mt" id="nova-vaga">Cadastrar vaga</h2>
-        <form id="admin-job-form">
+  <div class="wrap admin-shell">
+   <aside class="admin-sidebar">
+    <div class="sidebar-heading"><span class="sidebar-mark">V</span><div><strong>Área da agência</strong><small>Via Empregos</small></div></div>
+    <nav aria-label="Menu da agência" class="admin-menu"><a href="#visao-geral" data-admin-tab="visao-geral"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Visão geral</span></a><a href="#vagas" data-admin-tab="vagas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Vagas</span></a><a href="#candidaturas" data-admin-tab="candidaturas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 21c0-4.3 3.3-7 7.5-7s7.5 2.7 7.5 7"/></svg><span>Candidaturas</span></a><a href="#planos" data-admin-tab="planos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Planos e regras</span></a><a href="#cursos" data-admin-tab="cursos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5-9-5Zm4 3v5c3 3 7 3 10 0v-5"/></svg><span>Cursos</span></a></nav>
+    <p class="sidebar-note">Demonstração<br>Sem dados reais</p>
+   </aside>
+   <div class="admin-content">
+    <div class="admin-bar"><span>PAINEL DA AGÊNCIA</span><span class="admin-demo-tag">Demonstração</span></div>
+    <section data-admin-panel="visao-geral">
+      <div class="admin-title"><div><p class="kicker">Visão geral</p><h1 tabindex="-1">Gestão de recrutamento</h1><p class="dim">Veja o que precisa de atenção e acesse as tarefas da agência.</p></div><a class="btn-big btn-primary admin-simple-action" href="#nova-vaga">Cadastrar vaga</a></div>
+      <div class="admin-stats"><a class="admin-stat" href="#vagas"><span>Vagas no site</span><strong id="stat-open">0</strong><small>Abrir quadro de vagas</small></a><a class="admin-stat" href="#vagas"><span>Vagas para aprovar</span><strong id="stat-pending">0</strong><small>Enviadas por empresas</small></a><a class="admin-stat" href="#candidaturas"><span>Candidaturas na fila</span><strong id="stat-review">0</strong><small>Recebidas e em conferência</small></a><a class="admin-stat" href="#candidaturas"><span>Decisões registradas</span><strong id="stat-completed">0</strong><small>Aprovadas e reprovadas</small></a></div>
+      <section class="card admin-agenda"><h2>Precisa de atenção</h2><div id="panel-priorities" class="cards-3"></div></section>
+    </section>
+    <section data-admin-panel="vagas" hidden>
+      <div class="admin-title"><div><p class="kicker">Vagas</p><h1 tabindex="-1">Gestão de vagas</h1><p class="dim">Confira os pedidos das empresas e publique vagas de teste.</p></div></div>
+      <div class="admin-two"><section class="card"><h2 id="vagas-empresas">Vagas para aprovar</h2><div id="panel-pending"></div></section>
+      <section class="card"><h2 id="nova-vaga">Cadastrar vaga</h2><form id="admin-job-form">
           <label class="field-label" for="aj-title">Nome da vaga</label>
           <input class="field" id="aj-title" required placeholder="Ex.: Auxiliar de limpeza" />
           <label class="field-label" for="aj-company">Empresa</label>
@@ -65,12 +64,20 @@
           <input class="field" id="aj-proof" placeholder="Ex.: Foto do diploma ou do certificado" />
           <button class="btn-big btn-primary" type="submit">Publicar vaga</button>
           <p class="ok-msg hidden" id="admin-job-ok">✓ Vaga publicada! Quem tem esse perfil salvo recebeu o aviso.</p>
-        </form>
+        </form></section></div>
+    </section>
+    <section data-admin-panel="candidaturas" hidden>
+      <div class="admin-title"><div><p class="kicker">Triagem</p><h1 tabindex="-1">Candidaturas</h1><p class="dim">Confira o currículo e as respostas antes de registrar uma decisão.</p></div><button class="btn-big btn-ghost admin-simple-action" type="button" id="seed-triage">Carregar exemplo</button></div>
+      <div class="card admin-filter">
+       <div><label for="triage-query" class="field-label">Buscar candidato ou vaga</label><input id="triage-query" class="field" type="search" placeholder="Ex.: Limpeza"/></div>
+       <div><label for="triage-status" class="field-label">Etapa</label><select id="triage-status" class="field"><option value="">Todas as etapas</option><option value="em_analise">Recebidas</option><option value="em_revisao">A conferir</option><option value="encaminhado">Na empresa</option><option value="aprovado">Aprovadas</option><option value="reprovado">Reprovadas</option></select></div>
       </div>
-      <div class="card">
-        <h2 id="planos-regras">Planos e regras</h2>
-        <div id="panel-plans"></div>
-        <form id="rules-form" class="mt">
+      <p id="triage-result" class="dim" role="status"></p>
+      <div class="kanban" id="kanban" aria-label="Candidaturas por etapa" tabindex="0"></div>
+    </section>
+    <section data-admin-panel="planos" hidden>
+      <div class="admin-title"><div><p class="kicker">Configurações</p><h1 tabindex="-1">Planos e regras</h1><p class="dim">Veja os acessos e teste as regras de fidelidade e indicação.</p></div></div>
+      <div class="admin-two"><section class="card"><h2>Planos</h2><div id="panel-plans"></div></section><section class="card"><h2>Descontos</h2><form id="rules-form" class="mt">
           <p class="dim">Descontos de fidelidade e de indicação. Começam em 0% — a agência define os valores.</p>
           <div class="grid-2">
             <div><label class="field-label" for="rule-loyalty">Fidelidade (%)</label><input class="field" id="rule-loyalty" type="number" min="0" max="90" /></div>
@@ -80,9 +87,11 @@
           </div>
           <button class="btn-big btn-primary" type="submit">Salvar regras</button>
           <p class="ok-msg hidden" id="rules-ok">✓ Regras salvas!</p>
-        </form>
-        <h2 class="mt">Cadastrar curso</h2>
-        <form id="admin-course-form">
+        </form></section></div>
+    </section>
+    <section data-admin-panel="cursos" hidden>
+      <div class="admin-title"><div><p class="kicker">Cursos</p><h1 tabindex="-1">Gestão de cursos</h1><p class="dim">Cadastre turmas para a demonstração.</p></div></div>
+      <div class="admin-two"><section class="card"><h2>Cadastrar curso</h2><form id="admin-course-form">
           <label class="field-label" for="ac-title">Nome do curso</label>
           <input class="field" id="ac-title" required placeholder="Ex.: Atendimento ao cliente" />
           <label class="field-label" for="ac-mode">Como é</label>
@@ -91,19 +100,19 @@
           <input class="field" id="ac-price" placeholder="Ex.: Consulte" />
           <button class="btn-big btn-primary" type="submit">Publicar curso</button>
           <p class="ok-msg hidden" id="admin-course-ok">✓ Curso publicado na aba Cursos!</p>
-        </form>
-      </div>
-    </div>
-    <div class="card mt">
-      <h2 id="candidaturas">Candidaturas por etapa</h2>
-      <p class="dim">Use os botões em cada cartão para andar com a candidatura. Aprovar ou reprovar manda o aviso para a pessoa na hora (nesta prévia, o aviso fica registrado na conta dela).</p>
-      <div class="kanban" id="kanban"></div>
-    </div>
+        </form></section><section class="card"><h2>Cursos no site</h2><div id="panel-course-list"></div></section></div>
+    </section>
+   </div>
   </div>
 </section>
-
 </main>
 <footer class="footer"><div class="wrap"><p>Via Empregos · Painel de teste. As alterações só ficam neste navegador.</p></div></footer>
+<dialog class="admin-dialog" id="decision-dialog" aria-labelledby="decision-title">
+   <form id="decision-form"><h2 id="decision-title">Confirmar decisão</h2><p id="decision-caption" class="dim"></p>
+    <label for="decision-note" class="field-label">Observação interna (opcional)</label><textarea class="field" id="decision-note" rows="3" maxlength="500"></textarea>
+    <div class="row-gap"><button class="btn-mini primary" type="submit" id="decision-save">Confirmar</button><button class="btn-mini" type="button" id="decision-cancel">Voltar</button></div>
+   </form>
+  </dialog>
 <div class="toast hidden" id="toast" role="status"></div>
 <script src="./app.js"></script>
 </body>

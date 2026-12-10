@@ -571,7 +571,65 @@ $("#company-form")?.addEventListener("submit", (e) => {
 });
 
 /* ---- Painel da agência ---- */
+/* ---- Navegação administrativa e painel de indicadores ---- */
+const adminPanels = ["visao-geral","vagas","candidaturas","planos","cursos"];
+function adminRoute(moveFocus=false) {
+  if (!$("#view-painel")) return;
+  const hash = location.hash.slice(1);
+  const group = ["nova-vaga","vagas-empresas"].includes(hash) ? "vagas" : adminPanels.includes(hash) ? hash : "visao-geral";
+  $$("[data-admin-panel]").forEach(el => {el.hidden = el.dataset.adminPanel!==group;});
+  $$("[data-admin-tab]").forEach(el => {
+    if (el.dataset.adminTab===group) el.setAttribute("aria-current","page");
+    else el.removeAttribute("aria-current");
+  });
+  if (moveFocus) {
+    window.scrollTo({top:0,behavior:"instant"});
+    if (hash==="nova-vaga") {
+      $("#aj-title").focus({preventScroll:true});
+      $("#nova-vaga").scrollIntoView({behavior:scrollBehavior()});
+    } else $(`[data-admin-panel="${group}"] h1`)?.focus({preventScroll:true});
+  }
+}
+window.addEventListener("hashchange",()=>adminRoute(true));
+function updateAdminKPIs() {
+  const vals = {
+    "stat-open":allJobs().length,
+    "stat-pending":S.pendingJobs.length,
+    "stat-review":S.applications.filter(a=>["em_analise","em_revisao"].includes(a.status)).length,
+    "stat-completed":S.applications.filter(a=>["aprovado","reprovado"].includes(a.status)).length
+  };
+  for (const [id,n] of Object.entries(vals)) if ($("#"+id)) $("#"+id).textContent=n;
+  const list=$("#panel-course-list");
+  if(list)list.innerHTML=S.courses.length?S.courses.map(c=>`<div class="app-row"><strong>${esc(c.title)}</strong><br><span class="dim">${esc(c.mode)} · ${esc(c.price)}</span></div>`).join(""):'<p class="dim">Nenhum curso cadastrado na demonstração.</p>';
+}
+$("#triage-query")?.addEventListener("input",renderKanban);
+$("#triage-status")?.addEventListener("change",renderKanban);
+$("#seed-triage")?.addEventListener("click",()=>{
+  if(S.applications.some(a=>a.sample)){toast("O exemplo já está no painel.");return;}
+  S.applications.unshift({id:Date.now(),jobId:"D01",jobTitle:"Auxiliar de limpeza",candidate:"Marina Exemplo",status:"em_revisao",
+    screening:"Exemplo para conferir conhecimento e disponibilidade.",sample:true,demoResume:"Curriculo-de-exemplo.pdf",
+    resumeSummary:{jobSought:"Serviços gerais",education:"Ensino fundamental completo"},
+    questionAnswers:[{label:"Qual horário você prefere?",value:"Manhã"},{label:"Pode começar nas próximas duas semanas?",value:"Sim"}],createdAt:Date.now()});
+  save();$("#triage-query").value="";$("#triage-status").value="em_revisao";renderPanel();
+  toast("Candidatura fictícia adicionada à fila.");
+});
+let pendingDecision=null;
+$("#decision-cancel")?.addEventListener("click",()=>$("#decision-dialog").close());
+$("#decision-dialog")?.addEventListener("close",()=>{pendingDecision=null;});
+$("#decision-form")?.addEventListener("submit",e=>{
+  e.preventDefault();if(!pendingDecision)return;
+  const {app,stage}=pendingDecision;app.adminNote=$("#decision-note").value.trim();
+  $("#decision-dialog").close();setStage(app,stage);
+});
+function setStage(app, stage) {
+  app.status=stage;
+  if (!app.sample && stage==="aprovado") notify("Você foi aprovado(a)!",`Boa notícia: você foi aprovado(a) na vaga ${app.jobTitle}.`);
+  if (!app.sample && stage==="reprovado") notify(`Resposta da vaga ${app.jobTitle}`,"Desta vez sua candidatura não foi aprovada. Você pode tentar outras vagas com o mesmo currículo.");
+  save();renderPanel();toast(stage==="encaminhado"?"Candidatura encaminhada.":"Decisão de teste registrada.");
+}
+
 function renderPanel() {
+  updateAdminKPIs();
   const pend = S.pendingJobs.length;
   const rev = S.applications.filter((a) => a.status === "em_revisao").length;
   const novas = S.applications.filter((a) => a.status === "em_analise").length;
@@ -606,11 +664,19 @@ function alertMatching(job) {
 }
 function renderKanban() {
   const kb = $("#kanban");
-  if (!S.applications.length) { kb.innerHTML = `<p class="dim">Ainda não tem candidatura. Quando alguém se candidatar pelo site, o cartão aparece aqui na etapa certa.</p>`; return; }
-  kb.innerHTML = STAGES.map((st) => {
-    const apps = S.applications.filter((a) => a.status === st.id);
-    return `<div class="kan-col"><h3>${esc(st.label)} (${apps.length})</h3>${apps.map((a) => `
-      <div class="kan-card"><strong>${esc(a.candidate)}</strong><br>${esc(a.jobTitle)}<br>
+  if (!kb) return;
+  const term=normalize($("#triage-query")?.value.trim()||""), stageFilter=$("#triage-status")?.value||"";
+  const byName=S.applications.filter(a=>!term||normalize(`${a.candidate} ${a.jobTitle}`).includes(term));
+  const shown=byName.filter(a=>!stageFilter||a.status===stageFilter);
+  if($("#triage-result"))$("#triage-result").textContent=`${shown.length} ${shown.length===1?"candidatura encontrada":"candidaturas encontradas"}`;
+  kb.classList.toggle("filtered",!!stageFilter);
+  if (!shown.length) {
+    kb.innerHTML=`<div class="empty admin-empty"><strong>${S.applications.length?"Nenhum resultado com esses filtros":"Ainda não há candidaturas"}</strong><p class="dim">${S.applications.length?"Tente outro nome, vaga ou etapa.":"Carregue um exemplo ou envie uma candidatura pelo site de teste."}</p></div>`; return;
+  }
+  kb.innerHTML = STAGES.filter(st=>!stageFilter||st.id===stageFilter).map((st) => {
+    const apps = shown.filter((a) => a.status === st.id);
+    return `<div class="kan-col" data-stage="${esc(st.id)}"><h3><span>${esc(st.label)}</span><small>${apps.length}</small></h3>${apps.map((a) => `
+      <div class="kan-card"><div class="kan-person"><span aria-hidden="true">${esc((a.candidate||"V").trim().charAt(0).toUpperCase())}</span><div><strong>${esc(a.candidate)}</strong><p>${esc(a.jobTitle)}</p></div></div>
       ${a.resumeSummary || a.answers || a.proofNote || a.questionAnswers?.length ? `<details class="screening-details">
         <summary>Ver currículo e respostas</summary>
         ${a.demoResume ? `<p><strong>Arquivo de teste:</strong> ${esc(a.demoResume)}</p>` : ""}
@@ -620,22 +686,27 @@ function renderKanban() {
         ${a.answers ? `<p><strong>Resposta:</strong> ${esc(a.answers)}</p>` : ""}
         ${a.proofNote ? `<p><strong>O que diz ter para comprovar:</strong> ${esc(a.proofNote)}</p>` : ""}
       </details>` : ""}
-      ${a.screening ? `<span class="dim">${esc(a.screening)}</span><br>` : ""}
+      ${a.screening ? `<p class="dim">${esc(a.screening)}</p>` : ""}
+      ${a.adminNote ? `<p class="admin-note"><strong>Nota interna:</strong> ${esc(a.adminNote)}</p>` : ""}
       ${st.id === "em_analise" || st.id === "em_revisao" ? `<button class="btn-mini primary" type="button" data-move="${a.id}|encaminhado">Enviar à empresa</button>` : ""}
       ${st.id === "encaminhado" ? `<button class="btn-mini primary" type="button" data-move="${a.id}|aprovado">Aprovado</button><button class="btn-mini danger" type="button" data-move="${a.id}|reprovado">Não aprovado</button>` : ""}
       ${st.id === "em_revisao" ? `<button class="btn-mini danger" type="button" data-move="${a.id}|reprovado">Não aprovado</button>` : ""}
       </div>`).join("") || `<p class="dim">—</p>`}</div>`;
   }).join("") + (() => {
-    const blocked = S.applications.filter((a) => a.status === "bloqueado");
-    return blocked.length ? `<div class="kan-col"><h3>${esc(STAGE_LABEL.bloqueado)} (${blocked.length})</h3>${blocked.map((a) => `<div class="kan-card"><strong>${esc(a.candidate)}</strong><br>${esc(a.jobTitle)}<br><span class="dim">${esc(a.screening || "")}</span></div>`).join("")}</div>` : "";
+    const blocked = shown.filter((a) => a.status === "bloqueado");
+    return blocked.length ? `<div class="kan-col"><h3>${esc(STAGE_LABEL.bloqueado)} (${blocked.length})</h3>${blocked.map((a) => `<div class="kan-card"><div class="kan-person"><span aria-hidden="true">${esc((a.candidate||"V").trim().charAt(0).toUpperCase())}</span><div><strong>${esc(a.candidate)}</strong><p>${esc(a.jobTitle)}</p></div></div><span class="dim">${esc(a.screening || "")}</span></div>`).join("")}</div>` : "";
   })();
   $$("[data-move]", kb).forEach((b) => b.addEventListener("click", () => {
     const [id, stage] = b.dataset.move.split("|");
     const app = S.applications.find((a) => String(a.id) === id); if (!app) return;
-    app.status = stage;
-    if (stage === "aprovado") notify("Você foi aprovado(a)!", `Boa notícia: você foi aprovado(a) na vaga ${app.jobTitle}. Confira os próximos passos com a agência.`);
-    if (stage === "reprovado") notify(`Resposta da vaga ${app.jobTitle}`, `Desta vez não deu para a vaga ${app.jobTitle}. Você pode tentar outras vagas com o mesmo currículo.`);
-    save(); renderKanban(); renderPanel();
+    if (stage==="aprovado"||stage==="reprovado") {
+      pendingDecision={app,stage};
+      $("#decision-title").textContent=stage==="aprovado"?"Aprovar candidatura":"Reprovar candidatura";
+      $("#decision-caption").textContent=`${app.candidate} · ${app.jobTitle}`;
+      $("#decision-note").value=app.adminNote||"";
+      $("#decision-save").classList.toggle("decision-danger",stage==="reprovado");
+      $("#decision-dialog").showModal();
+    } else setStage(app,stage);
   }));
 }
 $("#admin-job-form")?.addEventListener("submit", (e) => {
@@ -652,12 +723,12 @@ $("#rules-form")?.addEventListener("submit", (e) => {
 $("#admin-course-form")?.addEventListener("submit", (e) => {
   e.preventDefault();
   S.courses.unshift({ id: "C" + Date.now(), title: $("#ac-title").value.trim(), mode: $("#ac-mode").value.trim(), price: $("#ac-price").value.trim() || "Consulte", description: "", duration: "" });
-  save(); e.target.reset(); $("#admin-course-ok").classList.remove("hidden"); toast("Curso publicado!");
+  save(); e.target.reset(); $("#admin-course-ok").classList.remove("hidden"); updateAdminKPIs(); toast("Curso publicado!");
 });
 
 /* ---- Início ---- */
 function initializePage() {
-  if ($("#view-painel")) { renderPanel(); return; }
+  if ($("#view-painel")) { adminRoute(); renderPanel(); return; }
   updateNavConta(); renderJobs(); animateCount();
   $$("nav [data-nav], .header-actions [data-nav]").forEach(b => {
     const active = b.dataset.nav === currentTab;
