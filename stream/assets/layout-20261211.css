@@ -1,0 +1,29 @@
+/* Layout do portal; TV, login e player mantêm seus estilos próprios. */
+.glass-cinema:not(.tv-mode) .glass-header {
+  height:56px; top:0; left:0; right:0; padding:0 clamp(16px,4vw,64px); gap:16px;
+  background:rgba(16,17,19,.44); border:0; border-radius:0;
+  border-bottom:1px solid rgba(255,255,255,.14); box-shadow:none;
+  -webkit-backdrop-filter:blur(16px) saturate(135%); backdrop-filter:blur(16px) saturate(135%);
+}
+.glass-cinema:not(.tv-mode) .glass-top-links {background:transparent;border:0;gap:2px;margin:auto;padding:0;}
+.glass-cinema:not(.tv-mode) .glass-top-links>button {min-height:42px;padding:6px 12px;text-shadow:0 1px 8px #000a;}
+.glass-cinema:not(.tv-mode) .glass-header-actions {gap:6px;}
+.glass-cinema:not(.tv-mode)>main {padding-top:78px;}
+.glass-cinema:not(.tv-mode) .glass-feature-grid {margin-top:-42px;}
+.glass-cinema:not(.tv-mode) .card-copy h3 {
+  display:block; -webkit-line-clamp:unset; white-space:normal; word-break:normal;
+  overflow-wrap:break-word; hyphens:none; text-overflow:clip;
+}
+@media(max-width:900px){
+  .glass-cinema:not(.tv-mode) .site-footer {padding-bottom:calc(132px + env(safe-area-inset-bottom));}
+}
+@media(max-width:600px){
+  .glass-cinema:not(.tv-mode) .glass-header {
+    height:52px; padding:env(safe-area-inset-top) 14px 0; box-sizing:content-box; gap:8px;
+  }
+  .glass-cinema:not(.tv-mode)>main {padding-top:calc(70px + env(safe-area-inset-top));}
+  .glass-cinema:not(.tv-mode) .glass-feature-grid {margin-top:-38px;}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .glass-cinema:not(.tv-mode) .glass-header {-webkit-backdrop-filter:none;backdrop-filter:none;background:#191a1d;}
+}
