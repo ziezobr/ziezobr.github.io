@@ -191,10 +191,11 @@ function draw() {
   for(const row of published) {
     const link=el("a");
     link.className="video-card-link";
-    link.href="./?video="+row.slot;
-    link.target="_blank";
-    link.rel="noopener";
-    link.setAttribute("aria-label",row.title+" (abre em outra aba)");
+    link.href="/stream/institucional/?video="+row.slot+"&v=mobile2";
+    const sameTab=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+      || navigator.maxTouchPoints>1 || window.matchMedia("(pointer: coarse)").matches;
+    if(!sameTab){link.target="_blank";link.rel="noopener";}
+    link.setAttribute("aria-label",row.title+(sameTab?"":" (abre em outra aba)"));
     const arrow=el("span","↗"); arrow.setAttribute("aria-hidden","true");
     link.append(el("span",row.title),arrow);
     list.append(link);
