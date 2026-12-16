@@ -127,12 +127,30 @@ async function start() {
     draw();
   } catch { find("estado").textContent="Não foi possível carregar os vídeos agora."; }
   const token = accessToken();
-  if (!token) return;
+  const showAccessStatus = (message) => {
+    const area = find("areaAdm");
+    const note = el("p", message + " ");
+    note.setAttribute("role", "status");
+    const back = el("a", "Voltar ao Stream");
+    back.href = "/stream/";
+    note.append(back);
+    area.after(note);
+  };
+  if (!token) {
+    showAccessStatus("Para gerenciar os vídeos, entre no Stream com a conta de administrador no mesmo navegador.");
+    return;
+  }
   try {
     const user = await request("/auth/v1/user",token);
-    if (user.app_metadata?.stream_media_role!=="owner") return;
+    if (user.app_metadata?.stream_media_role!=="owner") {
+      showAccessStatus("Esta conta não tem permissão para editar os vídeos.");
+      return;
+    }
     editors = await request(table+"?select="+fields+"&order=slot",token);
-    if (editors.length!==8) return;
+    if (editors.length!==8) {
+      showAccessStatus("Conta de administrador reconhecida, mas os campos não carregaram. Saia e entre no Stream para renovar sua sessão.");
+      return;
+    }
     const wrap=find("formularios");
     wrap.replaceChildren(...editors.map(formFor));
     const manage=find("manage");
@@ -140,7 +158,11 @@ async function start() {
       const panel=find("editores"); panel.hidden=!panel.hidden;
       manage.setAttribute("aria-expanded",String(!panel.hidden));
     });
+    find("editores").hidden=false;
+    manage.setAttribute("aria-expanded","true");
     find("areaAdm").hidden=false;
-  } catch { /* Editing stays closed on missing or expired credentials. */ }
+  } catch {
+    showAccessStatus("Não foi possível carregar o acesso de administrador. Volte ao Stream e confira se ainda está conectado.");
+  }
 }
 void start();
