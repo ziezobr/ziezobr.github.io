@@ -77,7 +77,11 @@ html.ziezo-video-lock,html.ziezo-video-lock body{overflow:hidden;overscroll-beha
 }
 @media (orientation:landscape) and (max-height:540px){
   #player:not(.ziezo-video-expanded) .video-stage{max-width:min(100%,calc((100vh - 80px) * 1.7778));max-width:min(100%,calc((100dvh - 80px) * 1.7778));margin-inline:auto}
-  #player:is(.ziezo-video-expanded,:fullscreen) .video-expand{padding-block:4px}
+  #player:is(.ziezo-video-expanded,:fullscreen){grid-template-rows:minmax(0,1fr);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);isolation:isolate}
+  #player:is(.ziezo-video-expanded,:fullscreen) .video-toolbar{position:absolute;z-index:2;top:max(8px,env(safe-area-inset-top,0px));left:max(8px,env(safe-area-inset-left,0px));border:0;padding:0;pointer-events:none}
+  #player:is(.ziezo-video-expanded,:fullscreen) .video-toolbar h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #player:is(.ziezo-video-expanded,:fullscreen) .video-expand{pointer-events:auto;min-height:44px;min-width:54px;padding:6px 12px;background:#0c0b09e8;border-color:#7b694f;color:#fff}
+  #player:is(.ziezo-video-expanded,:fullscreen) .video-stage iframe{width:100%;height:100%;aspect-ratio:auto}
 }
 `;
 document.head.append(playerCSS);
@@ -90,7 +94,9 @@ function fallbackPlayer(on) {
 }
 function updateFullscreen() {
   const expanded=nativeExpanded()||fallbackExpanded();
-  fullscreen.textContent=expanded?(expandedByRotation?"Voltar aos vídeos":"Sair da tela cheia"):"Tela cheia";
+  const action=expanded?(expandedByRotation?"Voltar aos vídeos":"Sair da tela cheia"):"Tela cheia";
+  fullscreen.textContent=expanded&&phoneLandscape.matches?"Sair":action;
+  fullscreen.setAttribute("aria-label",action);
   fullscreen.setAttribute("aria-pressed",String(expanded));
 }
 async function closeFullscreen() {
@@ -125,7 +131,10 @@ function syncRotation() {
     fallbackPlayer(true);
   }
 }
-phoneLandscape.addEventListener("change",syncRotation);
+phoneLandscape.addEventListener("change",()=>{
+  syncRotation();
+  updateFullscreen();
+});
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape"&&fallbackExpanded()){
     event.preventDefault(); rotationDismissed=phoneLandscape.matches; void closeFullscreen();
