@@ -21,16 +21,20 @@ function o(e = !1) {
 		a = void 0;
 	}), a;
 }
+const raulsPosterPath = "/m25iRuAwxnYTEBVdOH1h5c2V0gg.jpg";
+function isRaulsSeries(row) {
+	return row[1] === "tv" && Number(row[0]) === 336108;
+}
 function s(e) {
-	let t = e[8].map((e) => r[e] || e);
+	let t = e[8].map((e) => r[e] || e), posterPath = e[5] || (isRaulsSeries(e) ? raulsPosterPath : "");
 	return {
 		id: e[0],
 		type: e[1],
 		title: e[2],
 		year: e[3],
 		rating: e[4],
-		poster: e[5] ? "https://image.tmdb.org/t/p/w500" + e[5] : "/stream/icons/icon-512.png",
-		backdrop: e[6] ? "https://image.tmdb.org/t/p/original" + e[6] : e[5] ? "https://image.tmdb.org/t/p/w780" + e[5] : "/stream/icons/icon-512.png",
+		poster: posterPath ? "https://image.tmdb.org/t/p/w500" + posterPath : "/stream/icons/icon-512.png",
+		backdrop: e[6] ? "https://image.tmdb.org/t/p/original" + e[6] : posterPath ? "https://image.tmdb.org/t/p/w780" + posterPath : "/stream/icons/icon-512.png",
 		overview: e[7] || "Abra os detalhes para saber mais sobre este título.",
 		genres: t,
 		genre: t[0] || "Outros",
@@ -62,7 +66,7 @@ function c({ view: a, query: c, kids: l, onSelect: u, onSave: d, saved: f, user:
 		g("auto");
 	}, [c]);
 	let j = e.useMemo(() => {
-		let e = n(c.trim()).split(/\s+/).filter(Boolean), t = (_?.items || []).filter((t) => (T === "all" || (T === "movie" || T === "tv" ? t[1] === T : t[8].includes(T))) && e.every((e) => n(t[2] + " " + t[9]).includes(e)));
+		let e = n(c.trim()).split(/\s+/).filter(Boolean), rows = _?.items || [], hasRaulsSeries = e.length > 0 && e.every(token => "rauls".includes(token)) && rows.some(isRaulsSeries), t = rows.filter((t) => (!hasRaulsSeries || !(t[1] === "movie" && Number(t[0]) === 1875778 && n(t[2].trim()) === "rauls")) && (T === "all" || (T === "movie" || T === "tv" ? t[1] === T : t[8].includes(T))) && e.every((e) => n(t[2] + " " + t[9]).includes(e)));
 		return D === "rating" && t.sort((e, t) => t[4] - e[4] || t[3].localeCompare(e[3])), D === "year" && t.sort((e, t) => t[3].localeCompare(e[3]) || t[4] - e[4]), D === "name" && t.sort((e, t) => e[2].localeCompare(t[2], "pt-BR")), t;
 	}, [
 		_,
