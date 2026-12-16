@@ -45,7 +45,8 @@ async function request(path, token = "", options = {}) {
   if (!res.ok) throw new Error("Falha na solicitação");
   return res.json();
 }
-let chosen = null, published = [], editors = null;
+let published = [], editors = null;
+const watchVideo=new URLSearchParams(location.search).get("video");
 const playerArea=find("player"), playerTitle=find("videoTitulo");
 const playerBar=el("div"); playerBar.className="video-toolbar";
 playerTitle.before(playerBar); playerBar.append(playerTitle);
@@ -83,7 +84,28 @@ html.ziezo-video-lock,html.ziezo-video-lock body{overflow:hidden;overscroll-beha
   #player:is(.ziezo-video-expanded,:fullscreen) .video-expand{pointer-events:auto;min-height:44px;min-width:54px;padding:6px 12px;background:#0c0b09e8;border-color:#7b694f;color:#fff}
   #player:is(.ziezo-video-expanded,:fullscreen) .video-stage iframe{width:100%;height:100%;aspect-ratio:auto}
 }
-`;
+
+.grid .video-card-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 15px;color:#f1ece1;background:#171510;border:1px solid #392f22;border-radius:10px;text-decoration:none;font-weight:650}
+.grid .video-card-link:hover,.grid .video-card-link:focus-visible{border-color:#f1cc80}
+.grid .video-card-link span:last-child{color:#f1cc80;flex:none}
+html.ziezo-watch,html.ziezo-watch body{height:100%;background:#070706}
+.ziezo-watch header,.ziezo-watch main>p,.ziezo-watch main>h1,.ziezo-watch #lista,.ziezo-watch #areaAdm,.ziezo-watch footer{display:none!important}
+.ziezo-watch main{width:100%;height:100%;max-width:none;padding:0;margin:0}
+.ziezo-watch #publica{height:100%;margin:0;padding:0;border:0}
+.ziezo-watch #estado{margin:0;padding:16px}
+.ziezo-watch #estado:empty{display:none}
+.ziezo-watch #player:not(.ziezo-video-expanded):not(.ziezo-video-native){box-sizing:border-box;width:100%;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#070706}
+.ziezo-watch .video-toolbar{min-width:0;margin:0;padding:4px 0 8px;justify-content:flex-start}
+.ziezo-watch .video-toolbar h2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1rem}
+.ziezo-watch .watch-back{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;flex:none}
+.ziezo-watch #player:not(.ziezo-video-expanded):not(.ziezo-video-native) .video-stage{display:grid;place-items:center;width:100%;height:100%;min-width:0;min-height:0;max-width:none;border:0;border-radius:0}
+.ziezo-watch #player:not(.ziezo-video-expanded):not(.ziezo-video-native) iframe{width:100%;height:100%;min-height:0;aspect-ratio:auto;border-radius:0}
+@media (orientation:landscape) and (max-height:540px){
+  .ziezo-watch #player:not(.ziezo-video-expanded):not(.ziezo-video-native){grid-template-rows:minmax(0,1fr);position:relative;isolation:isolate;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  .ziezo-watch #player:not(.ziezo-video-expanded):not(.ziezo-video-native) .video-toolbar{position:absolute;z-index:2;top:max(5px,env(safe-area-inset-top,0px));left:max(6px,env(safe-area-inset-left,0px));padding:0;gap:6px;pointer-events:none}
+  .ziezo-watch #player:not(.ziezo-video-expanded):not(.ziezo-video-native) .video-toolbar h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ziezo-watch #player:not(.ziezo-video-expanded):not(.ziezo-video-native) .video-toolbar :is(.watch-back,button){pointer-events:auto;border:1px solid #69573e;border-radius:22px;background:#0c0b09e8;color:#fff;padding:6px 12px;font-size:.875rem;text-decoration:none}
+}`;
 document.head.append(playerCSS);
 const nativeExpanded=()=>document.fullscreenElement===playerArea || document.webkitFullscreenElement===playerArea;
 const fallbackExpanded=()=>playerArea.classList.contains("ziezo-video-expanded");
@@ -93,7 +115,9 @@ function fallbackPlayer(on) {
   updateFullscreen();
 }
 function updateFullscreen() {
-  const expanded=nativeExpanded()||fallbackExpanded();
+  const isNative=nativeExpanded();
+  playerArea.classList.toggle("ziezo-video-native",isNative);
+  const expanded=isNative||fallbackExpanded();
   const action=expanded?(expandedByRotation?"Voltar aos vídeos":"Sair da tela cheia"):"Tela cheia";
   fullscreen.textContent=expanded&&phoneLandscape.matches?"Sair":action;
   fullscreen.setAttribute("aria-label",action);
@@ -121,6 +145,7 @@ fullscreen.addEventListener("click",async()=>{
 document.addEventListener("fullscreenchange",updateFullscreen);
 document.addEventListener("webkitfullscreenchange",updateFullscreen);
 function syncRotation() {
+  if(watchVideo!==null) return;
   if (!phoneLandscape.matches) {
     rotationDismissed=false;
     if(expandedByRotation) void closeFullscreen();
@@ -144,42 +169,57 @@ window.addEventListener("pagehide",()=>{
   expandedByRotation=false; fallbackPlayer(false);
 });
 window.addEventListener("pageshow",syncRotation);
+function mountVideo(row) {
+  const src=drivePreview(row.drive_file_id,row.drive_resource_key);
+  if(!src) return false;
+  const frame=el("iframe");
+  frame.title=row.title;
+  frame.referrerPolicy="no-referrer";
+  frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-presentation");
+  frame.setAttribute("allow","fullscreen; encrypted-media");
+  frame.allowFullscreen=true;
+  frame.src=src;
+  playerTitle.textContent=row.title;
+  playerStage.replaceChildren(frame);
+  playerArea.hidden=false;
+  return true;
+}
 function draw() {
-  const state = find("estado");
-  state.textContent = published.length ? "" : "Nenhum vídeo publicado.";
-  const list = find("lista");
+  find("estado").textContent=published.length?"":"Nenhum vídeo publicado.";
+  const list=find("lista");
   list.replaceChildren();
-  const frameArea = find("player");
-  const current = published.find(row => row.slot === chosen);
-  if (!current) {
-    void closeFullscreen();
-    frameArea.hidden = true;
-    frameArea.querySelector("iframe")?.remove();
+  for(const row of published) {
+    const link=el("a");
+    link.className="video-card-link";
+    link.href="./?video="+row.slot;
+    link.target="_blank";
+    link.rel="noopener";
+    link.setAttribute("aria-label",row.title+" (abre em outra aba)");
+    const arrow=el("span","↗"); arrow.setAttribute("aria-hidden","true");
+    link.append(el("span",row.title),arrow);
+    list.append(link);
   }
-  for (const row of published) {
-    const button = el("button", row.title);
-    button.type = "button";
-    button.setAttribute("aria-pressed", String(row.slot === chosen));
-    button.addEventListener("click", () => {
-      const src = drivePreview(row.drive_file_id,row.drive_resource_key);
-      if (!src) return;
-      chosen = row.slot;
-      const frame = el("iframe");
-      frame.title = row.title;
-      frame.referrerPolicy = "no-referrer";
-      frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-presentation");
-      frame.setAttribute("allow","fullscreen; encrypted-media");
-      frame.allowFullscreen = true;
-      frame.src = src;
-      find("videoTitulo").textContent = row.title;
-      frameArea.querySelector("iframe")?.remove();
-      playerStage.append(frame);
-      frameArea.hidden = false;
-      syncRotation();
-      for (const control of list.querySelectorAll("button")) control.setAttribute("aria-pressed",String(control===button));
-    });
-    list.append(button);
+}
+async function startViewer(value) {
+  document.documentElement.classList.add("ziezo-watch");
+  const state=find("estado");
+  const back=el("a","Voltar");
+  back.className="watch-back"; back.href="./";
+  back.setAttribute("aria-label","Voltar aos vídeos institucionais");
+  playerBar.prepend(back);
+  function unavailable(message) {
+    const link=el("a","Voltar aos vídeos");
+    link.href="./"; state.textContent=message+" "; state.append(link);
   }
+  if(!/^[1-8]$/.test(value)) {unavailable("Vídeo indisponível.");return;}
+  state.textContent="Carregando vídeo…";
+  try {
+    const rows=await request(table+"?select="+fields+"&slot=eq."+value+"&published=eq.true");
+    const row=rows.length===1?rows[0]:null;
+    if(!row||!row.published||row.slot!==Number(value)||!mountVideo(row)){unavailable("Vídeo indisponível.");return}
+    state.textContent="";
+    document.title=row.title+" | ZIEZO Stream";
+  } catch {unavailable("Não foi possível carregar este vídeo.");}
 }
 function formFor(row) {
   const form = el("form");
@@ -212,7 +252,6 @@ function formFor(row) {
       if (result.length!==1 || result[0].slot!==row.slot) throw new Error("Not saved");
       editors = editors.map(item=>item.slot===row.slot?result[0]:item);
       const updated=editors.filter(item=>item.published&&drivePreview(item.drive_file_id,item.drive_resource_key));
-      if(chosen===row.slot){chosen=null;find("player").querySelector("iframe")?.remove();}
       published=updated;draw();
       state.textContent=checkbox.checked?"Publicado.":"Salvo sem publicar.";
     } catch {state.textContent="Não deu para salvar. Saia e entre novamente no Stream se sua sessão expirou.";}
@@ -265,4 +304,5 @@ async function start() {
     showAccessStatus("Não foi possível carregar o acesso de administrador. Volte ao Stream e confira se ainda está conectado.");
   }
 }
-void start();
+if(watchVideo===null) void start();
+else void startViewer(watchVideo);
