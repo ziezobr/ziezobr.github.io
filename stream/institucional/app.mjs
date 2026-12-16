@@ -49,6 +49,9 @@ let chosen = null, published = [], editors = null;
 const playerArea=find("player"), playerTitle=find("videoTitulo");
 const playerBar=el("div"); playerBar.className="video-toolbar";
 playerTitle.before(playerBar); playerBar.append(playerTitle);
+const playerStage=el("div"); playerStage.className="video-stage"; playerArea.append(playerStage);
+const phoneLandscape=window.matchMedia("(orientation: landscape) and (max-height: 540px) and (pointer: coarse)");
+let expandedByRotation=false, rotationDismissed=false;
 const fullscreen=el("button","Tela cheia");
 fullscreen.type="button";
 fullscreen.className="video-expand";
@@ -56,14 +59,26 @@ fullscreen.setAttribute("aria-pressed","false");
 playerBar.append(fullscreen);
 const playerCSS=el("style");
 playerCSS.textContent=`
-.video-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
+.video-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 10px}
 .video-toolbar h2{font-size:clamp(1rem,3.5vw,1.4rem);margin:0;overflow-wrap:anywhere}
-.video-expand{flex:none}
+.video-expand{flex:none;border-color:#685534;color:#f1cc80}
+.video-stage{background:#060605;border:1px solid #392f22;border-radius:14px;overflow:hidden}
+.video-stage iframe{border-radius:0}
 html.ziezo-video-lock,html.ziezo-video-lock body{overflow:hidden;overscroll-behavior:none}
-#player.ziezo-video-expanded,#player:fullscreen{display:flex;flex-direction:column;background:#060605;padding:8px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));box-sizing:border-box;color:#f1ece1}
+#player:is(.ziezo-video-expanded,:fullscreen){display:grid;grid-template-rows:auto minmax(0,1fr);background:#070706;padding:max(6px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-sizing:border-box;color:#f1ece1}
 #player.ziezo-video-expanded{position:fixed;inset:0;z-index:9999}
-#player.ziezo-video-expanded iframe,#player:fullscreen iframe{width:100%;min-height:0;height:0;flex:1;aspect-ratio:auto;border-radius:0}
-#player.ziezo-video-expanded .video-toolbar,#player:fullscreen .video-toolbar{margin:0 0 8px}
+#player:is(.ziezo-video-expanded,:fullscreen) .video-toolbar{min-width:0;margin:0;padding:0 0 5px;border-bottom:1px solid #28251f}
+#player:is(.ziezo-video-expanded,:fullscreen) .video-toolbar h2{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(.875rem,2.2vw,1.1rem);font-weight:600;letter-spacing:.012em}
+#player:is(.ziezo-video-expanded,:fullscreen) .video-expand{font-size:.875rem;line-height:1.1;padding:6px 12px;border-color:#514531;border-radius:22px;background:#16130f;color:#f1cc80}
+#player:is(.ziezo-video-expanded,:fullscreen) .video-stage{display:grid;place-items:center;min-width:0;min-height:0;container-type:size;border:0;border-radius:0;background:#070706}
+#player:is(.ziezo-video-expanded,:fullscreen) .video-stage iframe{display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-height:0;align-self:center;justify-self:center;border-radius:0}
+@supports (width:1cqw){
+  #player:is(.ziezo-video-expanded,:fullscreen) .video-stage iframe{width:min(100cqw,177.7778cqh);height:auto;aspect-ratio:16/9}
+}
+@media (orientation:landscape) and (max-height:540px){
+  #player:not(.ziezo-video-expanded) .video-stage{max-width:min(100%,calc((100vh - 80px) * 1.7778));max-width:min(100%,calc((100dvh - 80px) * 1.7778));margin-inline:auto}
+  #player:is(.ziezo-video-expanded,:fullscreen) .video-expand{padding-block:4px}
+}
 `;
 document.head.append(playerCSS);
 const nativeExpanded=()=>document.fullscreenElement===playerArea || document.webkitFullscreenElement===playerArea;
@@ -75,10 +90,11 @@ function fallbackPlayer(on) {
 }
 function updateFullscreen() {
   const expanded=nativeExpanded()||fallbackExpanded();
-  fullscreen.textContent=expanded?"Sair da tela cheia":"Tela cheia";
+  fullscreen.textContent=expanded?(expandedByRotation?"Voltar aos vídeos":"Sair da tela cheia"):"Tela cheia";
   fullscreen.setAttribute("aria-pressed",String(expanded));
 }
 async function closeFullscreen() {
+  expandedByRotation=false;
   fallbackPlayer(false);
   const exit=document.exitFullscreen||document.webkitExitFullscreen;
   if (nativeExpanded() && typeof exit==="function") {
@@ -86,7 +102,7 @@ async function closeFullscreen() {
   }
 }
 fullscreen.addEventListener("click",async()=>{
-  if(nativeExpanded()||fallbackExpanded()){await closeFullscreen();return}
+  if(nativeExpanded()||fallbackExpanded()){rotationDismissed=phoneLandscape.matches;await closeFullscreen();return}
   const request=playerArea.requestFullscreen||playerArea.webkitRequestFullscreen;
   if(typeof request==="function"){
     try {
@@ -98,10 +114,27 @@ fullscreen.addEventListener("click",async()=>{
 });
 document.addEventListener("fullscreenchange",updateFullscreen);
 document.addEventListener("webkitfullscreenchange",updateFullscreen);
+function syncRotation() {
+  if (!phoneLandscape.matches) {
+    rotationDismissed=false;
+    if(expandedByRotation) void closeFullscreen();
+    return;
+  }
+  if(!rotationDismissed&&!playerArea.hidden&&playerStage.querySelector("iframe")&&!nativeExpanded()&&!fallbackExpanded()){
+    expandedByRotation=true;
+    fallbackPlayer(true);
+  }
+}
+phoneLandscape.addEventListener("change",syncRotation);
 document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"&&fallbackExpanded()){event.preventDefault();fallbackPlayer(false);}
+  if(event.key==="Escape"&&fallbackExpanded()){
+    event.preventDefault(); rotationDismissed=phoneLandscape.matches; void closeFullscreen();
+  }
 });
-window.addEventListener("pagehide",()=>fallbackPlayer(false));
+window.addEventListener("pagehide",()=>{
+  expandedByRotation=false; fallbackPlayer(false);
+});
+window.addEventListener("pageshow",syncRotation);
 function draw() {
   const state = find("estado");
   state.textContent = published.length ? "" : "Nenhum vídeo publicado.";
@@ -131,8 +164,9 @@ function draw() {
       frame.src = src;
       find("videoTitulo").textContent = row.title;
       frameArea.querySelector("iframe")?.remove();
-      frameArea.append(frame);
+      playerStage.append(frame);
       frameArea.hidden = false;
+      syncRotation();
       for (const control of list.querySelectorAll("button")) control.setAttribute("aria-pressed",String(control===button));
     });
     list.append(button);
