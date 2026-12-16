@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; media-src 'self' https://archive.org https://*.archive.org; base-uri 'none'; form-action 'none'">
+<title>Teste do player nativo | ZIEZO Stream</title>
+<style>
+:root{color-scheme:dark;background:#080807;color:#f7f3e9;font:16px system-ui,sans-serif;--gold:#f1cc80}
+*{box-sizing:border-box} body{margin:0} a{color:var(--gold)}
+main{width:min(100%,1100px);margin:auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;gap:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a{padding:8px 0;text-underline-offset:3px}
+h1{margin:3px 0 0;font-size:clamp(1.2rem,4vw,1.8rem);line-height:1.12}
+header span{color:var(--gold);font-size:.7rem;font-weight:750;letter-spacing:.12em}
+.mode{display:flex;align-items:center;justify-content:flex-start;gap:4px;flex-wrap:wrap;justify-self:start;padding:3px;border:1px solid #42392a;border-radius:28px;background:#171511}
+.mode label{border-radius:22px;display:flex;align-items:center;min-height:44px;padding:0 13px;color:#eee7d9;cursor:pointer;font-weight:630;font-size:.875rem}
+#fit:checked~.mode label[for=fit],#fill:checked~.mode label[for=fill]{background:var(--gold);color:#180f05}
+#fit:focus-visible~.mode label[for=fit],#fill:focus-visible~.mode label[for=fill]{outline:2px solid #fff;outline-offset:1px}
+.mode-input{position:absolute;inline-size:1px;block-size:1px;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.stage{background:#000;border:1px solid #302a20;border-radius:14px;overflow:hidden;aspect-ratio:16/9;min-height:0}
+video{display:block;width:100%;height:100%;background:#000;object-fit:contain}
+#fill:checked~.stage video{object-fit:cover}
+#fill:checked~.stage{aspect-ratio:4/3}
+footer{color:#bdb5a6;font-size:.82rem;line-height:1.5}
+@media(orientation:landscape) and (max-height:540px){
+ main{width:100%;height:100vh;height:100dvh;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:4px 12px;padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+ header h1{font-size:1rem} header span{display:none} header a{font-size:.82rem}
+ .mode{justify-self:end} .mode label{min-height:38px}
+ .stage,#fill:checked~.stage{grid-column:1/-1;aspect-ratio:auto;border-radius:0}
+ footer{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden}
+}
+</style>
+</head>
+<body><main>
+<header><div><span>ZIEZO STREAM · DEMONSTRAÇÃO</span><h1>Teste do player nativo</h1></div><a href="/stream/institucional/">Voltar</a></header>
+<input class="mode-input" type="radio" name="mode" id="fit" checked>
+<input class="mode-input" type="radio" name="mode" id="fill">
+<div class="mode" role="group" aria-label="Enquadramento do vídeo"><label for="fit">Imagem inteira</label><label for="fill">Preencher tela</label></div>
+<div class="stage"><video controls playsinline preload="metadata" aria-label="Big Buck Bunny, vídeo de teste">
+<source src="/stream/videos/big-buck-bunny.webm" type="video/webm">
+<source src="https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4" type="video/mp4">
+Seu navegador não conseguiu abrir o player.
+</video></div>
+<footer>Vídeo de teste: <a href="https://studio.blender.org/projects/big-buck-bunny/">Big Buck Bunny</a>, © 2008 Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. “Preencher tela” pode cortar as bordas; “Imagem inteira” preserva todo o quadro.</footer>
+</main></body></html>
