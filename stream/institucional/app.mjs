@@ -46,6 +46,62 @@ async function request(path, token = "", options = {}) {
   return res.json();
 }
 let chosen = null, published = [], editors = null;
+const playerArea=find("player"), playerTitle=find("videoTitulo");
+const playerBar=el("div"); playerBar.className="video-toolbar";
+playerTitle.before(playerBar); playerBar.append(playerTitle);
+const fullscreen=el("button","Tela cheia");
+fullscreen.type="button";
+fullscreen.className="video-expand";
+fullscreen.setAttribute("aria-pressed","false");
+playerBar.append(fullscreen);
+const playerCSS=el("style");
+playerCSS.textContent=`
+.video-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
+.video-toolbar h2{font-size:clamp(1rem,3.5vw,1.4rem);margin:0;overflow-wrap:anywhere}
+.video-expand{flex:none}
+html.ziezo-video-lock,html.ziezo-video-lock body{overflow:hidden;overscroll-behavior:none}
+#player.ziezo-video-expanded,#player:fullscreen{display:flex;flex-direction:column;background:#060605;padding:8px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));box-sizing:border-box;color:#f1ece1}
+#player.ziezo-video-expanded{position:fixed;inset:0;z-index:9999}
+#player.ziezo-video-expanded iframe,#player:fullscreen iframe{width:100%;min-height:0;height:0;flex:1;aspect-ratio:auto;border-radius:0}
+#player.ziezo-video-expanded .video-toolbar,#player:fullscreen .video-toolbar{margin:0 0 8px}
+`;
+document.head.append(playerCSS);
+const nativeExpanded=()=>document.fullscreenElement===playerArea || document.webkitFullscreenElement===playerArea;
+const fallbackExpanded=()=>playerArea.classList.contains("ziezo-video-expanded");
+function fallbackPlayer(on) {
+  playerArea.classList.toggle("ziezo-video-expanded",on);
+  document.documentElement.classList.toggle("ziezo-video-lock",on);
+  updateFullscreen();
+}
+function updateFullscreen() {
+  const expanded=nativeExpanded()||fallbackExpanded();
+  fullscreen.textContent=expanded?"Sair da tela cheia":"Tela cheia";
+  fullscreen.setAttribute("aria-pressed",String(expanded));
+}
+async function closeFullscreen() {
+  fallbackPlayer(false);
+  const exit=document.exitFullscreen||document.webkitExitFullscreen;
+  if (nativeExpanded() && typeof exit==="function") {
+    try { await exit.call(document); updateFullscreen(); } catch { /* Native exit remains available in browser. */ }
+  }
+}
+fullscreen.addEventListener("click",async()=>{
+  if(nativeExpanded()||fallbackExpanded()){await closeFullscreen();return}
+  const request=playerArea.requestFullscreen||playerArea.webkitRequestFullscreen;
+  if(typeof request==="function"){
+    try {
+      await request.call(playerArea);
+      if(nativeExpanded()){updateFullscreen();return}
+    } catch { /* iPhone can refuse fullscreen for an embedded player. */ }
+  }
+  fallbackPlayer(true);
+});
+document.addEventListener("fullscreenchange",updateFullscreen);
+document.addEventListener("webkitfullscreenchange",updateFullscreen);
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&fallbackExpanded()){event.preventDefault();fallbackPlayer(false);}
+});
+window.addEventListener("pagehide",()=>fallbackPlayer(false));
 function draw() {
   const state = find("estado");
   state.textContent = published.length ? "" : "Nenhum vídeo publicado.";
@@ -54,6 +110,7 @@ function draw() {
   const frameArea = find("player");
   const current = published.find(row => row.slot === chosen);
   if (!current) {
+    void closeFullscreen();
     frameArea.hidden = true;
     frameArea.querySelector("iframe")?.remove();
   }
