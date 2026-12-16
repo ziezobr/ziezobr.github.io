@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'self' https://www.gstatic.com;img-src 'self';base-uri 'none';form-action 'none'">
+<title>ZIEZO Stream na TV</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0c;color:#f8f6f3;font:18px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:32px 22px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:16px}header img{width:42px;height:42px;border-radius:10px;vertical-align:middle;margin-right:10px}h1{font-size:clamp(2.3rem,6vw,4.5rem);line-height:1.05;letter-spacing:-.05em;margin:34px 0 12px}h2{font-size:1.35rem;margin:0 0 12px}p{color:#ccc7be;line-height:1.5;margin:0 0 18px}a{color:#f2cc82}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:24px 0}.card{padding:23px;border:1px solid #44392d;border-radius:18px;background:#161516}.action{display:inline-block;text-decoration:none;border:1px solid #70573b;border-radius:10px;padding:13px 16px;color:#171008;background:#f2cc82;font:700 .94rem system-ui;min-height:48px;cursor:pointer}select{display:block;width:100%;min-height:44px;background:#0b0b0c;color:#fff;border:1px solid #70573b;border-radius:8px;margin:6px 0 10px;padding:7px;font:inherit}button:disabled{opacity:.6;cursor:default}:focus{outline:3px solid #fff;outline-offset:4px}.status{font-size:.87rem;margin:13px 0 0}footer{font-size:.83rem;color:#ccc7be}
+</style>
+<script defer src="./cast.js"></script></head>
+<body><main><header><strong><img src="/stream/icons/icon-192.png" alt="">ZIEZO STREAM</strong><a href="/stream/">Voltar ao site</a></header>
+<h1>Assista na TV</h1><p>Escolha a opção que combina com o seu aparelho.</p>
+<div class="grid">
+<section class="card"><h2>Google TV e Android TV</h2><p>App Android para aparelhos com instalação de APK autorizada. Não é uma instalação pela Play Store.</p><a class="action" href="/stream/downloads/ZIEZO-STREAM-Android-2.3.3.apk">Baixar app Android</a></section>
+<section class="card"><h2>Chromecast e Google Cast</h2><p>No Chrome do computador, conecte-se à mesma rede da TV e teste com um vídeo de licença aberta.</p><label for="cast-source">Vídeo de teste</label><select id="cast-source"><option value="bunny">Big Buck Bunny</option><option value="steel">Tears of Steel</option></select><button class="action" id="cast-start" type="button" disabled>Transmitir vídeo de teste</button><p class="status" id="cast-status" role="status">Carregando Google Cast…</p></section>
+<section class="card"><h2>TV com navegador</h2><p>Abra o site no modo TV e navegue com as setas e o botão OK. A reprodução depende do navegador da TV e da fonte.</p><a class="action" href="/stream/?tv=on">Abrir em Modo TV</a></section>
+</div><footer>Vídeos de teste: <a href="https://studio.blender.org/projects/big-buck-bunny/">Big Buck Bunny</a> e <a href="https://mango.blender.org/">Tears of Steel</a>, Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Links externos não são transmitidos por este botão.</footer>
+</main></body></html>
