@@ -631,24 +631,65 @@ function updateAdminKPIs() {
   const list=$("#panel-course-list");
   if(list)list.innerHTML=S.courses.length?S.courses.map(c=>`<div class="app-row"><strong>${esc(c.title)}</strong><br><span class="dim">${esc(c.mode)} · ${esc(c.price)}</span></div>`).join(""):'<p class="dim">Nenhum curso cadastrado na demonstração.</p>';
 }
+const TRIAGE_REVIEW_AFTER_HOURS = 48;
+const pendingTriage = app => ["em_analise", "em_revisao"].includes(app.status);
+const triageAge = app => {
+  const created = Number(app.createdAt);
+  return Number.isFinite(created) && created > 0 ? Math.max(0, Math.floor((Date.now() - created) / 3600000)) : null;
+};
+const matchesTriageStage = (app, stage) => !stage || (stage === "pendentes" ? pendingTriage(app) : app.status === stage);
+function setTriageFilter(stage, clear = false) {
+  if (clear) for (const id of ["#triage-query", "#triage-job"]) { const field = $(id); if (field) field.value = ""; }
+  $("#triage-status").value = stage;
+  renderKanban();
+}
+function renderTriageJobs() {
+  const field = $("#triage-job");
+  if (!field) return;
+  const current = field.value;
+  const jobs = new Map();
+  S.applications.forEach(app => { if (app.jobId != null) jobs.set(String(app.jobId), app.jobTitle || "Vaga sem título"); });
+  const options = [...jobs].map(([id, title]) => {
+    const job = allJobs().find(j => String(j.id) === id);
+    const city = job?.city ? " · " + job.city : "";
+    return [id, title + city];
+  }).sort((a,b) => a[1].localeCompare(b[1],"pt-BR"));
+  field.replaceChildren(new Option("Todas as vagas", ""), ...options.map(([id,label]) => new Option(label,id)));
+  if (jobs.has(current)) field.value = current;
+}
 $("#triage-query")?.addEventListener("input",renderKanban);
+$("#triage-job")?.addEventListener("change",renderKanban);
+$("#triage-clear")?.addEventListener("click", () => { setTriageFilter("", true); $("#triage-query").focus(); });
+$("#triage-pending-link")?.addEventListener("click", () => setTriageFilter("pendentes", true));
 $("#triage-status")?.addEventListener("change",renderKanban);
 $$("[data-queue]").forEach(btn=>btn.addEventListener("click",()=>{
-  $("#triage-status").value=btn.dataset.queue;
-  renderKanban();
+  setTriageFilter(btn.dataset.queue);
 }));
 $("#seed-triage")?.addEventListener("click",()=>{
-  if(S.applications.some(a=>a.sample&&["em_analise","em_revisao"].includes(a.status))){$("#triage-query").value="";$("#triage-status").value="em_analise";renderPanel();toast("O exemplo já está na fila.");return;}
-  S.applications.unshift({id:Date.now(),jobId:"D01",jobTitle:"Auxiliar de limpeza",candidate:"Marina Exemplo",status:"em_analise",
-    screening:"Exemplo para conferir conhecimento e disponibilidade.",sample:true,demoResume:"Curriculo-de-exemplo.pdf",
-    resumeSummary:{jobSought:"Serviços gerais",education:"Ensino fundamental completo"},
-    questionAnswers:[{label:"Qual horário você prefere?",value:"Manhã"},{label:"Pode começar nas próximas duas semanas?",value:"Sim"}],createdAt:Date.now()});
-  save();$("#triage-query").value="";$("#triage-status").value="";renderPanel();
-  toast("Candidatura fictícia adicionada à fila.");
+  if (S.applications.some(app => app.sample)) {
+    setTriageFilter("", true);
+    toast("Os exemplos já estão no painel.");
+    return;
+  }
+  const now = Date.now();
+  const fixtures = [
+    {jobId:"D01", candidate:"Marina Exemplo", hours:55, status:"em_revisao", preference:"Manhã"},
+    {jobId:"D03", candidate:"Lucas Exemplo", hours:18, status:"em_analise", preference:"Tarde"},
+    {jobId:"D01", candidate:"Beatriz Exemplo", hours:2, status:"em_analise", preference:"Qualquer horário"}
+  ];
+  S.applications.unshift(...fixtures.map(({jobId, candidate, hours, status, preference}, i)=>({
+    id:now+i, jobId, jobTitle:SEED_JOBS.find(job=>job.id===jobId).title,
+    candidate, status, sample:true, createdAt:now-hours*3600000,
+    screening:"Candidatura fictícia para testar a fila.",
+    demoResume:"Curriculo-de-exemplo.pdf",
+    questionAnswers:[{label:"Qual horário você prefere?",value:preference}]
+  })));
+  save(); renderPanel(); setTriageFilter("", true);
+  toast("Três candidaturas fictícias carregadas.");
 });
 let pendingDecision=null;
 const demoEmployerEmail = "recrutamento@empresa-exemplo.test";
-const waitingForDecision = app => ["em_analise","em_revisao"].includes(app.status);
+const waitingForDecision = pendingTriage;
 $("#decision-cancel")?.addEventListener("click",()=>$("#decision-dialog").close());
 $("#decision-dialog")?.addEventListener("close",()=>{pendingDecision=null;});
 $("#decision-form")?.addEventListener("submit",e=>{
@@ -679,7 +720,11 @@ function renderPanel() {
   const pend = S.pendingJobs.length;
   const rev = S.applications.filter((a) => a.status === "em_revisao").length;
   const novas = S.applications.filter((a) => a.status === "em_analise").length;
+  const aged = S.applications.filter(a => pendingTriage(a) && (triageAge(a) ?? 0) >= TRIAGE_REVIEW_AFTER_HOURS).length;
+  const pendingLink = $("#triage-pending-link");
+  if (pendingLink) pendingLink.textContent = novas + rev ? "Ver pendentes (" + (novas + rev) + ")" : "Ver candidaturas";
   const prios = [];
+  if (aged) prios.push({t: aged === 1 ? "1 candidatura esperando há 48 h ou mais" : aged + " candidaturas esperando há 48 h ou mais", d:"Abra a fila para começar pelas mais antigas."});
   if (pend) prios.push({ t: `${pend} ${pend === 1 ? "vaga de empresa esperando" : "vagas de empresas esperando"} sua aprovação`, d: "Confira abaixo e aprove para publicar." });
   if (rev) prios.push({ t: `${rev} ${rev === 1 ? "candidatura" : "candidaturas"} para conferir à mão`, d: "O filtro automático deixou essas para você decidir, com o motivo escrito." });
   if (novas) prios.push({ t: `${novas} ${novas === 1 ? "candidatura nova" : "candidaturas novas"} recebidas`, d: "Veja no quadro de etapas, no fim desta página." });
@@ -699,6 +744,7 @@ function renderPanel() {
   $("#panel-plans").innerHTML = PLANS.map((p) => `<div class="app-row"><strong>${esc(p.name)}</strong> — R$ ${p.price},00 · ${esc(p.label)}</div>`).join("") + `<p class="dim">Pagamentos pela Asaas (Pix, cartão ou boleto). Nesta prévia, o pagamento é demonstrativo.</p>`;
   $("#rule-loyalty").value = S.settings.loyalty; $("#rule-veteran").value = S.settings.veteran;
   $("#rule-ref").value = S.settings.referral; $("#rule-bonus").value = S.settings.bonus;
+  renderTriageJobs();
   renderKanban();
 }
 function alertMatching(job) {
@@ -712,22 +758,27 @@ function renderKanban() {
   const kb = $("#kanban");
   if (!kb) return;
   const term=normalize($("#triage-query")?.value.trim()||""), stageFilter=$("#triage-status")?.value||"";
-  const byName=S.applications.filter(a=>!term||normalize(`${a.candidate} ${a.jobTitle}`).includes(term));
-  const shown=byName.filter(a=>!stageFilter||a.status===stageFilter);
+  const jobFilter = $("#triage-job")?.value || "";
+  const byName = S.applications.filter(a => (!jobFilter || String(a.jobId) === jobFilter) && (!term || normalize(`${a.candidate} ${a.jobTitle}`).includes(term)));
+  const shown = byName.filter(a => matchesTriageStage(a, stageFilter));
+  const pendingView = stageFilter === "pendentes";
+  if (pendingView) shown.sort((a,b) => (triageAge(b) ?? -1) - (triageAge(a) ?? -1) || (Number(a.createdAt)||0) - (Number(b.createdAt)||0));
   document.querySelectorAll("[data-queue]").forEach(b=>{
     const filter=b.dataset.queue;
     b.setAttribute("aria-pressed",String(filter===stageFilter));
-    b.querySelector("[data-queue-count]").textContent=String(filter?byName.filter(a=>a.status===filter).length:byName.length);
+    b.querySelector("[data-queue-count]").textContent=String(byName.filter(a=>matchesTriageStage(a,filter)).length);
   });
   if($("#triage-result"))$("#triage-result").textContent=`${shown.length} ${shown.length===1?"candidatura encontrada":"candidaturas encontradas"}`;
   kb.classList.toggle("filtered",!!stageFilter);
   if (!shown.length) {
     kb.innerHTML=`<div class="empty admin-empty"><strong>${S.applications.length?"Nenhum resultado com esses filtros":"Ainda não há candidaturas"}</strong><p class="dim">${S.applications.length?"Tente outro nome, vaga ou etapa.":"Carregue um exemplo ou envie uma candidatura pelo site de teste."}</p></div>`; return;
   }
-  kb.innerHTML = STAGES.filter(st=>!stageFilter||st.id===stageFilter).map((st) => {
-    const apps = shown.filter((a) => a.status === st.id);
+  const columns = pendingView ? [{id:"pendentes",label:"Pendentes · mais antigas primeiro"}] : STAGES.filter(st=>!stageFilter||st.id===stageFilter);
+  kb.innerHTML = columns.map(st => {
+    const apps = pendingView ? shown : shown.filter(a => a.status === st.id).sort((a,b)=>pendingTriage(a) ? (triageAge(b) ?? -1) - (triageAge(a) ?? -1) : 0);
     return `<div class="kan-col" data-stage="${esc(st.id)}"><h3><span>${esc(st.label)}</span><small>${apps.length}</small></h3>${apps.map((a) => `
       <div class="kan-card"><div class="kan-person"><span aria-hidden="true">${esc((a.candidate||"V").trim().charAt(0).toUpperCase())}</span><div><strong>${esc(a.candidate)}</strong><p>${esc(a.jobTitle)}</p></div></div>
+      ${pendingTriage(a) && triageAge(a) != null ? `<p class="dim">${triageAge(a) >= TRIAGE_REVIEW_AFTER_HOURS ? "<strong>Precisa de atenção:</strong> " : ""}${triageAge(a) === 0 ? "Recebida há menos de 1 h" : "Esperando há " + triageAge(a) + " h"}</p>` : ""}
       ${a.resumeSummary || a.answers || a.proofNote || a.questionAnswers?.length ? `<details class="screening-details">
         <summary>Ver currículo e respostas</summary>
         ${a.demoResume ? `<p><strong>Arquivo de teste:</strong> ${esc(a.demoResume)}</p>` : ""}

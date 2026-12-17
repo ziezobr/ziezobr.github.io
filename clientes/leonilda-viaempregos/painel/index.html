@@ -34,7 +34,7 @@
     <section data-admin-panel="visao-geral">
       <div class="admin-title"><div><h1 tabindex="-1">Hoje na agência</h1><p class="dim">Veja o que falta conferir antes de encaminhar currículos ou publicar vagas.</p></div><a class="btn-big btn-primary admin-simple-action" href="#nova-vaga">Cadastrar vaga</a></div>
       <div class="admin-stats"><a class="admin-stat" href="#vagas"><span>Vagas no site</span><strong id="stat-open">0</strong><small>Abrir quadro de vagas</small></a><a class="admin-stat" href="#vagas"><span>Vagas para aprovar</span><strong id="stat-pending">0</strong><small>Enviadas por empresas</small></a><a class="admin-stat" href="#candidaturas"><span>Candidaturas na fila</span><strong id="stat-review">0</strong><small>Recebidas e em conferência</small></a><a class="admin-stat" href="#candidaturas"><span>Decisões registradas</span><strong id="stat-completed">0</strong><small>Aprovadas e reprovadas</small></a></div>
-      <section class="card admin-agenda"><h2>Precisa de atenção</h2><div id="panel-priorities" class="cards-3"></div><div class="row-gap admin-fast"><a class="btn-mini primary" href="#candidaturas">Analisar candidaturas</a><a class="btn-mini" href="#vagas-empresas">Ver pedidos de vagas</a></div></section>
+      <section class="card admin-agenda"><h2>Precisa de atenção</h2><div id="panel-priorities" class="cards-3"></div><div class="row-gap admin-fast"><a class="btn-mini primary" id="triage-pending-link" href="#candidaturas">Ver candidaturas</a><a class="btn-mini" href="#vagas-empresas">Ver pedidos de vagas</a></div></section>
     </section>
     <section data-admin-panel="vagas" hidden>
       <div class="admin-title"><div><p class="kicker">Vagas</p><h1 tabindex="-1">Gestão de vagas</h1><p class="dim">Confira os pedidos das empresas e publique vagas de teste.</p></div></div>
@@ -67,12 +67,14 @@
         </form></section></div>
     </section>
     <section data-admin-panel="candidaturas" hidden>
-      <div class="admin-title"><div><h1 tabindex="-1">Candidaturas</h1><p class="dim">Confira o currículo e as respostas. Se aprovar, o sistema encaminha o currículo por e-mail. Nesta prévia, o envio é simulado.</p></div><button class="btn-big btn-ghost admin-simple-action" type="button" id="seed-triage">Carregar exemplo</button></div>
+      <div class="admin-title"><div><h1 tabindex="-1">Candidaturas</h1><p class="dim">Confira o currículo e as respostas. Se aprovar, o sistema encaminha o currículo por e-mail. Nesta prévia, o envio é simulado.</p></div><button class="btn-big btn-ghost admin-simple-action" type="button" id="seed-triage">Carregar exemplos</button></div>
       <div class="card admin-filter">
+       <div><label for="triage-job" class="field-label">Filtrar por vaga</label><select id="triage-job" class="field"><option value="">Todas as vagas</option></select></div>
        <div><label for="triage-query" class="field-label">Buscar candidato ou vaga</label><input id="triage-query" class="field" type="search" placeholder="Ex.: Limpeza"/></div>
-       <div hidden><label for="triage-status" class="field-label">Etapa</label><select id="triage-status" class="field"><option value="">Todas as etapas</option><option value="em_analise">Recebidas</option><option value="em_revisao">A conferir</option><option value="encaminhado">Encaminhadas</option><option value="aprovado">Selecionadas pela empresa</option><option value="reprovado">Não aprovadas</option></select></div>
+       <div hidden><label for="triage-status" class="field-label">Etapa</label><select id="triage-status" class="field"><option value="">Todas as etapas</option><option value="pendentes">Pendentes</option><option value="em_analise">Recebidas</option><option value="em_revisao">A conferir</option><option value="encaminhado">Encaminhadas</option><option value="aprovado">Selecionadas pela empresa</option><option value="reprovado">Não aprovadas</option></select></div>
       </div>
-      <div class="queue-filters" role="group" aria-label="Filtrar candidaturas por etapa"><button class="queue-filter" type="button" data-queue="" aria-pressed="true">Todas <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="em_analise" aria-pressed="false">Recebidas <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="em_revisao" aria-pressed="false">A conferir <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="encaminhado" aria-pressed="false">Encaminhadas <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="aprovado" aria-pressed="false">Selecionadas <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="reprovado" aria-pressed="false">Não aprovadas <small data-queue-count>0</small></button></div>
+      <div class="queue-filters" role="group" aria-label="Filtrar candidaturas por etapa"><button class="queue-filter" type="button" data-queue="" aria-pressed="true">Todas <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="pendentes" aria-pressed="false">Pendentes <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="em_analise" aria-pressed="false">Recebidas <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="em_revisao" aria-pressed="false">A conferir <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="encaminhado" aria-pressed="false">Encaminhadas <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="aprovado" aria-pressed="false">Selecionadas <small data-queue-count>0</small></button><button class="queue-filter" type="button" data-queue="reprovado" aria-pressed="false">Não aprovadas <small data-queue-count>0</small></button></div>
+      <button class="btn-mini" type="button" id="triage-clear">Limpar filtros</button>
       <p id="triage-result" class="dim" role="status"></p>
       <div class="kanban" id="kanban" aria-label="Candidaturas por etapa" tabindex="0"></div>
     </section>
@@ -121,6 +123,6 @@
    </form>
   </dialog>
 <div class="toast hidden" id="toast" role="status"></div>
-<script src="../app.js?v=busca-triagem"></script>
+<script src="../app.js?v=fila-leonilda-20261216"></script>
 </body>
 </html>
