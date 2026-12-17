@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-TWmoOr4XKawKhd96mQbYuf9NBLjaONYybTHaLg+3V8Q='; style-src 'unsafe-inline'; img-src 'self'; connect-src https://jxmkyzpscscajnnkerhd.supabase.co https://ziezo-videos.renzorfx.chatgpt.site; media-src https://ziezo-videos.renzorfx.chatgpt.site; base-uri 'none'; form-action 'none'"><title>Vídeos institucionais | ZIEZO Stream</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-W6lmnV7BLqoJ/5BTTOEUe5qtHwjQYhphc6k51ZzS8MQ='; style-src 'unsafe-inline'; img-src 'self'; connect-src https://jxmkyzpscscajnnkerhd.supabase.co https://ziezo-videos.renzorfx.chatgpt.site; media-src https://ziezo-videos.renzorfx.chatgpt.site; base-uri 'none'; form-action 'none'"><title>Vídeos institucionais | ZIEZO Stream</title>
 <style>
 :root{color-scheme:dark;--fg:#f1ece1;--muted:#bbb2a3;--gold:#f1cc80;--line:#392f22;--panel:#171510;background:#0c0b09;color:var(--fg);font:16px system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}header{border-bottom:1px solid var(--line);padding:20px clamp(18px,5vw,54px)}header strong{letter-spacing:.11em}header strong span{color:var(--gold);font-size:.78em;margin-left:.4em}a{color:var(--gold)}header a{float:right}main{max-width:1040px;padding:38px 20px 64px;margin:auto}h1{font-size:clamp(2rem,7vw,3.35rem);line-height:1.05;margin:8px 0 14px;letter-spacing:-.045em}p{color:var(--muted);line-height:1.5}.eyebrow{font-size:.75rem;color:var(--gold);letter-spacing:.16em;font-weight:700}.section{border-top:1px solid var(--line);margin-top:34px;padding-top:20px}button{border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--fg);font:inherit;font-weight:650;min-height:44px;padding:9px 14px;cursor:pointer}button:hover,.selected{border-color:var(--gold)}button:disabled{opacity:.55;cursor:wait}button.primary{background:var(--gold);color:#1b150a;border-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:13px}.video-card-link{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--fg);text-decoration:none;font-weight:650}.video-card-link:hover,.video-card-link:focus-visible{border-color:var(--gold)}.video-card-link span:last-child{color:var(--gold)}form{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}form h3{margin:0 0 12px}label{display:block;margin:12px 0;color:var(--muted)}input:not([type=checkbox]){display:block;width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#0e0d0b;color:var(--fg);font:inherit;padding:8px;margin-top:5px}input[type=checkbox]{accent-color:var(--gold)}[role=status]{margin-bottom:0}footer{margin-top:32px;color:var(--muted);font-size:.9rem}[hidden]{display:none!important}
 
@@ -14,12 +14,12 @@
 <section class="section" id="r2Admin" aria-labelledby="r2AdminHeading" hidden>
 <h2 id="r2AdminHeading">Gerenciar biblioteca</h2>
 <p>O upload é salvo como rascunho. O público só vê os vídeos que você publicar.</p>
-<form id="r2Form"><label for="r2Name">Título</label><input id="r2Name" maxlength="120" required><label for="r2File">Arquivo MP4 ou WebM (até 512 MB)</label><input id="r2File" type="file" accept=".mp4,.webm,video/mp4,video/webm" required><p>Para iPhone, prefira MP4 (H.264 e AAC).</p><button class="primary" id="r2Submit">Enviar vídeo</button><progress id="r2Progress" max="100" value="0" hidden aria-label="Progresso do envio"></progress><p id="r2UploadState" role="status"></p></form>
+<form id="r2Form"><label for="r2Name">Título</label><input id="r2Name" maxlength="120" required><label for="r2File">Arquivo MP4 ou WebM (até 2 GB)</label><input id="r2File" type="file" accept=".mp4,.webm,video/mp4,video/webm" required><p>Para iPhone, prefira MP4 (H.264 e AAC).</p><button class="primary" id="r2Submit">Enviar vídeo</button><progress id="r2Progress" max="100" value="0" hidden aria-label="Progresso do envio"></progress><p id="r2UploadState" role="status"></p></form>
 <div id="r2AdminList" class="grid"></div></section>
 <details class="section" id="r2Legacy"><summary>Links anteriores do Google Drive</summary>
 <section id="publica" class="section" aria-label="Vídeos publicados"><p id="estado" role="status">Carregando vídeos…</p><div class="grid" id="lista"></div></section>
 <section class="section" id="areaAdm" hidden><button type="button" id="manage" aria-expanded="false" aria-controls="editores" class="primary">Gerenciar vídeos</button><div id="editores" hidden><p>Cole um link do Drive por espaço. Se quiser que o público assista, deixe o arquivo original disponível como leitor e marque “Exibir no site”.</p><div class="grid" id="formularios"></div></div></section>
-</details><footer>© ZIEZO. Vídeos institucionais da marca.</footer></main><script type="module" src="./app.mjs?v=drive-links1"></script><script>const API='https://ziezo-videos.renzorfx.chatgpt.site/api/institucional';
+</details><section class="section" id="r2Access"><details id="r2AccessDetails"><summary>Área administrativa</summary><p id="r2AccessStatus" role="status">Entre no Stream com sua conta de administrador, no mesmo navegador.</p><button type="button" id="r2Check">Verificar acesso</button> <a href="/stream/">Voltar ao Stream</a></details></section><footer>© ZIEZO. Vídeos institucionais da marca.</footer></main><script type="module" src="./app.mjs?v=drive-links1"></script><script>const API='https://ziezo-videos.renzorfx.chatgpt.site/api/institucional';
 const $=i=>document.getElementById(i);
 const make=(t,v)=>{const n=document.createElement(t);if(v!==undefined)n.textContent=v;return n};
 const safeId=id=>typeof id==='string'&&/^[a-f0-9-]{36}$/.test(id);
@@ -29,11 +29,12 @@ function token(){
  try{const t=JSON.parse(localStorage.getItem('sb-jxmkyzpscscajnnkerhd-auth-token')||'null')?.access_token;return typeof t==='string'&&t.length<=12000?t:''}catch{return ''}
 }
 async function call(path,method='GET',body){
- const headers={};if(path.startsWith('/admin/')){const jwt=token();if(!jwt)throw Error('Entre novamente no Stream.');headers.Authorization='Bearer '+jwt}
+ const headers={};if(path.startsWith('/admin/')){const jwt=token();if(!jwt)throw Error('Entre novamente no Stream.');headers['X-Ziezo-Session']=jwt}
  if(typeof body==='string')headers['Content-Type']='application/json';
  const r=await fetch(API+path,{method,headers,body,credentials:'omit',cache:'no-store',redirect:'error'});
  if(r.status===204)return null;
  const data=await r.json().catch(()=>null);
+ if(r.status===401)throw Error('Sua sessão não foi reconhecida. Volte ao Stream, entre novamente e verifique aqui.');
  if(!r.ok)throw Error(data?.error||'Não foi possível acessar a biblioteca.');
  return data;
 }
@@ -74,7 +75,7 @@ $('r2File').onchange=()=>{const f=$('r2File').files[0];if(f&&!$('r2Name').value)
 $('r2Form').onsubmit=async event=>{
  event.preventDefault();
  const file=$('r2File').files[0], title=$('r2Name').value.trim(), ext=file?.name.split('.').pop().toLowerCase(), bar=$('r2Progress');
- if(!file||!file.size||file.size>512*1024*1024||!['mp4','webm'].includes(ext)||!title){status('r2UploadState','Escolha um MP4 ou WebM de até 512 MB e informe o título.');return;}
+ if(!file||!file.size||file.size>2*1024*1024*1024||!['mp4','webm'].includes(ext)||!title){status('r2UploadState','Escolha um MP4 ou WebM de até 2 GB e informe o título.');return;}
  const controls=[$('r2Submit'),$('r2Name'),$('r2File')];controls.forEach(x=>x.disabled=true);
  bar.hidden=false;bar.value=0;status('r2UploadState','Preparando upload…');let path;
  try{
@@ -94,5 +95,20 @@ $('r2Form').onsubmit=async event=>{
  finally{controls.forEach(x=>x.disabled=false);bar.hidden=true}
 };
 if(new URLSearchParams(location.search).has('video'))$('r2Legacy').open=true;
-refresh();if(token())admin().catch(()=>{});
+
+async function verifyAdmin(show=false){
+ const button=$('r2Check');
+ if(show)$('r2AccessDetails').open=true;
+ if(!token()){status('r2AccessStatus','Você não está conectado ao Stream neste navegador. Entre no Stream e volte aqui.');return;}
+ button.disabled=true;
+ status('r2AccessStatus','Verificando sua sessão…');
+ try{await admin();status('r2AccessStatus','Acesso liberado.');$('r2Access').hidden=true;if(show)$('r2Admin').scrollIntoView({block:'start'});}
+ catch(e){status('r2AccessStatus',e.message==='Failed to fetch'?'O servidor de vídeos não respondeu. Tente verificar novamente.':e.message);}
+ finally{button.disabled=false;}
+}
+$('r2Check').onclick=()=>verifyAdmin(true);
+refresh();
+if(new URLSearchParams(location.search).has('admin'))verifyAdmin(true);
+else if(token())verifyAdmin();
+
 </script></html>
