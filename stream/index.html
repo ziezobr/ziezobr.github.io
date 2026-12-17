@@ -14,5 +14,8 @@
 @media (max-width: 600px) {
  .premium-stream:not(.tv-mode):has(.search-field input:focus) .glass-mobile-dock { display:none; }
 }
+@media (max-width: 600px) { .ziezo-typing-search .premium-stream:not(.tv-mode) .glass-mobile-dock { display:none!important; } }
 </style>
-</head><body><div id="root"></div><script defer src="/stream/downloads/novo-link.js"></script></body></html>
+</head><body><div id="root"></div><script defer src="/stream/downloads/novo-link.js"></script><script>
+(() => { const el=document.documentElement; const update=()=>el.classList.toggle('ziezo-typing-search',!!document.activeElement?.matches('.search-field input')); document.addEventListener('focusin',update); document.addEventListener('focusout',()=>requestAnimationFrame(update)); })();
+</script></body></html>
