@@ -34,7 +34,7 @@ function s(e) {
 		title: e[2],
 		year: e[3],
 		rating: e[4],
-		poster: e[5] ? "https://image.tmdb.org/t/p/w500" + e[5] : "/stream/icons/icon-512.png",
+		poster: e[1] === "tv" && e[0] === 336108 || e[1] === "movie" && e[0] === 1875778 ? "/stream/assets/rauls-poster.webp" : e[5] ? "https://image.tmdb.org/t/p/w500" + e[5] : "/stream/icons/icon-512.png",
 		backdrop: e[6] ? "https://image.tmdb.org/t/p/original" + e[6] : e[5] ? "https://image.tmdb.org/t/p/w780" + e[5] : "/stream/icons/icon-512.png",
 		overview: e[7] || "Abra os detalhes para saber mais sobre este título.",
 		genres: t,
