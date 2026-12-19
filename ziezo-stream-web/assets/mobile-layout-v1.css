@@ -1,0 +1,38 @@
+@media (max-width: 650px) {
+ .premium-stream:not(.tv-mode) { --mobile-gutter: 18px; }
+ .premium-stream:not(.tv-mode) > main:has(> .browse-page) { width:100%; max-width:600px; margin-inline:auto; padding-inline:0; box-sizing:border-box; }
+ .premium-stream:not(.tv-mode) .browse-page { width:100%; max-width:600px; margin-inline:auto; padding-inline:var(--mobile-gutter); box-sizing:border-box; }
+ .premium-stream:not(.tv-mode) .browse-page > :is(h1,.eyebrow,.browse-intro) { text-align:center; margin-inline:auto; }
+ .premium-stream:not(.tv-mode) .browse-intro { max-width:38ch; line-height:1.65; }
+ .premium-stream:not(.tv-mode) .search-field { width:100%; min-width:0; box-sizing:border-box; margin-inline:auto; }
+ .premium-stream:not(.tv-mode) .search-field input { min-width:0; font-size:16px; }
+ .premium-stream:not(.tv-mode) .provider-catalog .browse-filters { display:flex; flex-direction:column; align-items:stretch; gap:16px; }
+ .premium-stream:not(.tv-mode) .provider-catalog .browse-filters > div:first-child { text-align:center; align-items:center; }
+ .premium-stream:not(.tv-mode) .provider-catalog .browse-filters > div:last-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; width:100%; }
+ .premium-stream:not(.tv-mode) .provider-catalog .browse-filters select { width:100%; min-width:0; max-width:100%; min-height:46px; font-size:12px; padding-inline:10px; }
+ .premium-stream:not(.tv-mode) .provider-catalog .browse-filters button { grid-column:1/-1; width:100%; min-height:44px; }
+ .premium-stream:not(.tv-mode) .provider-catalog .tmdb-hint { text-align:center; line-height:1.6; }
+ .premium-stream:not(.tv-mode) .catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 12px; width:100%; margin-inline:auto; }
+ .premium-stream:not(.tv-mode) .catalog-grid .title-card { min-width:0; width:100%; }
+ .premium-stream.premium-home:not(.tv-mode) .hero-copy { width:100%; max-width:100%; text-align:center; margin-inline:auto; }
+ .premium-stream.premium-home:not(.tv-mode) .hero-copy :is(h1,.hero-description,.hero-overview) { margin-inline:auto; }
+ .premium-stream.premium-home:not(.tv-mode) :is(.hero-copy .meta,.hero-kicker,.hero-pagination) { justify-content:center; }
+ .premium-stream.premium-home:not(.tv-mode) .hero-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+ .premium-stream.premium-home:not(.tv-mode) .hero-actions > button { min-height:44px; }
+ .premium-stream.premium-home:not(.tv-mode) .home-content { padding-inline:var(--mobile-gutter); }
+ .premium-stream.premium-home:not(.tv-mode) .section-head { display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; }
+ .premium-stream.premium-home:not(.tv-mode) .section-head > div:first-child { width:100%; min-width:0; }
+ .premium-stream.premium-home:not(.tv-mode) .rail-arrows { display:flex; justify-content:center; gap:8px; }
+ .premium-stream.premium-home:not(.tv-mode) .rail { padding-inline:0; scroll-padding-inline:0; mask-image:none; -webkit-mask-image:none; }
+ .premium-stream:not(.tv-mode) .site-footer { align-items:center; text-align:center; padding-inline:var(--mobile-gutter); padding-bottom:calc(108px + env(safe-area-inset-bottom)); }
+ .premium-stream:not(.tv-mode) .site-footer > :is(nav,div) { justify-content:center; flex-wrap:wrap; }
+ .premium-stream:not(.tv-mode) .mobile-player-help { justify-content:center; text-align:center; }
+ .premium-stream:not(.tv-mode) .embed-heading { flex-wrap:wrap; justify-content:center; text-align:center; gap:12px; }
+ .premium-stream:not(.tv-mode) .embed-access { align-items:center; text-align:center; }
+}
+@media (max-width: 360px) {
+ .premium-stream:not(.tv-mode) { --mobile-gutter:14px; }
+ .premium-stream:not(.tv-mode) .provider-catalog .browse-filters > div:last-child { grid-template-columns:minmax(0,1fr); }
+ .premium-stream:not(.tv-mode) .provider-catalog .browse-filters select { font-size:14px; }
+ .premium-stream.premium-home:not(.tv-mode) .hero-actions > button:not(.icon-button) { flex:1 1 110px; padding-inline:10px; font-size:12px; }
+}
