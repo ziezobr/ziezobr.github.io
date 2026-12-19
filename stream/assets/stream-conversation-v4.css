@@ -1,0 +1,25 @@
+.zo-review-switch{display:flex;gap:7px;margin:12px 0}.zo-review-switch button,.zo-forum button{padding:7px 10px;color:#f0dbaf;background:#272117;border:1px solid #79623d;border-radius:8px}.zo-review-switch button[aria-pressed=true]{color:#20180d;background:#efcd86}.zo-forum{font-size:14px}.zo-forum form,.zo-forum-feed,.zo-forum article,.zo-forum .zo-thread-replies{display:grid;gap:8px}.zo-forum form{padding:10px;border:1px solid #ffffff24;border-radius:9px;margin:10px 0}.zo-forum article{padding:10px;border:1px solid #ffffff24;border-radius:8px;overflow-wrap:anywhere}.zo-forum .zo-thread-replies{padding-left:10px;border-left:1px solid #79623d}.zo-forum p,.zo-forum h3{margin:0;white-space:pre-wrap}.zo-forum .zo-forum-by{color:#e5c780;font-size:12px}.zo-forum .zo-forum-hint{color:#c9bca7;font-size:12px}.zo-forum-actions{display:flex;gap:6px;flex-wrap:wrap}.zo-forum :is(select,textarea,input:not([type=checkbox])){width:100%;min-width:0;box-sizing:border-box;background:#110f0f;border:1px solid #79623d;border-radius:7px;color:#fff7e8;padding:8px;font:16px system-ui}.zo-forum label{display:grid;gap:4px}.zo-forum label.zo-forum-opt{display:flex;gap:8px;align-items:flex-start}.zo-forum input[type=checkbox]{accent-color:#e5c780}.zo-forum-status{color:#eece89;margin-bottom:8px!important}.zo-forum-status:empty{display:none}.zo-forum button:disabled{opacity:.58}
+.zo-review-switch{position:sticky;top:-1px;z-index:2;background:#191716;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 0;margin-top:8px;border-bottom:1px solid #ffffff1a}
+.zo-review-switch button{min-width:0;white-space:normal}
+.zo-forum .zo-feed-heading{margin:13px 0 7px;font-size:1rem}.zo-forum-highlights{display:grid;gap:9px}.zo-forum-highlights article button{justify-self:start}.zo-forum>button{margin:8px 0}.zo-legacy-feedback{color:#e5c780}
+:root{color-scheme:dark}
+.zo-community-page{margin:0;background:#0c0b0b;color:#f6f1e9;font:16px/1.55 system-ui,sans-serif}
+.zo-community-page [hidden]{display:none!important}
+.zo-community-page a{color:#efce8c}
+.zo-community-top{border-bottom:1px solid #ffffff23;background:#151311;padding:12px max(16px,env(safe-area-inset-left))}
+.zo-community-top>div{max-width:1090px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.zo-community-brand{display:flex;align-items:center;gap:9px;font-weight:750;text-decoration:none}
+.zo-community-brand img{width:34px;height:34px;border-radius:7px}
+.zo-community-home{font-size:14px}
+.zo-community-page main{max-width:1090px;margin:auto;padding:24px clamp(14px,4vw,34px) 65px}
+.zo-community-page main>h1{font-size:clamp(2rem,7vw,3.1rem);line-height:1.12;margin:0 0 6px;font-weight:750;letter-spacing:-.034em}
+.zo-community-page main>p{color:#d3c5ad;margin:0 0 16px}
+.zo-community-page .zo-forum button,.zo-community-signin{cursor:pointer;color:#f0dbaf;background:#272117;border:1px solid #79623d;border-radius:8px;min-height:42px;font:650 14px system-ui,sans-serif;padding:8px 12px}
+.zo-community-page .zo-forum .zo-forum-primary{background:#eccd87;color:#21180c;border-color:#eccd87;margin:10px 0}
+.zo-community-page .zo-forum form:empty{display:none}
+.zo-community-page .zo-forum form{max-width:640px;background:#171411;padding:14px}
+.zo-community-groups{display:grid;gap:16px;margin:10px 0 16px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.zo-community-panel{padding:14px;background:#151311;border:1px solid #ffffff20;border-radius:12px;min-width:0}
+.zo-community-page .zo-forum .zo-feed-heading{margin:0 0 10px;font-size:1.05rem;color:#f3e7ce}
+.zo-community-page :focus-visible{outline:2px solid #e5c780;outline-offset:3px}
+@media(max-width:650px){.zo-community-groups{grid-template-columns:minmax(0,1fr)}}
