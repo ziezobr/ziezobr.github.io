@@ -1,0 +1,87 @@
+(() => {
+'use strict';
+const ref='jxmkyzpscscajnnkerhd', key="sb_publishable_WOSBOFaeQdYlQ09_ip_bfw_00nnHY9N", base='https://'+ref+'.supabase.co/rest/v1/rpc/';
+const getSession=()=>{try{const s=JSON.parse(localStorage.getItem('sb-'+ref+'-auth-token')||'null');return s?.access_token&&s?.user?.id&&!s.user.is_anonymous&&(!s.expires_at||Number(s.expires_at)>Date.now()/1000)?s:null;}catch{return null;}};
+const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
+const btn=(text,fn)=>{const b=node('button',text);b.type='button';b.addEventListener('click',fn);return b;};
+const enc=async(path,body,s)=>{
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+ try{const res=await fetch(base+path,{method:body?'POST':'GET',cache:'no-store',credentials:'omit',signal:ctl.signal,headers:{apikey:key,...(s?{Authorization:'Bearer '+s.access_token}:{}),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+ if(!res.ok){let data=null;try{data=await res.json();}catch{}throw Object.assign(new Error('community'),{code:data?.code,status:res.status});}
+ return res.status===204?null:await res.json();
+ }finally{clearTimeout(timer);}
+};
+const errorText=e=>e.status===401||e.status===403?'Entre novamente pra continuar.':e.code==='P0429'?'Você já publicou bastante por agora. Aguarde alguns minutos.':e.code==='22023'?'Confira os campos e retire links, e-mails ou telefones.':'Não deu pra concluir. Tente de novo.';
+function setup(d){
+ if(d.dataset.zoForum)return;d.dataset.zoForum='1';
+ const area=d.querySelector('.zo-forum'), main=d.querySelector('.zo-review-main'), tabs=[...d.querySelectorAll('[data-zo-section]')];
+ let view='review', ticket=0, formParent=null;
+ const status=node('p','','zo-forum-status');status.setAttribute('role','status');
+ const compose=node('div'), feed=node('div','','zo-forum-feed');
+ const head=node('p','Indique um filme ou uma série e converse com a comunidade.','zo-forum-hint');
+ area.append(head,status,compose,feed);
+ const requestLogin=()=>{d.close();document.querySelector('#root .glass-header-actions .glass-login')?.click();};
+ const author=(value)=>node('strong',value||'Perfil anônimo','zo-forum-by');
+ const note=(text)=>{status.textContent=text;};
+ function makeForm(parent=null){
+  formParent=parent?.id||null;compose.replaceChildren();
+  const s=getSession();if(!s){compose.append(btn('Entrar para participar',requestLogin));return;}
+  const f=node('form');const titleLabel=node('label','Nome do filme ou série'), input=node('input'), kindLabel=node('label','Tipo'), select=node('select');
+  const contentLabel=node('label',parent?'Sua resposta':'Por que você recomenda?'),body=node('textarea');body.maxLength=500;body.required=true;body.rows=3;contentLabel.append(body);
+  if(!parent){input.maxLength=100;input.required=true;titleLabel.append(input);for(const [k,label] of [['movie','Filme'],['series','Série']]){const o=node('option',label);o.value=k;select.append(o);}kindLabel.append(select);f.append(titleLabel,kindLabel);}
+  else {f.append(node('p','Respondendo a: '+parent.title));}
+  f.append(contentLabel);
+  const nickname=String(s.user.user_metadata?.display_name||'').trim();
+  const show=node('input');show.type='checkbox';
+  const nick=node('input');nick.maxLength=40;nick.placeholder='Nome de exibição';nick.hidden=true;nick.value=nickname.includes('@')?'':nickname.slice(0,40);nick.setAttribute('aria-label','Nome de exibição público');
+  const consent=node('label','','zo-forum-opt');consent.append(show,node('span','Mostrar meu nome de exibição neste post'));f.append(consent,nick);
+  show.addEventListener('change',()=>{nick.hidden=!show.checked;nick.required=show.checked;});
+  f.append(node('p','O texto fica público. Não coloque telefone, e-mail, links ou outros dados pessoais.','zo-forum-hint'));
+  const submit=node('button',parent?'Publicar resposta':'Publicar indicação');submit.type='submit';f.append(submit);if(parent)f.append(btn('Cancelar resposta',()=>makeForm()));
+  f.addEventListener('submit',async e=>{
+   e.preventDefault();const current=getSession();if(!current||current.user.id!==s.user.id){requestLogin();return;}
+   submit.disabled=true;note('Publicando…');
+   try{await enc('ziezo_forum_post',{p_parent:parent?.id||null,p_kind:parent?null:select.value,p_title:parent?null:input.value.trim(),p_body:body.value.trim(),p_name:show.checked?nick.value.trim():null},current);makeForm();await refresh(true);note('Publicado.');}
+   catch(e){note(errorText(e));}finally{submit.disabled=false;}
+  });
+  compose.append(f);if(parent){body.focus();f.scrollIntoView({block:'nearest'});}
+ }
+ async function action(entry,method){
+  const session=getSession();if(!session){requestLogin();return;}
+  if(method==='ziezo_forum_remove'&&!window.confirm('Remover esta publicação?'))return;
+  if(method==='ziezo_forum_report'&&!window.confirm('Denunciar este conteúdo? Ele será ocultado para você.'))return;
+  try{await enc(method,{p_id:entry.id},session);await refresh(true);note(method==='ziezo_forum_remove'?'Publicação removida.':'Denúncia recebida.');}
+  catch(e){note(errorText(e));}
+ }
+ function renderThread(entry,parent){
+  const n=node('article');if(!parent)n.append(node('h3',(entry.kind==='series'?'Série: ':'Filme: ')+entry.title));
+  n.append(author(entry.display_name),node('p',entry.body));
+  const actions=node('div','','zo-forum-actions');
+  if(!parent)actions.append(btn('Responder',()=>getSession()?makeForm(entry):requestLogin()));
+  if(getSession())actions.append(entry.mine?btn('Remover',()=>action(entry,'ziezo_forum_remove')):btn('Denunciar',()=>action(entry,'ziezo_forum_report')));
+  if(actions.children.length)n.append(actions);
+  if(!parent && Array.isArray(entry.replies)&&entry.replies.length){const replies=node('div','','zo-thread-replies');for(const r of entry.replies)replies.append(renderThread(r,entry));n.append(replies);}
+  return n;
+ }
+ async function refresh(force=false){
+  const i=++ticket;feed.replaceChildren(node('p','Carregando recomendações…'));
+  try{
+   let data;const session=getSession();
+   try{data=await enc('ziezo_forum_feed',null,session);}catch(e){if(!session||e.status!==401)throw e;data=await enc('ziezo_forum_feed',null,null);}
+   if(i!==ticket||view!=='forum'||!d.open)return;
+   feed.replaceChildren();for(const entry of (Array.isArray(data)?data:[]))feed.append(renderThread(entry,null));
+   if(!feed.children.length)feed.append(node('p','Ainda não há recomendações. Seja o primeiro a indicar um título.'));
+  }catch(e){if(i===ticket&&view==='forum')feed.replaceChildren(node('p','Não deu para carregar as recomendações.'),btn('Tentar novamente',()=>refresh()));}
+ }
+ function choose(section){
+  view=section;const open=section==='forum';main.hidden=open;area.hidden=!open;
+  for(const b of tabs)b.setAttribute('aria-pressed',String(b.dataset.zoSection===section));
+  if(open){note('');if(!formParent||!compose.children.length)makeForm();void refresh();}
+  else ++ticket;
+ }
+ for(const b of tabs)b.addEventListener('click',()=>choose(b.dataset.zoSection));
+ d.addEventListener('close',()=>{formParent=null;compose.replaceChildren();choose('review');});
+}
+new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)if(n.nodeType===1&&n.matches('dialog.zo-review-dialog'))setup(n);}).observe(document.body,{childList:true});
+const existing=document.querySelector('dialog.zo-review-dialog');if(existing)setup(existing);
+})();
