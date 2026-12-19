@@ -1,0 +1,14 @@
+/* The normal site keeps app downloads at the end of the home page. */
+.premium-stream .premium-explore-title,
+.premium-stream .premium-explore-title + .discovery-deck,
+.premium-stream:not(.tv-mode) .glass-header-actions > button[aria-label="Baixar APK Android"] {display:none!important}
+.premium-stream.premium-home:not(.tv-mode) .home-content .install-strip{display:grid!important;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;margin:24px 0 38px;padding:16px 18px;border:1px solid #d4b26f3d;border-radius:14px;background:#171510;color:#f7f1e5}
+.premium-stream.premium-home:not(.tv-mode) .install-strip .install-mark{width:52px;height:52px;margin:0}
+.premium-stream.premium-home:not(.tv-mode) .install-strip h2{margin:0 0 4px;font-size:clamp(1rem,2vw,1.25rem)}
+.premium-stream.premium-home:not(.tv-mode) .install-strip p{margin:0;color:#d1c6b3;font-size:.875rem}
+.premium-stream.premium-home:not(.tv-mode) .install-strip button{min-height:44px;white-space:nowrap}
+@media(max-width:650px){
+.premium-stream.premium-home:not(.tv-mode) .home-content .install-strip{grid-template-columns:42px minmax(0,1fr);gap:10px 12px;padding:13px}
+.premium-stream.premium-home:not(.tv-mode) .install-strip .install-mark{width:42px;height:42px}
+.premium-stream.premium-home:not(.tv-mode) .install-strip button{grid-column:2;justify-self:start;white-space:normal}
+}
