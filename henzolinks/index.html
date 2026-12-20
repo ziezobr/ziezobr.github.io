@@ -215,6 +215,20 @@
           to { opacity: 1; transform: translateY(0); }
         }
       }
+      .avatar.avatar--full {
+        width: clamp(232px, 68vw, 284px);
+        height: auto;
+        aspect-ratio: 1;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 34%, #6d4b31 0%, #3c2b20 56%, #1e1916 100%);
+        border: 1px solid var(--separator);
+      }
+      .avatar--full img {
+        display: block;
+        width: 61%;
+        height: auto;
+        border-radius: 3px;
+      }
     h2 { margin: 0 0 12px 4px; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--text-secondary); }
 .link-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .links { gap: 28px; }
@@ -235,7 +249,7 @@
   <body>
     <main class="page">
       <section class="profile" aria-label="Perfil">
-        <img class="avatar" src="/henzolinks/assets/henzo-perfil-20261220.webp" width="336" height="336" alt="Foto de Henzo" fetchpriority="high" />
+        <div class="avatar avatar--full"><img src="/henzolinks/assets/henzo-foto-inteira-v1.webp" width="480" height="600" alt="Foto de Henzo" fetchpriority="high" /></div>
         <h1>Henzo</h1>
         <p class="handle">@renzorfx</p><p class="intro">Meus projetos, minhas redes.<br>Tudo começa com uma conexão.</p>
 <div class="profile-tools" hidden id="share-tools"><button type="button" id="share-page">Compartilhar perfil</button><button type="button" id="copy-page">Copiar link</button></div><p id="share-status" role="status" class="share-status"></p>
