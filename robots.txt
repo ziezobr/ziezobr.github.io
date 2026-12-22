@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ziezo.com.br/sitemap.xml
+Sitemap: https://ziezo.com.br/stream/sitemap.xml
