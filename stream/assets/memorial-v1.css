@@ -1,0 +1,31 @@
+.premium-stream .zo-memorial {
+  margin: 0 clamp(16px, 3.5vw, 64px);
+  min-height:82px;
+  display:flex; align-items:center; justify-content:center; position:relative;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  color:#e9e7e5;
+}
+.premium-stream .zo-memorial::before, .premium-stream .zo-memorial::after {
+  content:""; height:1px; background:rgba(218,185,105,.18); flex:1; min-width:0;
+}
+.premium-stream .zo-memorial-button {
+  color:inherit; font:inherit; font-weight:600; font-size:15px;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  padding:5px 18px; background:none; border:0; border-radius:12px; cursor:pointer;
+  min-height:64px; box-shadow:none; text-align:center; min-width:0; max-width:100%;
+}
+.premium-stream .zo-memorial-button img {width:82px; height:72px; object-fit:contain; display:block; flex-shrink:0;}
+.premium-stream .zo-memorial-text {line-height:1.25;}
+.premium-stream .zo-memorial-like {display:inline-flex; align-items:center; gap:6px; flex-shrink:0; color:#d9b969; font-variant-numeric:tabular-nums;}
+.premium-stream .zo-memorial-button[aria-pressed="true"] .zo-memorial-like svg {fill:currentColor;}
+.premium-stream .zo-memorial-button:focus-visible {outline:2px solid #d9b969; outline-offset:2px;}
+.premium-stream .zo-memorial-button:hover .zo-memorial-like {color:#f2d68d;}
+.premium-stream .zo-memorial-status:not(:empty) {font-size:11px;color:#c0b8a9;position:absolute;right:8px;bottom:1px;background:#0b0b0c;padding:0 4px;border-radius:3px;}
+@media(max-width:600px){
+  .premium-stream .zo-memorial {margin:0 16px;min-height:73px;}
+  .premium-stream .zo-memorial-button {padding:4px 2px; gap:6px; font-size:12px; min-height:62px; flex:0 1 auto;}
+  .premium-stream .zo-memorial-button img {width:58px;height:61px;}
+  .premium-stream .zo-memorial-like {gap:4px;}
+  .premium-stream .zo-memorial-like svg {width:16px;height:16px;}
+  .premium-stream .zo-memorial::before,.premium-stream .zo-memorial::after {background:none;}
+}
