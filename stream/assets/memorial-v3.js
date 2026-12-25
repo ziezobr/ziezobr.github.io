@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const BACKEND='https://ziezo-backend-proprio.henzonline007.workers.dev';
-const root=document.getElementById('root'); if(!root) return;
+let root=document.getElementById('root');
 let card,button,number,status,busy=false,total=1200;
 const liked=()=>{try{return !!localStorage.getItem('ziezo-memorial-like')}catch{return false}};
 const paint=()=>{if(!card)return;number.textContent=total.toLocaleString('pt-BR');button.setAttribute('aria-pressed',String(liked()));};
@@ -24,6 +24,6 @@ function sync(){let anchor=null;const heads=root.querySelectorAll('h2,h3');for(c
  if(!anchor){card?.remove();return;}
  if(!card)card=create();
  if(card.nextElementSibling!==anchor){anchor.before(card);paint();refresh();}}
-new MutationObserver(sync).observe(root,{childList:true,subtree:true});
-sync();
+const start=()=>{root=document.getElementById('root');if(!root)return;new MutationObserver(sync).observe(root,{childList:true,subtree:true});sync();};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
