@@ -45,3 +45,5 @@ arm();
 })();
 /* Preferência dublado: selo na janela do player */
 (() => { const add=()=>{const h=document.querySelector('.player-modal .embed-heading .eyebrow'); if(h&&!h.dataset.dub){h.dataset.dub='1'; h.textContent+=' · DUBLADO (se abrir legendado, troque o áudio no player)';}}; new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true}); add(); })();
+/* Janela do player limpa: esconde botões redundantes */
+(() => { const KEEP=/voltar ao catálogo|trocar episódio/i; const clean=()=>{document.querySelectorAll('.player-modal .embed-access .secondary').forEach(b=>{ if(!KEEP.test(b.textContent)) b.style.display='none'; }); const n=document.querySelector('.player-modal .embed-notes'); if(n) n.style.display='none';}; new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true}); clean(); })();
