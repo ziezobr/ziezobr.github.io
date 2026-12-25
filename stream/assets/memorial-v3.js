@@ -24,6 +24,6 @@ function sync(){let anchor=null;const heads=root.querySelectorAll('h2,h3');for(c
  if(!anchor){card?.remove();return;}
  if(!card)card=create();
  if(card.nextElementSibling!==anchor){anchor.before(card);paint();refresh();}}
-const start=()=>{root=document.getElementById('root');if(!root)return;new MutationObserver(sync).observe(root,{childList:true,subtree:true});sync();};
+const start=()=>{root=document.getElementById('root');if(!root)return;new MutationObserver(sync).observe(root,{childList:true,subtree:true});sync();setInterval(sync,1000);};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
