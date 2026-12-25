@@ -27,7 +27,7 @@ async function refreshPublic(job){
  const summary=q('.zo-public-summary'), items=q('.zo-public-items');
  summary.textContent='Carregando avaliações…';items.replaceChildren();
  try{
-  const res=await fetch(endpoint+'rpc/ziezo_stream_public_reviews',{headers:{apikey:publicKey},cache:'no-store',credentials:'omit'});
+  const res=await fetch('https://telegram-supabase-storage.henzonline007.workers.dev/cache/rest/v1/rpc/ziezo_stream_public_reviews',{cache:'no-store',credentials:'omit'});
   if(!res.ok)throw new Error('unavailable');
   const data=await res.json();
   if(job!==epoch||!dialog.open)return;
