@@ -1,0 +1,14 @@
+/* Janela do player nas cores do site: preto quente + dourado */
+.player-modal,.glass-cinema .embed-cinema,.glass-cinema .player-shell{background:#0d0b08!important;border-color:rgba(230,211,170,.28)!important;color:#f7f1e3!important}
+.player-modal .embed-heading .eyebrow{color:#e6c87a!important}
+.player-modal .embed-episode-label{color:#cbbd9d!important}
+.player-modal .player-protection{color:#e6c87a!important;border-color:rgba(230,200,122,.45)!important;background:rgba(230,200,122,.08)!important}
+.player-modal .embed-access,.player-modal .embed-controls{background:#14110b!important;border-color:rgba(230,211,170,.18)!important;color:#e9dfc9!important}
+.player-modal .embed-access .secondary,.player-modal .embed-controls .secondary,.player-modal .icon-button{background:#1c1710!important;border:1px solid rgba(230,211,170,.35)!important;color:#f3e9d2!important}
+.player-modal .embed-access .secondary:hover,.player-modal .icon-button:hover{background:#2a2113!important;border-color:#e6c87a!important;color:#ffe9b0!important}
+.player-modal .embed-access select,.player-modal .embed-controls select{background:#14110b!important;border:1px solid rgba(230,211,170,.4)!important;color:#f7f1e3!important}
+.player-modal .embed-access label,.player-modal .embed-controls label{color:#e9dfc9!important}
+.player-modal .embed-notes,.player-modal .embed-access p,.player-modal .embed-access small{color:#b7a888!important}
+.player-modal .embed-notes strong,.player-modal .embed-access strong{color:#e6c87a!important}
+.player-modal .embed-loading{background:#0d0b08!important;color:#cbbd9d!important}
+.player-modal .modal-close{background:#1c1710!important;border:1px solid rgba(230,211,170,.35)!important;color:#f3e9d2!important}

@@ -1,4 +1,4 @@
-/* ZIEZO STREAM: se o player não for usado em 30s (ex.: "não encontrada"),
+/* ZIEZO STREAM: se o player não for usado em 10s (ex.: "não encontrada"),
    troca automaticamente para o próximo provedor. Clique no vídeo cancela. */
 (() => {
 'use strict';
@@ -38,8 +38,10 @@ function arm() {
     setter.call(sel, next);
     sel.dispatchEvent(new Event('change', { bubbles: true }));
     toast(`O vídeo não iniciou — trocando para o player ${NAMES[next]}…`);
-  }, 30000);
+  }, 10000);
 }
 new MutationObserver(arm).observe(document.documentElement, { childList: true, subtree: true });
 arm();
 })();
+/* Preferência dublado: selo na janela do player */
+(() => { const add=()=>{const h=document.querySelector('.player-modal .embed-heading .eyebrow'); if(h&&!h.dataset.dub){h.dataset.dub='1'; h.textContent+=' · DUBLADO (se abrir legendado, troque o áudio no player)';}}; new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true}); add(); })();
