@@ -48,7 +48,7 @@ arm();
 /* Janela do player limpa: esconde botões redundantes */
 (() => { const KEEP=/voltar ao catálogo|trocar episódio/i; const clean=()=>{document.querySelectorAll('.player-modal .embed-access .secondary').forEach(b=>{ if(!KEEP.test(b.textContent)) b.style.display='none'; }); const n=document.querySelector('.player-modal .embed-notes'); if(n) n.style.display='none';}; new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true}); clean(); })();
 /* Homenagem Atreus e Fiona no rodapé (sem polling, sem custo) */
-(() => { const add=()=>{ if(document.getElementById('ziezo-memorial')) return; const f=document.querySelector('footer'); if(!f) return;
+(() => { const add=()=>{ if(document.getElementById('ziezo-memorial')) return; const f=document.querySelector('.site-footer,footer'); if(!f) return;
  const d=document.createElement('div'); d.id='ziezo-memorial';
  d.style.cssText='text-align:center;padding:26px 16px 8px;color:#cbbd9d;font:500 15px system-ui';
  let liked=false; try{liked=!!localStorage.getItem('ziezo-memorial-like')}catch{}
