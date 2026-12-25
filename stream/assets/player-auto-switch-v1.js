@@ -76,3 +76,61 @@ function sync(){let anchor=null;const heads=root.querySelectorAll('h2,h3');for(c
 const start=()=>{root=document.getElementById('root');if(!root)return;new MutationObserver(sync).observe(root,{childList:true,subtree:true});sync();setInterval(sync,1000);};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+
+/* Presença + aba Admin (dashboard ao vivo) */
+(() => {
+'use strict';
+const BACKEND='https://ziezo-backend-proprio.henzonline007.workers.dev';
+const token=()=>{try{return JSON.parse(localStorage.getItem('ziezo-session')||'null')?.token||null}catch{return null}};
+let device=localStorage.getItem('ziezo-device');
+if(!device){device=Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem('ziezo-device',device)}catch{}}
+async function ping(){try{const t=token();await fetch(BACKEND+'/presence',{method:'POST',headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:JSON.stringify({device})});}catch{}}
+ping();setInterval(ping,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping();});
+let panel=null,timer=null;
+const fmt=n=>Number(n||0).toLocaleString('pt-BR');
+function card(label,value,sub){return `<div style="background:#17171c;border:1px solid #ffffff1a;border-radius:16px;padding:16px"><div style="color:#b8b2a4;font-size:12px;text-transform:uppercase;letter-spacing:.08em">${label}</div><div style="font-size:32px;font-weight:800;color:#f5efe0;margin:4px 0">${fmt(value)}</div><div style="color:#8f8a7d;font-size:12px">${sub||''}</div></div>`;}
+async function load(){
+  const body=panel.querySelector('[data-body]');
+  try{
+    const r=await fetch(BACKEND+'/admin/stats',{headers:{Authorization:'Bearer '+token()}});
+    const d=await r.json();if(!r.ok)throw 0;
+    const max=Math.max(1,...d.porDia.map(x=>x.n));
+    body.innerHTML=`
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+      ${card('Ativos agora',d.ativosAgora,`${fmt(d.logadosAgora)} logados · ${fmt(d.visitantesAgora)} visitantes`)}
+      ${card('Usuários total',d.total,`${fmt(d.migrados)} migrados · ${fmt(d.legacy)} ainda no antigo`)}
+      ${card('Novos hoje',d.novosHoje,`${fmt(d.novos7)} nos últimos 7 dias`)}
+      ${card('Ativos 24h',d.ativosHoje,'apareceram no site')}
+      ${card('Avaliações',d.avaliacoes,'')}
+      ${card('Curtidas memorial',d.likes,'')}
+    </div>
+    <h3 style="color:#f5efe0;margin:22px 0 8px">Cadastros por dia (14 dias)</h3>
+    <div style="display:flex;align-items:flex-end;gap:6px;height:90px">${d.porDia.map(x=>`<div title="${x.d}: ${x.n}" style="flex:1;background:linear-gradient(#e8c877,#b98a2e);border-radius:6px 6px 0 0;height:${Math.max(4,x.n/max*100)}%"></div>`).join('')||'<span style="color:#8f8a7d">Sem cadastros no período</span>'}</div>
+    <h3 style="color:#f5efe0;margin:22px 0 8px">Online agora</h3>
+    <div style="color:#d8d2c2;font-size:14px;line-height:1.7">${d.online.map(o=>o.email||'Visitante').join('<br>')||'Ninguém nos últimos 5 min'}</div>
+    <h3 style="color:#f5efe0;margin:22px 0 8px">Cadastros recentes</h3>
+    <div style="color:#d8d2c2;font-size:14px;line-height:1.7">${d.recentes.map(u=>`${u.email} <span style="color:#8f8a7d">· ${String(u.created_at).slice(0,16)}${u.legacy?' · antigo':''}</span>`).join('<br>')}</div>
+    <p style="color:#8f8a7d;font-size:12px;margin-top:18px">Atualiza sozinho a cada 10 segundos · ${new Date().toLocaleTimeString('pt-BR')}</p>`;
+  }catch{body.innerHTML='<p style="color:#e8c877">Não consegui carregar. Confira se você está logado na conta admin.</p>';}
+}
+function open(){
+  if(panel){panel.remove();panel=null;clearInterval(timer);return;}
+  panel=document.createElement('div');
+  panel.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(5,5,8,.82);backdrop-filter:blur(8px);overflow:auto;padding:24px 16px';
+  panel.innerHTML=`<div style="max-width:980px;margin:0 auto;background:#101014;border:1px solid #ffffff22;border-radius:22px;padding:22px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="color:#f5efe0;margin:0">Admin · ZIEZO Stream</h2>
+    <button data-close style="background:#e8c877;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer">Fechar</button></div>
+    <div data-body style="margin-top:18px;color:#d8d2c2">Carregando…</div></div>`;
+  panel.querySelector('[data-close]').onclick=open;
+  document.body.appendChild(panel);load();timer=setInterval(load,10000);
+}
+async function checkAdmin(){
+  const t=token();if(!t||document.querySelector('[data-zo-admin]'))return;
+  try{const r=await fetch(BACKEND+'/admin/stats',{headers:{Authorization:'Bearer '+t}});if(!r.ok)return;}catch{return;}
+  const b=document.createElement('button');b.textContent='Admin';b.dataset.zoAdmin='1';
+  b.style.cssText='position:fixed;right:16px;bottom:16px;z-index:9998;background:#e8c877;color:#141005;border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
+  b.onclick=open;document.body.appendChild(b);
+}
+checkAdmin();setInterval(checkAdmin,15000);
+})();
