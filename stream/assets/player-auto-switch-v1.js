@@ -93,7 +93,7 @@ function card(label,value,sub){return `<div style="background:#17171c;border:1px
 async function load(){
   const body=panel.querySelector('[data-body]');
   try{
-    const r=await fetch(BACKEND+'/admin/stats',{headers:{Authorization:'Bearer '+token()}});
+    const r=await fetch(BACKEND+'/admin/stats',{headers:{Authorization:'Bearer '+token(),'X-Admin-Password':sessionStorage.getItem('ziezo-admin-pw')||''}});
     const d=await r.json();if(!r.ok)throw 0;
     const max=Math.max(1,...d.porDia.map(x=>x.n));
     body.innerHTML=`
@@ -112,7 +112,7 @@ async function load(){
     <h3 style="color:#f5efe0;margin:22px 0 8px">Cadastros recentes</h3>
     <div style="color:#d8d2c2;font-size:14px;line-height:1.7">${d.recentes.map(u=>`${u.email} <span style="color:#8f8a7d">· ${String(u.created_at).slice(0,16)}${u.legacy?' · antigo':''}</span>`).join('<br>')}</div>
     <p style="color:#8f8a7d;font-size:12px;margin-top:18px">Atualiza sozinho a cada 10 segundos · ${new Date().toLocaleTimeString('pt-BR')}</p>`;
-  }catch{body.innerHTML='<p style="color:#e8c877">Não consegui carregar. Confira se você está logado na conta admin.</p>';}
+  }catch{sessionStorage.removeItem('ziezo-admin-pw');body.innerHTML='<p style="color:#e8c877">Senha errada ou sem acesso. Feche e tente de novo.</p>';}
 }
 function open(){
   if(panel){panel.remove();panel=null;clearInterval(timer);return;}
@@ -125,12 +125,13 @@ function open(){
   panel.querySelector('[data-close]').onclick=open;
   document.body.appendChild(panel);load();timer=setInterval(load,10000);
 }
-async function checkAdmin(){
+function myEmail(){try{const t=token();return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch{return ''}}
+function checkAdmin(){
   const t=token();if(!t||document.querySelector('[data-zo-admin]'))return;
-  try{const r=await fetch(BACKEND+'/admin/stats',{headers:{Authorization:'Bearer '+t}});if(!r.ok)return;}catch{return;}
+  if(myEmail().toLowerCase()!=='henzonline007@gmail.com')return;
   const b=document.createElement('button');b.textContent='Admin';b.dataset.zoAdmin='1';
   b.style.cssText='position:fixed;right:16px;bottom:16px;z-index:9998;background:#e8c877;color:#141005;border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
-  b.onclick=open;document.body.appendChild(b);
+  b.onclick=()=>{if(!panel&&!sessionStorage.getItem('ziezo-admin-pw')){const pw=prompt('Senha do Admin:');if(!pw)return;sessionStorage.setItem('ziezo-admin-pw',pw);}open();};document.body.appendChild(b);
 }
 checkAdmin();setInterval(checkAdmin,15000);
 })();
