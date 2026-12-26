@@ -4,11 +4,11 @@
 window.fetch=async(...a)=>{const r=await f(...a);
  try{const ct=r.headers.get('content-type')||'';
   if(ct.includes('json')){const t=await r.clone().text();
-   if(/Duna: Parte|Homem-Aranha: Um Novo Dia/.test(t)){
+   if(/Duna: Parte|Homem-Aranha: Um Novo Dia|A Hipótese do Amor/.test(t)){
     const hp={id:224377,title:'Harry Potter',year:'2026',type:'tv',rating:7.4,overview:'Harry descobre que é bruxo e entra para Hogwarts. Temporada 1 já começou.',genre:'Sci-fi e fantasia',genres:['Sci-fi e fantasia'],runtime:'60 min/episódio',durationMinutes:60,poster:'https://image.tmdb.org/t/p/w780/zqhAvZvEQ51ocWegraztkwAEucN.jpg',backdrop:'https://image.tmdb.org/t/p/w1280/zqhAvZvEQ51ocWegraztkwAEucN.jpg',sourceUrl:'https://www.themoviedb.org/tv/224377'};
     let d=JSON.parse(t);
     const walk=o=>{if(Array.isArray(o))return o.map(walk);
-     if(o&&typeof o==='object'){if(/Duna: Parte|Homem-Aranha: Um Novo Dia/.test(o.title||o.name||''))return {...o,...hp};
+     if(o&&typeof o==='object'){if(/Duna: Parte|Homem-Aranha: Um Novo Dia|A Hipótese do Amor/.test(o.title||o.name||''))return {...o,...hp};
       for(const k in o)o[k]=walk(o[k]);}return o};
     d=walk(d);
     return new Response(JSON.stringify(d),{status:r.status,headers:r.headers});
