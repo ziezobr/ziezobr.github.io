@@ -887,3 +887,9 @@ const badge=()=>{try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}')
 document.querySelectorAll('.episode-list>*').forEach(el=>{const id=el.textContent.trim().slice(0,80);
  if(v[id]&&!el.querySelector('.zo-badge')){const b=document.createElement('span');b.className='zo-badge';b.textContent='✓ Visto';el.prepend(b);el.style.opacity='.6';}});}catch{}};
 new MutationObserver(badge).observe(document.body,{childList:true,subtree:true});badge();})();
+
+/* Dialog fullscreen */
+(()=>{const st=document.createElement('style');st.textContent=`
+dialog, dialog.modal, .modal{position:fixed!important;inset:0!important;width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important}
+dialog::backdrop{background:#070709!important}
+`;document.head.appendChild(st);})();
