@@ -893,3 +893,13 @@ new MutationObserver(badge).observe(document.body,{childList:true,subtree:true})
 dialog, dialog.modal, .modal{position:fixed!important;inset:0!important;width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important}
 dialog::backdrop{background:#070709!important}
 `;document.head.appendChild(st);})();
+
+/* Visto v53 */
+document.addEventListener('DOMContentLoaded',()=>{
+ const idOf=el=>{const m=el.textContent.match(/\d+\.\s*[^\n]{1,60}/);return m?m[0]:el.textContent.trim().slice(0,60)};
+ const badge=()=>{try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');
+  document.querySelectorAll('article').forEach(el=>{if(v[idOf(el)]&&!el.querySelector('.zo-badge')){const b=document.createElement('span');b.className='zo-badge';b.textContent='✓ Visto';el.prepend(b);el.style.opacity='.6';}});}catch{}};
+ new MutationObserver(badge).observe(document.body,{childList:true,subtree:true});badge();
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('article');if(!card)return;
+  try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');v[idOf(card)]=1;localStorage.setItem('zo-vistos',JSON.stringify(v))}catch{}},true);
+});
