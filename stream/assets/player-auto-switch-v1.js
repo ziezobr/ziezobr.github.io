@@ -136,6 +136,7 @@ function open(){
 function myEmail(){try{const s=JSON.parse(localStorage.getItem('ziezo-session')||'null');if(s?.user?.email)return s.user.email;const t=token();return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch{return ''}}
 function checkAdmin(){
   if(document.querySelector('[data-zo-admin]')||!document.body)return;
+  if(myEmail().toLowerCase()!=='henzonline007@gmail.com')return;
   
   const b=document.createElement('button');b.textContent='Admin';b.dataset.zoAdmin='1';
   b.style.cssText='position:fixed;right:16px;bottom:16px;z-index:9998;background:#e8c877;color:#141005;border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
@@ -664,3 +665,10 @@ st.textContent=`.zo-memorial,.zo-memorial:hover{background:#121218!important;bor
 .zo-memorial-button,.zo-memorial-button:hover{background:transparent!important;color:#f5efe0!important;box-shadow:none!important;transform:none!important}
 .zo-memorial-button:hover .zo-memorial-like{color:inherit!important}`;
 document.head.appendChild(st); })();
+
+/* Admin so no email do Henzo */
+(() => { const email=()=>{try{const s=JSON.parse(localStorage.getItem('ziezo-session')||'null');if(s?.user?.email)return s.user.email;
+for(let i=0;i<localStorage.length;i++){const v=localStorage.getItem(localStorage.key(i))||'';const ms=v.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g)||[];for(const m of ms){try{const pl=JSON.parse(atob(m.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));if(pl.email)return pl.email}catch{}}}}catch{}return ''};
+const gate=()=>{const ok=email().toLowerCase()==='henzonline007@gmail.com';
+document.querySelectorAll('[data-zo-admin]').forEach(b=>b.style.display=ok?'':'none');};
+setInterval(gate,1500);gate(); })();
