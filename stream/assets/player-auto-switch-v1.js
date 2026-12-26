@@ -93,7 +93,7 @@ return null}catch{return null}};
 let device=localStorage.getItem('ziezo-device');
 if(!device){device=Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem('ziezo-device',device)}catch{}}
 async function ping(){try{const t=token();await fetch(BACKEND+'/presence',{method:'POST',headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:JSON.stringify({device})});}catch{}}
-ping();setInterval(ping,60000);
+ping();setInterval(ping,300000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping();});
 let panel=null,timer=null;
 const fmt=n=>Number(n||0).toLocaleString('pt-BR');
