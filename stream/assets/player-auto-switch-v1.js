@@ -116,7 +116,7 @@ async function load(){
     <h3 style="color:#f5efe0;margin:22px 0 8px">Cadastros por dia (14 dias)</h3>
     <div style="display:flex;align-items:flex-end;gap:6px;height:90px">${d.porDia.map(x=>`<div title="${x.d}: ${x.n}" style="flex:1;background:linear-gradient(#e8c877,#b98a2e);border-radius:6px 6px 0 0;height:${Math.max(4,x.n/max*100)}%"></div>`).join('')||'<span style="color:#8f8a7d">Sem cadastros no período</span>'}</div>
     <h3 style="color:#f5efe0;margin:22px 0 8px">Online agora</h3>
-    <div style="color:#d8d2c2;font-size:14px;line-height:1.7">${d.online.map(o=>o.email||'Visitante').join('<br>')||'Ninguém nos últimos 5 min'}</div>
+    <div style="color:#d8d2c2;font-size:14px;line-height:1.7">${fmt(d.online.length)} pessoa(s) nos últimos 5 min</div>
     <h3 style="color:#f5efe0;margin:22px 0 8px">Cadastros recentes</h3>
     <div style="color:#d8d2c2;font-size:14px;line-height:1.7">${d.recentes.map(u=>`${u.email} <span style="color:#8f8a7d">· ${String(u.created_at).slice(0,16)}${u.legacy?' · antigo':''}</span>`).join('<br>')}</div>
     <p style="color:#8f8a7d;font-size:12px;margin-top:18px">Atualiza sozinho a cada 10 segundos · ${new Date().toLocaleTimeString('pt-BR')}</p>`;
