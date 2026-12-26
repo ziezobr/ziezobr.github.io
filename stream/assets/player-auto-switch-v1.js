@@ -848,12 +848,12 @@ document.head.appendChild(st); })();
 
 /* Episodios estilo novo: visto marcado + cartoes */
 (()=>{const css=`.series-episodes .episode-list{display:flex;flex-direction:column;gap:10px}
-.series-episodes .episode-list>*{border:1px solid rgba(212,175,55,.18);border-radius:14px;padding:12px;background:rgba(255,255,255,.03)}
+.episode-list>*,.series-episodes article,.tmdb-details article{border:1px solid rgba(212,175,55,.18);border-radius:14px;padding:12px;background:rgba(255,255,255,.03)}
 .zo-visto{opacity:.55}.zo-visto::after{content:"✓ Visto";color:#d4af37;font-weight:700;font-size:12px;margin-left:8px}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const key='zo-vistos';const get=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return{}}};
 const title=()=> (document.querySelector('.tmdb-details h1,.modal h1')?.textContent||'').trim();
-const mark=()=>{const v=get();document.querySelectorAll('.series-episodes .episode-list>*').forEach(el=>{
+const mark=()=>{const v=get();document.querySelectorAll('.episode-list>*,.series-episodes article,.tmdb-details article').forEach(el=>{
  const t=el.textContent.trim().slice(0,80);const id=title()+'|'+t;
  el.classList.toggle('zo-visto',!!v[id]);
  if(!el.dataset.zoV){el.dataset.zoV='1';el.addEventListener('click',()=>{const vv=get();vv[id]=1;try{localStorage.setItem(key,JSON.stringify(vv))}catch{} el.classList.add('zo-visto');});}
