@@ -253,7 +253,7 @@ function add(){
     b.style.cssText='background:#1c1c22;color:#e8c877;border:1px solid #e8c87766;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;margin-left:8px';
     b.onclick=apoiar;header.appendChild(b);
   }
-  if(!document.querySelector('[data-zo-cats]')&&sel){
+  if(false){
     const b=document.createElement('button');b.textContent='Filtro ▾';b.dataset.zoCats='1';
     b.style.cssText='background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;margin-left:8px';
     b.onclick=()=>openFilter(b,sel);const cs=getComputedStyle(sel);b.style.cssText=`background:${cs.backgroundColor};color:${cs.color};border:${cs.border};border-radius:${cs.borderRadius};padding:${cs.padding};font:${cs.font};cursor:pointer;margin-left:8px;height:${cs.height}`;sel.after(b);
@@ -303,3 +303,33 @@ function openFilter(btn,sel){
  b.style.background='linear-gradient(135deg,#f0d48a,#d9a93f)';b.style.color='#1a1205';b.style.border='0';
  b.style.fontWeight='900';b.style.boxShadow='0 6px 20px rgba(217,169,63,.45)';b.style.padding='10px 18px'; };
  setInterval(fix,1000);fix(); })();
+
+
+/* Filtros refeitos: um select só, nativo, no lugar dos antigos */
+(() => {
+ const GEN=[['Ação',28],['Aventura',12],['Animação',16],['Comédia',35],['Crime',80],['Drama',18],['Ficção',878],['Mistério',9648],['Romance',10749],['Terror',27]];
+ async function apply(mode,genre,type){
+   const grid=document.querySelector('main [class*="grid"]')||document.querySelector('main'); if(!grid)return;
+   grid.innerHTML='<p style="color:#d8d2c2;padding:20px">Carregando…</p>';
+   try{const tok=(()=>{try{return JSON.parse(localStorage.getItem('ziezo-session')||'null')?.token}catch{return null}})();
+    const res=await fetch('https://ziezo-backend-proprio.henzonline007.workers.dev/api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({path:'tmdb',query:{action:'browse',mode,type,genre,page:1}})});
+    const d=await res.json();const items=d.items||[];
+    grid.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:8px">${items.map(i=>`<button data-t="${i.title.replace(/"/g,'')}" style="background:none;border:0;cursor:pointer;text-align:left;color:#f5efe0;padding:0"><img src="${i.poster}" style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px"><div style="font-size:13px;margin-top:6px">${i.title}</div><div style="color:#8f8a7d;font-size:12px">${i.year||''} · ★${Number(i.rating||0).toFixed(1)}</div></button>`).join('')}</div>`;
+    grid.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{const sb=[...document.querySelectorAll('button')].find(e=>/buscar/i.test(e.getAttribute('aria-label')||''));if(sb)sb.click();setTimeout(()=>{const i2=document.querySelector('input[type="search"],input[placeholder*="uscar" i]');if(i2){Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set.call(i2,x.dataset.t);i2.dispatchEvent(new Event('input',{bubbles:true}));}},500);});
+   }catch{grid.innerHTML='<p style="color:#e8c877;padding:20px">Não consegui carregar.</p>';}
+ }
+ const fix=()=>{
+   const sels=[...document.querySelectorAll('select')].filter(e=>!e.dataset.zoFiltro);
+   const sort=sels.find(e=>/seleção do catálogo|ordenar/i.test(e.textContent+e.getAttribute('aria-label')||''));
+   if(!sort||document.querySelector('[data-zo-filtro-sel]'))return;
+   const h=(document.querySelector('h1')?.textContent||'').toLowerCase();
+   const type=/série|serie/.test(h)?'tv':'movie';
+   const f=document.createElement('select');f.dataset.zoFiltroSel='1';f.setAttribute('aria-label','Filtro');
+   f.className=sort.className; f.style.cssText=sort.style.cssText;
+   f.innerHTML=`<optgroup label="Ordenar"><option value="popular|0">Seleção do catálogo</option><option value="now_playing|0">Mais recentes</option><option value="top_rated|0">Melhor avaliação</option></optgroup>
+   <optgroup label="Gênero">${GEN.map(g=>`<option value="popular|${g[1]}">${g[0]}</option>`).join('')}</optgroup>`;
+   f.onchange=()=>{const [mode,genre]=f.value.split('|');apply(mode,Number(genre),type);};
+   sort.after(f); sort.style.display='none';
+ };
+ setInterval(fix,1000);fix();
+})();
