@@ -679,3 +679,10 @@ st.textContent=`.zo-memorial{max-width:760px!important;margin:14px auto!importan
 .zo-memorial-button img{width:72px!important;height:52px!important;object-fit:cover!important;flex:none!important}
 .zo-memorial-text{flex:1!important;text-align:left!important}`;
 document.head.appendChild(st); })();
+
+/* Memorial largura certa */
+(() => { const st=document.createElement('style');
+st.textContent=`.zo-memorial{width:min(760px,calc(100% - 32px))!important;max-width:760px!important;margin:14px auto!important;box-sizing:border-box!important;overflow:hidden!important}
+.zo-memorial-button{width:100%!important;box-sizing:border-box!important}
+.zo-memorial-like{flex:none!important;margin-left:auto!important}`;
+document.head.appendChild(st); })();
