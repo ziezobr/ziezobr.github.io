@@ -543,7 +543,7 @@ const fix=()=>{
  if(star){ if(!/comunidade/i.test(star.textContent))star.innerHTML='☆ Comunidade';
   star.style.cssText='background:transparent;color:#b9b3a4;border:1px solid #ffffff26;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;white-space:nowrap;width:auto;height:auto'; }
 };
-setInterval(fix,1000);fix(); })();
+fix(); })();
 
 /* Inovação visual: cinema premium */
 (() => { const st=document.createElement('style');st.id='zo-inova';
@@ -588,7 +588,7 @@ document.head.appendChild(st);
 const fix=()=>{const head=document.querySelector('header');if(!head)return;
  const ap=[...head.querySelectorAll('button,a')].find(e=>/apoiar/i.test(e.textContent));
  if(ap)ap.style.cssText='background:#e8c877;color:#171106;border:0;border-radius:999px;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;box-shadow:none;display:inline-flex;align-items:center;gap:6px;height:40px';};
-setInterval(fix,1000);fix(); })();
+fix(); })();
 
 /* Tela cheia no celular */
 (() => { const fix=()=>{ document.querySelectorAll('iframe').forEach(f=>{
@@ -606,7 +606,7 @@ setInterval(fix,1000);fix(); })();
  const star=bs.find(e=>/avaliar|comunidade/i.test(e.getAttribute('aria-label')||''));
  if(star){star.style.cssText='background:transparent;color:#b9b3a4;border:1px solid #ffffff26;border-radius:12px;padding:9px 16px;font-weight:600;cursor:pointer;white-space:nowrap;width:auto;height:auto;display:inline-flex;align-items:center;gap:6px';
   if(!/comunidade/i.test(star.textContent))star.innerHTML='☆ Comunidade';}};
-setInterval(fix,800);fix(); })();
+fix(); })();
 
 /* Cabecalho estreito nao quebra */
 (() => { const st=document.createElement('style');
@@ -626,7 +626,7 @@ document.head.appendChild(st);
 const fix=()=>{const head=document.querySelector('header');if(!head)return;
  const ap=[...head.querySelectorAll('button,a')].find(e=>/apoiar/i.test(e.textContent));
  if(ap)ap.style.cssText='background:transparent;color:#e8c877;border:1px solid rgba(232,200,119,.55);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;white-space:nowrap;height:auto;width:auto;display:inline-flex;align-items:center;gap:6px;box-shadow:none';};
-setInterval(fix,600);fix(); })();
+fix(); })();
 
 /* Admin visivel no rodape */
 (() => { const fix=()=>{ let b=document.querySelector('[data-zo-admin]');
@@ -635,7 +635,7 @@ setInterval(fix,600);fix(); })();
   b.onclick=()=>window.dispatchEvent(new Event('zo-admin-open'));}
  b.style.cssText='background:transparent;color:#e8c877;border:1px solid rgba(232,200,119,.45);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;margin:8px;display:inline-block';
  if(b.parentElement!==f)f.appendChild(b); };
- setInterval(fix,1000);fix(); })();
+ fix(); })();
 
 /* Memorial sempre visivel */
 (() => { const st=document.createElement('style');
@@ -644,4 +644,9 @@ st.textContent=`.zo-memorial{display:block!important;opacity:1!important;visibil
 .zo-memorial-button:hover{background:#17171f!important;color:#f5efe0!important}
 .zo-memorial-text{flex:1;font-weight:700}
 .zo-memorial-like{display:inline-flex;align-items:center;gap:6px;color:#e8c877!important;font-weight:800}`;
+document.head.appendChild(st); })();
+
+/* Apoiar estatico, sem piscar */
+(() => { const st=document.createElement('style');
+st.textContent=`header button,header a{transition:none!important}`;
 document.head.appendChild(st); })();
