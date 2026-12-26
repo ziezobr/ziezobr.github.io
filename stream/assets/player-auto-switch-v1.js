@@ -81,7 +81,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (() => {
 'use strict';
 const BACKEND='https://ziezo-backend-proprio.henzonline007.workers.dev';
-const token=()=>{try{return JSON.parse(localStorage.getItem('ziezo-session')||'null')?.token||null}catch{return null}};
+const token=()=>{try{const s=JSON.parse(localStorage.getItem('ziezo-session')||'null');if(s?.token)return s.token;
+for(let i=0;i<localStorage.length;i++){const v=localStorage.getItem(localStorage.key(i))||'';const m=v.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);if(m)return m[0];}
+return null}catch{return null}};
 let device=localStorage.getItem('ziezo-device');
 if(!device){device=Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem('ziezo-device',device)}catch{}}
 async function ping(){try{const t=token();await fetch(BACKEND+'/presence',{method:'POST',headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:JSON.stringify({device})});}catch{}}
