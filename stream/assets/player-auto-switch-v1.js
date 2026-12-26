@@ -859,3 +859,10 @@ const mark=()=>{const v=get();document.querySelectorAll('.episode-list>*,.series
  if(!el.dataset.zoV){el.dataset.zoV='1';el.addEventListener('click',()=>{const vv=get();vv[id]=1;try{localStorage.setItem(key,JSON.stringify(vv))}catch{} el.classList.add('zo-visto');});}
 });};
 new MutationObserver(()=>mark()).observe(document.body,{childList:true,subtree:true});mark();})();
+
+/* Visto captura */
+(()=>{document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!/Assistir episódio/.test(b.textContent))return;
+ const card=b.closest('.episode-list>*')||b.parentElement; if(!card)return;
+ const id=(document.querySelector('h1')?.textContent||'')+'|'+card.textContent.trim().slice(0,80);
+ try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');v[id]=1;localStorage.setItem('zo-vistos',JSON.stringify(v))}catch{}
+ card.classList.add('zo-visto');},true);})();
