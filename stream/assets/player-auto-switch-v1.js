@@ -657,3 +657,10 @@ st.textContent=`.zo-memorial-button[aria-pressed="true"] .zo-memorial-like{backg
 .zo-memorial-button[aria-pressed="true"] .zo-memorial-number{color:#171106!important}
 .zo-memorial-button[aria-pressed="false"] .zo-memorial-like{background:transparent;color:#e8c877!important;border:1px solid rgba(232,200,119,.45);border-radius:999px;padding:8px 14px}`;
 document.head.appendChild(st); })();
+
+/* Memorial sem mudanca no hover */
+(() => { const st=document.createElement('style');
+st.textContent=`.zo-memorial,.zo-memorial:hover{background:#121218!important;border-color:#ffffff1a!important}
+.zo-memorial-button,.zo-memorial-button:hover{background:transparent!important;color:#f5efe0!important;box-shadow:none!important;transform:none!important}
+.zo-memorial-button:hover .zo-memorial-like{color:inherit!important}`;
+document.head.appendChild(st); })();
