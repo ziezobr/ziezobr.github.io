@@ -1,4 +1,16 @@
 
+document.addEventListener('click',e=>{
+ const t=[...document.querySelectorAll('h1,h2')].find(h=>/Harry Potter/.test(h.textContent)&&/nova série/.test(h.textContent));
+ if(!t)return;
+ const sec=t.closest('section')||t.parentElement;
+ if(sec&&sec.contains(e.target)&&e.target.closest('button')){
+  e.preventDefault();e.stopPropagation();
+  const search=document.querySelector('input[type=search],input[placeholder*=uscar]');
+  if(search){search.focus();document.execCommand('selectAll',false,null);document.execCommand('insertText',false,'Harry Potter');search.dispatchEvent(new Event('input',{bubbles:true}));}
+  else location.href='/stream/?q=Harry+Potter';
+ }
+},true);
+
 setInterval(()=>{
  document.querySelectorAll('h1,h2').forEach(t=>{
   if(/Duna/.test(t.textContent)&&t.textContent.length<40){
