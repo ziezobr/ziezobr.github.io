@@ -607,3 +607,9 @@ setInterval(fix,1000);fix(); })();
  if(star){star.style.cssText='background:transparent;color:#b9b3a4;border:1px solid #ffffff26;border-radius:12px;padding:9px 16px;font-weight:600;cursor:pointer;white-space:nowrap;width:auto;height:auto;display:inline-flex;align-items:center;gap:6px';
   if(!/comunidade/i.test(star.textContent))star.innerHTML='☆ Comunidade';}};
 setInterval(fix,800);fix(); })();
+
+/* Cabecalho estreito nao quebra */
+(() => { const st=document.createElement('style');
+st.textContent=`header button,header a{flex:none}
+@media(max-width:900px){header{overflow-x:auto;scrollbar-width:none}}`;
+document.head.appendChild(st); })();
