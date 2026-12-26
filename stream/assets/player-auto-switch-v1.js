@@ -31,7 +31,7 @@ function arm() {
   if (!sameTitle) { switches = 0; engaged = false; }
   cancel();
   if (engaged || switches >= ORDER.length - 1) return;
-  timer = setTimeout(() => {
+  timer = null; if(false) setTimeout(() => {
     if (engaged || !document.querySelector('iframe.embed-video')) return;
     const sel = document.querySelector('select[aria-label="Escolher player"]');
     if (!sel) return;
