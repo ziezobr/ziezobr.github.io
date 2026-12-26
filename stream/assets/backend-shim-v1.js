@@ -1,3 +1,4 @@
+setInterval(()=>{document.querySelectorAll('img[src*="image.tmdb.org/t/p/w500"]').forEach(i=>{i.src=i.src.replace('/w500/','/w780/')})},1000);
 
 
 
