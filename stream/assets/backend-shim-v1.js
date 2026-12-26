@@ -65,14 +65,14 @@ window.fetch = async (input, init = {}) => {
   if (u.pathname.startsWith('/functions/v1/ziezo-api')) {
     let res = await backend('/api', { method: 'POST', body: JSON.stringify(body) });
     try {
-      const q = (body?.query?.query || '').trim();
-      if (res.ok && q && (!body.query.action || body.query.action === 'browse')) {
+      const q = (body?.query?.query || body?.query?.q || body?.query?.search || body?.q || body?.search || '').trim();
+      if (res.ok && q && (!body?.query?.action || body.query.action === 'browse')) {
         const data = await res.clone().json().catch(() => null);
         if (data && Array.isArray(data.items) && data.items.length === 0) {
           const alias = {'garota fofoqueira':'gossip girl','fofoqueira':'gossip girl'};
           const alt = alias[q.toLowerCase()] || q.split(' ')[0];
           if (alt && alt.toLowerCase() !== q.toLowerCase()) {
-            body.query.query = alt;
+            if(body.query)body.query.query = alt; if(body.q)body.q=alt; if(body.search)body.search=alt;
             const retry = await backend('/api', { method: 'POST', body: JSON.stringify(body) });
             if (retry.ok) res = retry;
           }
