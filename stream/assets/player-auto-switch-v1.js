@@ -650,3 +650,10 @@ document.head.appendChild(st); })();
 (() => { const st=document.createElement('style');
 st.textContent=`header button,header a{transition:none!important}`;
 document.head.appendChild(st); })();
+
+/* Memorial curtido legivel */
+(() => { const st=document.createElement('style');
+st.textContent=`.zo-memorial-button[aria-pressed="true"] .zo-memorial-like{background:#e8c877!important;color:#171106!important;border-radius:999px;padding:8px 14px}
+.zo-memorial-button[aria-pressed="true"] .zo-memorial-number{color:#171106!important}
+.zo-memorial-button[aria-pressed="false"] .zo-memorial-like{background:transparent;color:#e8c877!important;border:1px solid rgba(232,200,119,.45);border-radius:999px;padding:8px 14px}`;
+document.head.appendChild(st); })();
