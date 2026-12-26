@@ -627,3 +627,12 @@ const fix=()=>{const head=document.querySelector('header');if(!head)return;
  const ap=[...head.querySelectorAll('button,a')].find(e=>/apoiar/i.test(e.textContent));
  if(ap)ap.style.cssText='background:transparent;color:#e8c877;border:1px solid rgba(232,200,119,.55);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;white-space:nowrap;height:auto;width:auto;display:inline-flex;align-items:center;gap:6px;box-shadow:none';};
 setInterval(fix,600);fix(); })();
+
+/* Admin visivel no rodape */
+(() => { const fix=()=>{ let b=document.querySelector('[data-zo-admin]');
+ const f=document.querySelector('footer'); if(!f)return;
+ if(!b){b=document.createElement('button');b.textContent='Admin';b.dataset.zoAdmin='1';
+  b.onclick=()=>window.dispatchEvent(new Event('zo-admin-open'));}
+ b.style.cssText='background:transparent;color:#e8c877;border:1px solid rgba(232,200,119,.45);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;margin:8px;display:inline-block';
+ if(b.parentElement!==f)f.appendChild(b); };
+ setInterval(fix,1000);fix(); })();
