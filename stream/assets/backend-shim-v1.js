@@ -1,3 +1,15 @@
+
+/* Destaque: Harry Potter serie no lugar de Duna */
+setInterval(()=>{
+ const hero=document.querySelector('.hero'); if(!hero)return;
+ const t=hero.querySelector('.hero-title');
+ if(t&&/Duna/.test(t.textContent)){
+  t.innerHTML='Harry Potter<em>A nova série.</em>';
+  const d=hero.querySelector('.hero-description'); if(d)d.textContent='Harry descobre que é bruxo e entra para Hogwarts. Temporada 1 já começou, episódios novos toda semana.';
+  hero.querySelectorAll('img').forEach(i=>i.src='https://image.tmdb.org/t/p/w1280/zqhAvZvEQ51ocWegraztkwAEucN.jpg');
+  const meta=hero.querySelector('.meta'); if(meta)meta.innerHTML='<span>★ 7,4 no TMDB</span><span>2026</span><span>SÉRIE</span>';
+ }
+},600);
 setInterval(()=>{document.querySelectorAll('img[src*="image.tmdb.org/t/p/w500"]').forEach(i=>{i.src=i.src.replace('/w500/','/w780/')})},1000);
 
 
