@@ -1,3 +1,82 @@
+
+/* Tela cheia celular */
+setInterval(()=>{document.querySelectorAll('iframe').forEach(f=>{
+ f.setAttribute('allowfullscreen','');f.setAttribute('webkitallowfullscreen','');
+ f.setAttribute('allow','fullscreen; autoplay; encrypted-media; picture-in-picture');});
+ if(document.querySelector('.zo-fs'))return;
+ const frame=document.querySelector('iframe.embed-video,iframe');
+ if(!frame)return;
+ const b=document.createElement('button');b.className='zo-fs';b.textContent='⛶ Tela cheia';
+ b.style.cssText='position:fixed;right:14px;bottom:24px;z-index:10001;background:#d4af37;color:#111;border:0;border-radius:999px;padding:14px 20px;font-weight:800;min-height:52px;font-size:16px';
+ b.onclick=async()=>{const el=frame.closest('.player-modal,.embed-cinema')||frame;
+  try{if(el.requestFullscreen)await el.requestFullscreen();
+  else if(frame.webkitEnterFullscreen)frame.webkitEnterFullscreen();
+  else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();}catch{}
+  try{await screen.orientation.lock('landscape')}catch{}};
+ document.body.appendChild(b);
+ setTimeout(()=>{if(!document.querySelector('iframe'))b.remove()},4000);
+},700);
+
+/* WatchPlay principal, sem troca automatica */
+window.__zoNoAutoSwitch=true;
+setInterval(()=>{const sel=document.querySelector('select[aria-label="Escolher player"]');
+ if(sel&&sel.value!=='watchplay'&&!sel.dataset.zoUser){
+  const setter=Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype,'value').set;
+  setter.call(sel,'watchplay');sel.dispatchEvent(new Event('change',{bubbles:true}));}},500);
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[aria-label="Escolher player"]'))e.target.dataset.zoUser='1'},true);
+
+/* PayPal painel */
+setInterval(()=>{if(document.querySelector('.zo-paypal2'))return;
+ const btn=[...document.querySelectorAll('button')].find(b=>/Copiar chave Pix/.test(b.textContent));
+ if(!btn)return;
+ const a=document.createElement('a');a.className='zo-paypal2';
+ a.href='https://www.paypal.com/qrcodes/p2pqrc/Z6QEA4SP6B9QL';a.target='_blank';a.rel='noopener';
+ a.textContent='PayPal — for international supporters';
+ a.style.cssText='display:block;margin:14px auto;padding:14px 18px;background:#0070ba;color:#fff;border-radius:12px;font-weight:800;text-align:center;text-decoration:none;max-width:340px';
+ btn.parentElement.appendChild(a);},700);
+
+/* PayPal estrangeiros */
+setInterval(()=>{document.querySelectorAll('dialog,.modal').forEach(m=>{
+ if(m.querySelector('.zo-paypal'))return;
+ if(!/Pix|apoiar/i.test(m.textContent))return;
+ const a=document.createElement('a');a.className='zo-paypal';
+ a.href='https://www.paypal.com/qrcodes/p2pqrc/Z6QEA4SP6B9QL';a.target='_blank';a.rel='noopener';
+ a.textContent='PayPal — for international supporters';
+ a.style.cssText='display:block;margin:14px auto;padding:14px 18px;background:#0070ba;color:#fff;border-radius:12px;font-weight:800;text-align:center;text-decoration:none;max-width:340px';
+ m.appendChild(a);});},700);
+setInterval(()=>document.querySelectorAll('.zo-next,.zo-next2').forEach(b=>b.remove()),300);
+
+/* Visto direto no clique */
+document.addEventListener('click',e=>{const card=e.target.closest('.episode-list article');if(!card||card.querySelector('.zo-badge'))return;
+ const b=document.createElement('span');b.className='zo-badge';b.textContent='✓ Visto';card.prepend(b);card.style.opacity='.6';
+ try{const v=JSON.parse(localStorage.getItem('zo-vistos2')||'{}');v[card.querySelector('h4').textContent]=1;localStorage.setItem('zo-vistos2',JSON.stringify(v))}catch{}},true);
+setInterval(()=>{try{const v=JSON.parse(localStorage.getItem('zo-vistos2')||'{}');
+ document.querySelectorAll('.episode-list article').forEach(c=>{const h=c.querySelector('h4');if(h&&v[h.textContent]&&!c.querySelector('.zo-badge')){const b=document.createElement('span');b.className='zo-badge';b.textContent='✓ Visto';c.prepend(b);c.style.opacity='.6';}});}catch{}},700);
+
+(()=>{const start=()=>{
+ const idOf=el=>{const m=el.textContent.match(/\d+\.\s*[^\n]{1,60}/);return m?m[0]:el.textContent.trim().slice(0,60)};
+ let current=null;
+ const badge=()=>{try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');
+  document.querySelectorAll('article').forEach(el=>{if(v[idOf(el)]&&!el.querySelector('.zo-badge')){const b=document.createElement('span');b.className='zo-badge';b.textContent='✓ Visto';el.prepend(b);el.style.opacity='.6';}});}catch{}};
+ new MutationObserver(()=>{badge();nextBtn();}).observe(document.body,{childList:true,subtree:true});badge();
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('article');if(!card)return;current=idOf(card);
+  try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');v[current]=1;localStorage.setItem('zo-vistos',JSON.stringify(v))}catch{}},true);
+ function nextBtn(){
+  const player=document.querySelector('iframe'); if(!player||document.querySelector('.zo-next'))return;
+  const btn=document.createElement('button');btn.className='zo-next';btn.textContent='';
+  btn.style.cssText='position:fixed;right:16px;bottom:88px;z-index:10000;background:#d4af37;color:#111;border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;min-height:48px;box-shadow:0 8px 24px rgba(0,0,0,.45)';
+  btn.onclick=()=>{
+   const cards=[...document.querySelectorAll('article')];
+   const i=cards.findIndex(c=>idOf(c)===current);
+   const next=cards[i+1]; if(!next){btn.textContent='Último episódio';return;}
+   const back=[...document.querySelectorAll('button')].find(b=>/Trocar episódio|Voltar/.test(b.textContent));
+   if(back)back.click();
+   setTimeout(()=>{const nb=next.querySelector('button');if(nb)nb.click();},600);
+  };
+  document.body.appendChild(btn);
+  setTimeout(()=>{if(!document.querySelector('iframe'))btn.remove();},5000);
+ }
+};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
 /* ZIEZO STREAM: traduz as chamadas que o site fazia ao Supabase para o
    backend próprio (Cloudflare), sem mudar layout nem comportamento. */
 (() => {
@@ -118,3 +197,46 @@ window.fetch = async (input, init = {}) => {
   return origFetch(input, init);
 };
 })();
+(()=>{const start=()=>{
+ const idOf=el=>{const m=el.textContent.match(/\d+\.\s*[^\n]{1,60}/);return m?m[0]:el.textContent.trim().slice(0,60)};
+ let current=null;
+ const badge=()=>{try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');
+  document.querySelectorAll('article').forEach(el=>{if(v[idOf(el)]&&!el.querySelector('.zo-badge')){const b=document.createElement('span');b.className='zo-badge';b.textContent='✓ Visto';el.prepend(b);el.style.opacity='.6';}});}catch{}};
+ new MutationObserver(()=>{badge();nextBtn();}).observe(document.body,{childList:true,subtree:true});badge();
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('article');if(!card)return;current=idOf(card);
+  try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');v[current]=1;localStorage.setItem('zo-vistos',JSON.stringify(v))}catch{}},true);
+ function nextBtn(){
+  const player=document.querySelector('iframe'); if(!player||document.querySelector('.zo-next'))return;
+  const btn=document.createElement('button');btn.className='zo-next';btn.textContent='';
+  btn.style.cssText='position:fixed;right:16px;bottom:88px;z-index:10000;background:#d4af37;color:#111;border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;min-height:48px;box-shadow:0 8px 24px rgba(0,0,0,.45)';
+  btn.onclick=()=>{
+   const cards=[...document.querySelectorAll('article')];
+   const i=cards.findIndex(c=>idOf(c)===current);
+   const next=cards[i+1]; if(!next){btn.textContent='Último episódio';return;}
+   const back=[...document.querySelectorAll('button')].find(b=>/Trocar episódio|Voltar/.test(b.textContent));
+   if(back)back.click();
+   setTimeout(()=>{const nb=next.querySelector('button');if(nb)nb.click();},600);
+  };
+  document.body.appendChild(btn);
+  setTimeout(()=>{if(!document.querySelector('iframe'))btn.remove();},5000);
+ }
+};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
+/* Visto direto */
+(()=>{const run=()=>{
+ const mark=()=>{try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');
+  document.querySelectorAll('.episode-list article').forEach(el=>{const t=el.textContent;const k=Object.keys(v).find(x=>t.includes(x.split('·')[0].trim().slice(0,20)));
+   if(k&&!el.querySelector('.zo-badge')){const b=document.createElement('span');b.className='zo-badge';b.textContent='✓ Visto';el.prepend(b);el.style.opacity='.6';}});}catch{}};
+ setInterval(mark,800);
+ document.addEventListener('click',e=>{const card=e.target.closest('.episode-list article');if(!card)return;
+  const title=(card.querySelector('h3,h4,strong')||card).textContent.trim().slice(0,40);
+  try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');v[title]=1;localStorage.setItem('zo-vistos',JSON.stringify(v))}catch{}
+  setTimeout(mark,500);},true);
+ const btn=document.createElement('button');btn.textContent='';btn.className='zo-next2';
+ btn.style.cssText='position:fixed;right:16px;bottom:88px;z-index:10000;background:#d4af37;color:#111;border:0;border-radius:999px;padding:12px 18px;font-weight:800;min-height:48px;display:none';
+ document.body.appendChild(btn);
+ setInterval(()=>{btn.style.display='none'},800);
+ btn.onclick=()=>{const cards=[...document.querySelectorAll('.episode-list article')];
+  const cur=cards.findIndex(c=>c.textContent.includes(window.__zoCur||'___'));
+  const next=cards[cur+1]||cards[1]; if(next){const back=[...document.querySelectorAll('button')].find(b=>/Trocar episódio|Voltar/.test(b.textContent));if(back)back.click();setTimeout(()=>{const nb=next.querySelector('button');if(nb)nb.click()},600);}};
+ document.addEventListener('click',e=>{const card=e.target.closest('.episode-list article');if(card)window.__zoCur=(card.querySelector('h3,h4,strong')||card).textContent.trim().slice(0,20)},true);
+};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
