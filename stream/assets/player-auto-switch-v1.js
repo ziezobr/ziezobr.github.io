@@ -866,3 +866,13 @@ new MutationObserver(()=>mark()).observe(document.body,{childList:true,subtree:t
  const id=(document.querySelector('h1')?.textContent||'')+'|'+card.textContent.trim().slice(0,80);
  try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');v[id]=1;localStorage.setItem('zo-vistos',JSON.stringify(v))}catch{}
  card.classList.add('zo-visto');},true);})();
+
+/* Detalhes em tela cheia - modelo novo */
+(()=>{const st=document.createElement('style');st.textContent=`
+.modal-shade{position:fixed!important;inset:0!important;z-index:1000!important;background:#070709!important;padding:0!important}
+.modal-shade .modal,.modal.modal-wide{width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;margin:0!important;overflow-y:auto!important;background:#0b0b0f!important}
+.tmdb-details{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+.series-episodes .episode-list{display:flex;flex-direction:column;gap:12px;max-height:none!important;overflow:visible!important}
+.series-episodes .episode-list>*{border:1px solid rgba(212,175,55,.22)!important;border-radius:16px!important;padding:14px!important;background:#121218!important}
+@media(max-width:650px){.tmdb-details{padding:18px 14px 48px}}
+`;document.head.appendChild(st);})();
