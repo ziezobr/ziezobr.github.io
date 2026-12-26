@@ -636,3 +636,12 @@ setInterval(fix,600);fix(); })();
  b.style.cssText='background:transparent;color:#e8c877;border:1px solid rgba(232,200,119,.45);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;margin:8px;display:inline-block';
  if(b.parentElement!==f)f.appendChild(b); };
  setInterval(fix,1000);fix(); })();
+
+/* Memorial sempre visivel */
+(() => { const st=document.createElement('style');
+st.textContent=`.zo-memorial{display:block!important;opacity:1!important;visibility:visible!important;position:relative!important;z-index:5}
+.zo-memorial-button{display:flex!important;align-items:center;gap:14px;width:100%;background:#121218;color:#f5efe0;border:1px solid #ffffff1f;border-radius:16px;padding:12px 16px;cursor:pointer;text-align:left}
+.zo-memorial-button:hover{background:#17171f!important;color:#f5efe0!important}
+.zo-memorial-text{flex:1;font-weight:700}
+.zo-memorial-like{display:inline-flex;align-items:center;gap:6px;color:#e8c877!important;font-weight:800}`;
+document.head.appendChild(st); })();
