@@ -35,15 +35,15 @@ function arm() {
     if (engaged || !document.querySelector('iframe.embed-video')) return;
     const sel = document.querySelector('select[aria-label="Escolher player"]');
     if (!sel) return;
-    const idx = ORDER.indexOf(sel.value);
-    const next = ORDER[(idx + 1) % ORDER.length];
-    const opt = sel.querySelector(`option[value="${next}"]`);
-    if (!opt || opt.disabled) return;
+    const opts=[...sel.options].filter(o=>!o.disabled);
+    const idx=opts.findIndex(o=>o.value===sel.value);
+    const opt=opts[idx+1]; if(!opt) return;
+    const next=opt.value;
     switches++;
     const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, 'value').set;
     setter.call(sel, next);
     sel.dispatchEvent(new Event('change', { bubbles: true }));
-    toast(`O vídeo não iniciou — trocando para o player ${NAMES[next]}…`);
+    toast(`O vídeo não iniciou — trocando de player…`);
   }, 12000);
 }
 new MutationObserver(arm).observe(document.documentElement, { childList: true, subtree: true });
@@ -188,148 +188,359 @@ window.fetch=async(input,init)=>{
 };
 })();
 
-/* Apoiar visível + Categorias por gênero */
+/* ZIEZO Stream — Filtro do catálogo (módulo injetado, substitui os blocos
+   "Categorias", openFilter e "Filtros refeitos" do player-auto-switch-v1.js)
+   Um botão só, no lugar do "Seleção do catálogo", menu suspenso embutido.
+   Filmes/Séries: tipo travado na aba. Busca (lupa): filtro completão. */
 (() => {
 'use strict';
-const BACKEND='https://ziezo-backend-proprio.henzonline007.workers.dev';
-const GENRES=[['Ação',28],['Comédia',35],['Drama',18],['Terror',27],['Romance',10749],['Ficção',878],['Animação',16],['Crime',80],['Aventura',12],['Mistério',9648]];
-function token(){try{const s=JSON.parse(localStorage.getItem('ziezo-session')||'null');if(s?.token)return s.token;
-for(let i=0;i<localStorage.length;i++){const v=localStorage.getItem(localStorage.key(i))||'';const ms=v.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g)||[];for(const m of ms){try{const pl=JSON.parse(atob(m.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));if(pl.sv!==undefined&&pl.email)return m;}catch{}}}return null}catch{return null}}
-function apoiar(){
-  const b=[...document.querySelectorAll('button,a')].find(e=>/apoiar/i.test(e.textContent)&&!e.dataset.zoApoio);
-  if(b){b.click();return;}
-  const home=[...document.querySelectorAll('button,a')].find(e=>e.textContent.trim()==='Início');
-  if(home){home.click();setTimeout(apoiar,800);}
+const BACKEND = 'https://ziezo-backend-proprio.henzonline007.workers.dev';
+const GENRES = [['Ação',28],['Aventura',12],['Animação',16],['Comédia',35],['Crime',80],
+  ['Documentário',99],['Drama',18],['Família',10751],['Fantasia',14],['Ficção científica',878],
+  ['Guerra',10752],['História',36],['Mistério',9648],['Música',10402],['Romance',10749],
+  ['Terror',27],['Thriller',53]];
+/* gêneros de série têm ids próprios no TMDB */
+const GENRES_TV = {28:10759,12:10759,14:10765,878:10765,27:9648,53:9648,10752:10768,36:10768,10402:0,99:99};
+const SORTS = [['Seleção do catálogo','popular'],['Mais recentes','now_playing'],['Melhor avaliação','top_rated']];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const token = () => { try { return JSON.parse(localStorage.getItem('ziezo-session') || 'null')?.token || null; } catch { return null; } };
+
+const css = document.createElement('style');
+css.textContent = `
+.zo-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.zo-filter{position:relative;margin-left:auto}
+.zo-filter-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;
+  background:#17171d;color:#f5efe0;border:1px solid #ffffff24;border-radius:12px;
+  font:600 14px/1 system-ui;cursor:pointer;white-space:nowrap}
+.zo-filter-btn:hover{border-color:#e8c87788}
+.zo-filter-btn .zo-dot{width:7px;height:7px;border-radius:50%;background:#e8c877;display:none}
+.zo-filter-btn.ativo .zo-dot{display:block}
+.zo-filter-btn svg{opacity:.7;transition:transform .18s}
+.zo-filter-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.zo-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:9999;width:min(300px,88vw);
+  max-height:min(70vh,560px);overflow:auto;background:#14141a;border:1px solid #ffffff26;
+  border-radius:16px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.zo-menu h4{margin:14px 2px 8px;color:#8f8a7d;font:700 11px system-ui;letter-spacing:.1em;text-transform:uppercase}
+.zo-menu h4:first-child{margin-top:2px}
+.zo-chips{display:flex;flex-wrap:wrap;gap:7px}
+.zo-chip{background:#1d1d24;color:#e9e2d0;border:1px solid #ffffff1f;border-radius:999px;
+  padding:8px 13px;font:600 13px system-ui;cursor:pointer}
+.zo-chip:hover{border-color:#e8c87777}
+.zo-chip[aria-pressed="true"]{background:#e8c877;color:#1a1205;border-color:#e8c877}
+.zo-menu-foot{display:flex;gap:8px;margin-top:16px}
+.zo-menu-foot button{flex:1;height:40px;border-radius:11px;font:700 14px system-ui;cursor:pointer}
+.zo-clear{background:transparent;color:#d8d2c2;border:1px solid #ffffff2a}
+.zo-apply{background:linear-gradient(135deg,#f0d48a,#d9a93f);color:#1a1205;border:0}
+.zo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;padding:6px 0 24px}
+.zo-card{background:none;border:0;padding:0;cursor:pointer;text-align:left;color:#f5efe0;font-family:system-ui}
+.zo-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px;background:#1c1c22;display:block}
+.zo-card:hover img{outline:2px solid #e8c87766;outline-offset:-2px}
+.zo-card b{display:block;font-size:13.5px;font-weight:600;margin:8px 2px 2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zo-card span{color:#8f8a7d;font-size:12px;margin:0 2px}
+.zo-skel{aspect-ratio:2/3;border-radius:14px;background:linear-gradient(100deg,#1a1a20 40%,#23232c 50%,#1a1a20 60%);
+  background-size:200% 100%;animation:zo-sh 1.2s infinite}
+@keyframes zo-sh{to{background-position:-200% 0}}
+.zo-msg{color:#d8d2c2;font:500 15px system-ui;padding:28px 4px}
+.zo-more{display:block;margin:4px auto 28px;height:42px;padding:0 26px;border-radius:999px;
+  background:#1d1d24;color:#f5efe0;border:1px solid #ffffff2a;font:700 14px system-ui;cursor:pointer}
+@media (max-width:640px){.zo-grid{grid-template-columns:repeat(3,1fr);gap:14px 10px}
+  .zo-filter{margin-left:0}.zo-filter-btn{height:40px}}
+@media (prefers-reduced-motion:reduce){.zo-skel{animation:none}.zo-filter-btn svg{transition:none}}`;
+document.head.appendChild(css);
+
+/* ---------- estado por tela ---------- */
+let state = null; // {kind:'movie'|'tv'|'search', type, mode, genre, page, items, grid, original, btn, menu}
+const isDefault = s => s.mode === 'popular' && !s.genre && (s.kind !== 'search' || s.type === 'all');
+
+function label(s) {
+  if (isDefault(s)) return 'Filtro';
+  const parts = [];
+  if (s.kind === 'search' && s.type !== 'all') parts.push(s.type === 'movie' ? 'Filmes' : 'Séries');
+  const g = GENRES.find(x => x[1] === s.genre);
+  if (g) parts.push(g[0]);
+  if (s.mode !== 'popular') parts.push(SORTS.find(x => x[1] === s.mode)[0]);
+  return parts.join(' · ') || 'Filtro';
 }
-let panel=null;
-let catType='movie',catMode='popular';
-async function genre(id,name,body){
-  body.innerHTML='<p style="color:#d8d2c2">Carregando…</p>';
-  try{
-    const r=await fetch(BACKEND+'/api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify({path:'tmdb',query:{action:'browse',mode:catMode,type:catType,genre:id,page:1}})});
-    const d=await r.json();const items=d.items||[];
-    body.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px">${items.map(i=>`<button data-title="${i.title.replace(/"/g,'')}" style="background:none;border:0;cursor:pointer;text-align:left;color:#f5efe0;padding:0"><img src="${i.poster}" alt="" style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px"><div style="font-size:13px;margin-top:6px">${i.title}</div><div style="color:#8f8a7d;font-size:12px">${i.year||''} · ★${Number(i.rating||0).toFixed(1)}</div></button>`).join('')||'<p style="color:#d8d2c2">Nada por aqui ainda.</p>'}</div>`;
-    body.querySelectorAll('[data-title]').forEach(b=>b.onclick=()=>{close();const input=document.querySelector('input[type="search"],input[placeholder*="uscar" i]');const searchBtn=[...document.querySelectorAll('button')].find(e=>/buscar/i.test(e.getAttribute('aria-label')||''));if(searchBtn)searchBtn.click();setTimeout(()=>{const inp=document.querySelector('input[type="search"],input[placeholder*="uscar" i]');if(inp){const setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;setter.call(inp,b.dataset.title);inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));}},600);});
-  }catch{body.innerHTML='<p style="color:#e8c877">Não consegui carregar. Entre na sua conta e tente de novo.</p>';}
+
+async function browse(type, mode, genre, page) {
+  const gid = type === 'tv' ? (GENRES_TV[genre] ?? genre) : genre;
+  const r = await fetch(BACKEND + '/api', { method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token() },
+    body: JSON.stringify({ path: 'tmdb', query: { action: 'browse', mode, type, genre: gid, page } }) });
+  if (!r.ok) throw new Error(r.status);
+  return (await r.json()).items || [];
 }
-function close(){if(panel){panel.remove();panel=null;}}
-function openCats(){
-  const h=(document.querySelector('h1')?.textContent||'').toLowerCase();
-  const inSearch=/busca|pesquis/.test(h)||!!document.querySelector('input[type="search"]');
-  if(/série|serie/.test(h))catType='tv'; else if(/filme/.test(h))catType='movie';
-  window.__zoInSearch=inSearch;
-  if(panel){close();return;}
-  panel=document.createElement('div');
-  panel.style.cssText='position:fixed;inset:0;z-index:99997;background:rgba(5,5,8,.85);backdrop-filter:blur(8px);overflow:auto;padding:24px 16px';
-  panel.innerHTML=`<div style="max-width:980px;margin:0 auto;background:#101014;border:1px solid #ffffff22;border-radius:22px;padding:22px">
-  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="color:#f5efe0;margin:0">Categorias</h2>
-  <button data-close style="background:#e8c877;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer">Fechar</button></div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px">
-  <button data-tab="movie" style="background:#e8c877;color:#141005;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:800">Filmes</button>
-  <button data-tab="tv" style="background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700">Séries</button>
-  <button data-mode="now_playing" style="background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700">Recentes</button>
-  <button data-mode="top_rated" style="background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700">Melhor avaliação</button>
-  </div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px">${GENRES.map(g=>`<button data-genre="${g[1]}" data-name="${g[0]}" style="background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600">${g[0]}</button>`).join('')}</div>
-  <div data-body></div></div>`;
-  panel.querySelector('[data-close]').onclick=close;
-  const body=panel.querySelector('[data-body]');
-  let curGenre=GENRES[0][1],curName=GENRES[0][0];
-  panel.querySelectorAll('[data-genre]').forEach(b=>b.onclick=()=>{curGenre=Number(b.dataset.genre);curName=b.dataset.name;genre(curGenre,curName,body);});
-  if(!window.__zoInSearch)panel.querySelectorAll('[data-tab]').forEach(b=>b.style.display='none');
-  panel.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{catType=b.dataset.tab;genre(curGenre,curName,body);});
-  panel.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{catMode=b.dataset.mode;genre(curGenre,curName,body);});
-  document.body.appendChild(panel);
-  genre(GENRES[0][1],GENRES[0][0],body);
+
+function card(i) {
+  return `<button class="zo-card" data-t="${esc(i.title)}">
+    <img src="${esc(i.poster)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+    <b>${esc(i.title)}</b><span>${esc(i.year || '')}${i.year ? ' · ' : ''}★ ${Number(i.rating || 0).toFixed(1)}</span></button>`;
 }
-function add(){
-  if(!document.body)return;
-  const sel=[...document.querySelectorAll('select')].find(e=>/seleção do catálogo/i.test(e.textContent)||/seleção do catálogo/i.test(e.getAttribute('aria-label')||''));
-  const header=document.querySelector('header');
-  const nativeApoio=[...document.querySelectorAll('button,a')].some(e=>/apoiar/i.test(e.textContent)&&!e.dataset.zoApoio);
-  if(nativeApoio)document.querySelector('[data-zo-apoio]')?.remove();
-  if(false){
-    const b=document.createElement('button');b.textContent='♡ Apoiar';b.dataset.zoApoio='1';
-    b.style.cssText='background:#1c1c22;color:#e8c877;border:1px solid #e8c87766;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;margin-left:8px';
-    b.onclick=apoiar;header.appendChild(b);
+
+async function apply(append = false) {
+  const s = state; if (!s) return;
+  s.btn.querySelector('.zo-label').textContent = label(s);
+  s.btn.classList.toggle('ativo', !isDefault(s));
+  if (isDefault(s) && !append) { restore(); return; }
+  if (!append) { s.page = 1; s.items = []; showGrid(); s.grid.innerHTML =
+    Array.from({length: 12}, () => '<div class="zo-skel"></div>').join(''); }
+  try {
+    let items;
+    if (s.type === 'all') { // busca completão: filmes + séries mesclados
+      const [a, b] = await Promise.all([browse('movie', s.mode, s.genre, s.page),
+                                        browse('tv', s.mode, s.genre, s.page)]);
+      items = [...a, ...b].sort((x, y) => (y.rating || 0) - (x.rating || 0));
+    } else items = await browse(s.type, s.mode, s.genre, s.page);
+    if (state !== s) return; // trocou de aba no meio
+    s.items = append ? [...s.items, ...items] : items;
+    s.grid.innerHTML = s.items.length ? s.items.map(card).join('')
+      : '<p class="zo-msg">Nada encontrado com esse filtro. Tente outro gênero.</p>';
+    s.more.style.display = items.length >= 18 ? '' : 'none';
+    s.grid.querySelectorAll('.zo-card').forEach(c => c.onclick = () => openTitle(c.dataset.t));
+  } catch {
+    if (state === s) s.grid.innerHTML =
+      '<p class="zo-msg">Não consegui carregar. Confira sua conexão e toque em Aplicar de novo.</p>';
   }
-  if(false){
-    const b=document.createElement('button');b.textContent='Filtro ▾';b.dataset.zoCats='1';
-    b.style.cssText='background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;margin-left:8px';
-    b.onclick=()=>openFilter(b,sel);const cs=getComputedStyle(sel);b.style.cssText=`background:${cs.backgroundColor};color:${cs.color};border:${cs.border};border-radius:${cs.borderRadius};padding:${cs.padding};font:${cs.font};cursor:pointer;margin-left:8px;height:${cs.height}`;sel.after(b);
-  }
 }
-setInterval(add,1000);add();
+
+function showGrid() {
+  const s = state;
+  if (s.original) s.original.style.display = 'none';
+  s.wrap.style.display = '';
+}
+function restore() { // volta à grade original do site, sem destruir o React
+  const s = state; if (!s) return;
+  s.wrap.style.display = 'none';
+  if (s.original) s.original.style.display = '';
+}
+
+function openTitle(title) {
+  const sb = [...document.querySelectorAll('button')]
+    .find(e => /buscar/i.test(e.getAttribute('aria-label') || ''));
+  if (sb) sb.click();
+  setTimeout(() => {
+    const inp = document.querySelector('input[type="search"],input[placeholder*="uscar" i]');
+    if (!inp) return;
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(inp, title);
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+  }, 500);
+}
+
+/* ---------- menu ---------- */
+function chip(text, pressed, fn) {
+  const b = document.createElement('button');
+  b.className = 'zo-chip'; b.type = 'button'; b.textContent = text;
+  b.setAttribute('aria-pressed', String(!!pressed));
+  b.onclick = () => { fn(); paintMenu(); };
+  return b;
+}
+function paintMenu() {
+  const s = state, m = s.menu; m.innerHTML = '';
+  const sec = (title, chips) => {
+    const h = document.createElement('h4'); h.textContent = title; m.appendChild(h);
+    const row = document.createElement('div'); row.className = 'zo-chips';
+    chips.forEach(c => row.appendChild(c)); m.appendChild(row);
+  };
+  if (s.kind === 'search') sec('Tipo', [
+    chip('Tudo', s.type === 'all', () => s.type = 'all'),
+    chip('Filmes', s.type === 'movie', () => s.type = 'movie'),
+    chip('Séries', s.type === 'tv', () => s.type = 'tv')]);
+  sec('Ordenar', SORTS.map(([t, v]) => chip(t, s.mode === v, () => s.mode = v)));
+  sec('Gênero', [chip('Todos', !s.genre, () => s.genre = 0),
+    ...GENRES.map(([t, v]) => chip(t, s.genre === v, () => s.genre = v))]);
+  const foot = document.createElement('div'); foot.className = 'zo-menu-foot';
+  const clear = document.createElement('button'); clear.className = 'zo-clear'; clear.textContent = 'Limpar';
+  clear.onclick = () => { s.mode = 'popular'; s.genre = 0; if (s.kind === 'search') s.type = 'all';
+    closeMenu(); apply(); };
+  const ok = document.createElement('button'); ok.className = 'zo-apply'; ok.textContent = 'Aplicar';
+  ok.onclick = () => { closeMenu(); apply(); };
+  foot.append(clear, ok); m.appendChild(foot);
+}
+function closeMenu() {
+  if (!state) return;
+  state.menu.remove(); state.btn.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('click', e => {
+  if (state && !e.target.closest('.zo-filter')) closeMenu();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+/* ---------- montagem na barra ---------- */
+function mount(anchor, kind) {
+  const bar = anchor.parentElement;
+  bar.classList.add('zo-toolbar');
+  const wrap = document.createElement('div'); wrap.className = 'zo-filter'; wrap.dataset.zoFiltro = '1';
+  const btn = document.createElement('button');
+  btn.className = 'zo-filter-btn'; btn.type = 'button';
+  btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-label', 'Filtro do catálogo');
+  btn.innerHTML = `<span class="zo-dot"></span><span class="zo-label">Filtro</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>`;
+  wrap.appendChild(btn);
+  anchor.after(wrap);
+
+  const gridWrap = document.createElement('div'); gridWrap.style.display = 'none';
+  const grid = document.createElement('div'); grid.className = 'zo-grid';
+  const more = document.createElement('button'); more.className = 'zo-more';
+  more.textContent = 'Carregar mais'; more.style.display = 'none';
+  gridWrap.append(grid, more);
+  const original = document.querySelector('main [class*="grid"]');
+  (original?.parentElement || document.querySelector('main')).appendChild(gridWrap);
+
+  state = { kind, type: kind === 'search' ? 'all' : kind, mode: 'popular', genre: 0,
+            page: 1, items: [], btn, menu: null, wrap: gridWrap, grid, more, original };
+  more.onclick = () => { state.page++; apply(true); };
+  btn.onclick = () => {
+    if (state.menu?.isConnected) { closeMenu(); return; }
+    state.menu = document.createElement('div'); state.menu.className = 'zo-menu';
+    state.menu.setAttribute('role', 'dialog'); state.menu.setAttribute('aria-label', 'Filtro');
+    wrap.appendChild(state.menu); btn.setAttribute('aria-expanded', 'true'); paintMenu();
+  };
+}
+
+function sync() {
+  if (document.querySelector('[data-zo-filtro]')) return;
+  const h = (document.querySelector('h1')?.textContent || '').toLowerCase();
+  const sort = [...document.querySelectorAll('select')]
+    .find(e => /seleção do catálogo|ordenar/i.test(e.textContent + (e.getAttribute('aria-label') || '')));
+  if (sort && /filme|série|serie/.test(h)) {
+    /* esconde categoria + ordenação antigas; Atualizar fica */
+    [...document.querySelectorAll('select')].forEach(e => { e.style.display = 'none'; });
+    mount(sort, /série|serie/.test(h) ? 'tv' : 'movie');
+    return;
+  }
+  const search = document.querySelector('input[type="search"],input[placeholder*="uscar" i]');
+  if (search && /busca|pesquis/.test(h)) mount(search, 'search');
+}
+new MutationObserver(() => { if (!document.querySelector('[data-zo-filtro]')) { state = null; sync(); } })
+  .observe(document.documentElement, { childList: true, subtree: true });
+sync();
 })();
 
+/* Layout refeito 10 agentes: tokens+cabecalho+home+mobile */
+(() => { const st=document.createElement('style');st.id='zo-layout-v2';
+st.textContent=`/* ZIEZO Stream — HOME refeita (proposta, não publicada)
+   Princípio: uma coluna, um ritmo. Nada flutua, nada compete.
+   Ordem: hero enxuto → memorial (faixa fina) → Continue → fileiras.
+   Dark sólido + dourado só em ação/destaque. Sem glow, sem gradiente decorativo. */
 
-/* Estrela vira botão Comunidade no mesmo estilo do Apoiar */
-(() => { const fix=()=>{ const b=[...document.querySelectorAll('button,a')].find(e=>/avaliar|comunidade/i.test(e.getAttribute('aria-label')||'')&&!e.dataset.zoCom);
- if(!b)return; b.dataset.zoCom='1'; b.querySelectorAll('span').forEach(x=>x.remove()); const sp=document.createElement('span'); sp.textContent='Comunidade'; b.appendChild(sp);
- b.style.cssText='background:transparent;color:#b9b3a4;border:1px solid #ffffff26;border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;width:auto;height:auto;min-width:0;white-space:nowrap;overflow:visible'; b.querySelectorAll('svg').forEach(x=>{x.style.width='16px';x.style.height='16px';x.style.flex='none'}); };
- setInterval(fix,1000);fix(); })();
-
-
-/* Filtro embutido igual Seleção do catálogo */
-function openFilter(btn,sel){
- document.querySelector('[data-zo-filter]')?.remove();
- const h=(document.querySelector('h1')?.textContent||'').toLowerCase();
- const type=/série|serie/.test(h)?'tv':'movie';
- const menu=document.createElement('div');menu.dataset.zoFilter='1';
- const r=btn.getBoundingClientRect();
- menu.style.cssText=`position:absolute;top:${r.bottom+window.scrollY+6}px;left:${r.left+window.scrollX}px;z-index:99999;background:#14141a;border:1px solid #ffffff2a;border-radius:14px;padding:8px;min-width:220px;box-shadow:0 18px 40px rgba(0,0,0,.5)`;
- const opts=[['Seleção do catálogo','popular',0],['Mais recentes','now_playing',0],['Melhor avaliação','top_rated',0],
- ['Ação','popular',28],['Comédia','popular',35],['Drama','popular',18],['Terror','popular',27],['Romance','popular',10749],['Ficção','popular',878],['Animação','popular',16],['Crime','popular',80],['Aventura','popular',12],['Mistério','popular',9648]];
- menu.innerHTML=opts.map(o=>`<button data-mode="${o[1]}" data-genre="${o[2]}" style="display:block;width:100%;text-align:left;background:none;border:0;color:#f5efe0;padding:10px 12px;border-radius:9px;cursor:pointer;font-size:14px">${o[0]}</button>`).join('');
- menu.querySelectorAll('button').forEach(b=>{b.onmouseenter=()=>b.style.background='#ffffff14';b.onmouseleave=()=>b.style.background='none';
-  b.onclick=async()=>{menu.remove();btn.textContent=b.textContent+' ▾';
-   const grid=document.querySelector('main [class*="grid"],main [style*="grid"]')||document.querySelector('main');
-   if(!grid)return; grid.innerHTML='<p style="color:#d8d2c2;padding:20px">Carregando…</p>';
-   try{const tok=(()=>{try{const s=JSON.parse(localStorage.getItem('ziezo-session')||'null');return s?.token}catch{return null}})();
-    const res=await fetch('https://ziezo-backend-proprio.henzonline007.workers.dev/api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({path:'tmdb',query:{action:'browse',mode:b.dataset.mode,type,genre:Number(b.dataset.genre),page:1}})});
-    const d=await res.json();const items=d.items||[];
-    grid.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:8px">${items.map(i=>`<button data-t="${i.title.replace(/"/g,'')}" style="background:none;border:0;cursor:pointer;text-align:left;color:#f5efe0;padding:0"><img src="${i.poster}" style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px"><div style="font-size:13px;margin-top:6px">${i.title}</div><div style="color:#8f8a7d;font-size:12px">${i.year||''} · ★${Number(i.rating||0).toFixed(1)}</div></button>`).join('')}</div>`;
-    grid.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{const inp=document.querySelector('input[type="search"],input[placeholder*="uscar" i]');const sb=[...document.querySelectorAll('button')].find(e=>/buscar/i.test(e.getAttribute('aria-label')||''));if(sb)sb.click();setTimeout(()=>{const i2=document.querySelector('input[type="search"],input[placeholder*="uscar" i]');if(i2){Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set.call(i2,x.dataset.t);i2.dispatchEvent(new Event('input',{bubbles:true}));}},500);});
-   }catch{grid.innerHTML='<p style="color:#e8c877;padding:20px">Não consegui carregar.</p>';}
-  };});
- document.body.appendChild(menu);
- setTimeout(()=>document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==btn)menu.remove();},{once:true}),50);
+:root{
+  --zo-bg:#0b0b0e; --zo-surface:#141419; --zo-surface-2:#1b1b22;
+  --zo-text:#f5efe0; --zo-muted:#a49d8c; --zo-faint:#6f6a5e;
+  --zo-gold:#e8c877; --zo-gold-strong:#d9a93f; --zo-on-gold:#1a1205;
+  --zo-line:rgba(255,255,255,.08);
+  --zo-page-x:clamp(16px,4vw,56px);      /* respiro lateral único da página */
+  --zo-section-gap:40px;                  /* entre blocos */
+  --zo-row-gap:14px;                      /* entre cards da fileira */
+  --zo-radius:14px;
 }
 
+/* ---------- estrutura ---------- */
+.premium-home .home-content{
+  max-width:1440px; margin:0 auto;
+  padding:0 var(--zo-page-x) 72px;
+  display:flex; flex-direction:column; gap:var(--zo-section-gap);
+}
+.premium-home section{margin:0} /* o gap do pai manda; sem margem dupla */
 
-/* Apoiar em evidência */
-(() => { const fix=()=>{ const b=[...document.querySelectorAll('button,a')].find(e=>/apoiar/i.test(e.textContent)&&!e.dataset.zoApoio);
- if(!b||b.dataset.zoEv)return; b.dataset.zoEv='1';
- b.style.background='linear-gradient(135deg,#f0d48a,#d9a93f)';b.style.color='#1a1205';b.style.border='0';
- b.style.fontWeight='900';b.style.boxShadow='0 6px 20px rgba(217,169,63,.45)';b.style.padding='10px 18px'; };
- setInterval(fix,1000);fix(); })();
+/* ---------- títulos de fileira ---------- */
+.premium-home h2{
+  font-size:20px; line-height:1.2; font-weight:800; letter-spacing:-.01em;
+  color:var(--zo-text); margin:0 0 14px;
+}
+.premium-home h2 + p{color:var(--zo-muted);font-size:14px;margin:-8px 0 14px}
 
+/* ---------- memorial: faixa fina integrada, não card solto ---------- */
+.zo-memorial{width:100%}
+.zo-memorial-button{
+  width:100%; display:flex; align-items:center; gap:16px;
+  padding:12px 18px; text-align:left; cursor:pointer;
+  background:var(--zo-surface); border:1px solid var(--zo-line);
+  border-radius:var(--zo-radius); color:var(--zo-text);
+  transition:border-color .18s ease, background .18s ease;
+}
+.zo-memorial-button:hover{border-color:rgba(232,200,119,.45);background:var(--zo-surface-2)}
+.zo-memorial-button img{width:72px;height:52px;object-fit:cover;border-radius:9px;flex:none}
+.zo-memorial-text{font-size:15px;font-weight:700;flex:1;min-width:0}
+.zo-memorial-like{
+  display:inline-flex;align-items:center;gap:7px;flex:none;
+  color:var(--zo-gold);font-weight:800;font-size:15px;
+  padding:8px 14px;border:1px solid rgba(232,200,119,.4);border-radius:999px;
+}
+.zo-memorial-button[aria-pressed="true"] .zo-memorial-like{
+  background:var(--zo-gold);color:var(--zo-on-gold);border-color:var(--zo-gold);
+}
+.zo-memorial-status{display:block;color:var(--zo-muted);font-size:13px;margin-top:8px}
+.zo-memorial-status:empty{display:none}
 
-/* Filtros refeitos: um select só, nativo, no lugar dos antigos */
-(() => {
- const GEN=[['Ação',28],['Aventura',12],['Animação',16],['Comédia',35],['Crime',80],['Drama',18],['Ficção',878],['Mistério',9648],['Romance',10749],['Terror',27]];
- async function apply(mode,genre,type){
-   const grid=document.querySelector('main [class*="grid"]')||document.querySelector('main'); if(!grid)return;
-   grid.innerHTML='<p style="color:#d8d2c2;padding:20px">Carregando…</p>';
-   try{const tok=(()=>{try{return JSON.parse(localStorage.getItem('ziezo-session')||'null')?.token}catch{return null}})();
-    const res=await fetch('https://ziezo-backend-proprio.henzonline007.workers.dev/api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({path:'tmdb',query:{action:'browse',mode,type,genre,page:1}})});
-    const d=await res.json();const items=d.items||[];
-    grid.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:8px">${items.map(i=>`<button data-t="${i.title.replace(/"/g,'')}" style="background:none;border:0;cursor:pointer;text-align:left;color:#f5efe0;padding:0"><img src="${i.poster}" style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px"><div style="font-size:13px;margin-top:6px">${i.title}</div><div style="color:#8f8a7d;font-size:12px">${i.year||''} · ★${Number(i.rating||0).toFixed(1)}</div></button>`).join('')}</div>`;
-    grid.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{const sb=[...document.querySelectorAll('button')].find(e=>/buscar/i.test(e.getAttribute('aria-label')||''));if(sb)sb.click();setTimeout(()=>{const i2=document.querySelector('input[type="search"],input[placeholder*="uscar" i]');if(i2){Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set.call(i2,x.dataset.t);i2.dispatchEvent(new Event('input',{bubbles:true}));}},500);});
-   }catch{grid.innerHTML='<p style="color:#e8c877;padding:20px">Não consegui carregar.</p>';}
- }
- const fix=()=>{
-   const sels=[...document.querySelectorAll('select')].filter(e=>!e.dataset.zoFiltro);
-   const sort=sels.find(e=>/seleção do catálogo|ordenar/i.test(e.textContent+e.getAttribute('aria-label')||''));
-   if(!sort||document.querySelector('[data-zo-filtro-sel]'))return;
-   const h=(document.querySelector('h1')?.textContent||'').toLowerCase();
-   const type=/série|serie/.test(h)?'tv':'movie';
-   const f=document.createElement('select');f.dataset.zoFiltroSel='1';f.setAttribute('aria-label','Filtro');
-   f.className=sort.className; f.style.cssText=sort.style.cssText;
-   f.innerHTML=`<optgroup label="Ordenar"><option value="popular|0">Seleção do catálogo</option><option value="now_playing|0">Mais recentes</option><option value="top_rated|0">Melhor avaliação</option></optgroup>
-   <optgroup label="Gênero">${GEN.map(g=>`<option value="popular|${g[1]}">${g[0]}</option>`).join('')}</optgroup>`;
-   f.onchange=()=>{const [mode,genre]=f.value.split('|');apply(mode,Number(genre),type);};
-   sort.after(f); sort.style.display='none';
- };
- setInterval(fix,1000);fix();
-})();
+/* ---------- fileiras de pôsteres ---------- */
+/* Card 2:3 fixo por breakpoint; fileira rola na horizontal com snap,
+   sem barra visível e sem cortar a sombra do hover. */
+.premium-home .rail,
+.premium-home [class*="row"]{
+  display:flex; gap:var(--zo-row-gap);
+  overflow-x:auto; scroll-snap-type:x proximity;
+  padding:4px 2px 10px; scrollbar-width:none;
+}
+.premium-home .rail::-webkit-scrollbar{display:none}
+.premium-home .title-card{
+  flex:0 0 168px; scroll-snap-align:start; /* desktop */
+}
+@media (max-width:900px){.premium-home .title-card{flex-basis:140px}}
+@media (max-width:560px){
+  :root{--zo-section-gap:30px;--zo-row-gap:10px}
+  .premium-home .title-card{flex-basis:118px}
+  .premium-home h2{font-size:18px}
+  .zo-memorial-button{gap:12px;padding:10px 14px}
+  .zo-memorial-button img{width:56px;height:42px}
+  .zo-memorial-text{font-size:14px}
+}
+.premium-home .title-card img{
+  width:100%; aspect-ratio:2/3; object-fit:cover; display:block;
+  border-radius:var(--zo-radius); background:var(--zo-surface-2);
+}
+.premium-home .title-card{transition:transform .18s ease}
+.premium-home .title-card:hover{transform:translateY(-3px)}
+.premium-home .title-card:focus-visible{outline:2px solid var(--zo-gold);outline-offset:3px;border-radius:var(--zo-radius)}
+
+/* título/ano sob o pôster: 2 linhas no máximo, sem empurrar a fileira */
+.premium-home .title-card .title{
+  margin-top:8px;font-size:13.5px;font-weight:650;line-height:1.3;color:var(--zo-text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.premium-home .title-card .meta{margin-top:2px;font-size:12px;color:var(--zo-faint)}
+
+/* Continue: card deitado 16:9, maior que pôster — é o que a pessoa veio fazer */
+.premium-home .landscape-card{flex:0 0 min(320px,82vw)}
+.premium-home .landscape-card img{aspect-ratio:16/9}
+/* barra de progresso fina dourada, colada na base da thumb */
+.premium-home .landscape-card .progress{height:3px;background:rgba(255,255,255,.18);border-radius:0 0 var(--zo-radius) var(--zo-radius)}
+.premium-home .landscape-card .progress > i{display:block;height:100%;background:var(--zo-gold)}
+
+/* ---------- regras anti-bagunça ---------- */
+/* 1. Nenhum botão fixed na home (Admin vai pro rodapé, Apoiar/Comunidade no header).
+   2. Dourado preenchido só no Apoiar e no estado curtido do memorial.
+   3. Sem box-shadow colorida, sem backdrop-blur em conteúdo, sem marquee/selo.
+   4. Um tamanho de título de seção (20px) e um respiro lateral pra página toda. */
+@media (prefers-reduced-motion:reduce){
+  .premium-home .title-card,.zo-memorial-button{transition:none}
+  .premium-home .title-card:hover{transform:none}
+}
+
+header{position:sticky;top:0;z-index:900;background:rgba(10,10,13,.96);border-bottom:1px solid #ffffff14}
+@media(max-width:768px){header nav{overflow-x:auto;scrollbar-width:none}main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}main [class*="grid"]{grid-template-columns:repeat(3,1fr)!important;gap:10px!important}}
+:focus-visible{outline:2px solid #e8c877;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}`;
+document.head.appendChild(st);
+const fix=()=>{
+ document.querySelectorAll('[data-zo-apoio],[data-zo-cats],[data-zo-filter]').forEach(e=>e.remove());
+ const head=document.querySelector('header'); if(!head)return;
+ const bs=[...head.querySelectorAll('button,a')];
+ const ap=bs.find(e=>/apoiar/i.test(e.textContent));
+ if(ap)ap.style.cssText='background:linear-gradient(135deg,#f0d48a,#d9a93f);color:#1a1205;border:0;border-radius:12px;padding:10px 18px;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(217,169,63,.4);white-space:nowrap';
+ const star=bs.find(e=>/avaliar|comunidade/i.test(e.getAttribute('aria-label')||''));
+ if(star){ if(!/comunidade/i.test(star.textContent))star.innerHTML='☆ Comunidade';
+  star.style.cssText='background:transparent;color:#b9b3a4;border:1px solid #ffffff26;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;white-space:nowrap;width:auto;height:auto'; }
+};
+setInterval(fix,1000);fix(); })();
