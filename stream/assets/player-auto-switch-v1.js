@@ -187,3 +187,58 @@ window.fetch=async(input,init)=>{
   return res;
 };
 })();
+
+/* Apoiar visível + Categorias por gênero */
+(() => {
+'use strict';
+const BACKEND='https://ziezo-backend-proprio.henzonline007.workers.dev';
+const GENRES=[['Ação',28],['Comédia',35],['Drama',18],['Terror',27],['Romance',10749],['Ficção',878],['Animação',16],['Crime',80],['Aventura',12],['Mistério',9648]];
+function token(){try{const s=JSON.parse(localStorage.getItem('ziezo-session')||'null');if(s?.token)return s.token;
+for(let i=0;i<localStorage.length;i++){const v=localStorage.getItem(localStorage.key(i))||'';const ms=v.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g)||[];for(const m of ms){try{const pl=JSON.parse(atob(m.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));if(pl.sv!==undefined&&pl.email)return m;}catch{}}}return null}catch{return null}}
+function apoiar(){
+  const b=[...document.querySelectorAll('button,a')].find(e=>/apoiar/i.test(e.textContent)&&!e.dataset.zoApoio);
+  if(b){b.click();return;}
+  const home=[...document.querySelectorAll('button,a')].find(e=>e.textContent.trim()==='Início');
+  if(home){home.click();setTimeout(apoiar,800);}
+}
+let panel=null;
+async function genre(id,name,body){
+  body.innerHTML='<p style="color:#d8d2c2">Carregando…</p>';
+  try{
+    const r=await fetch(BACKEND+'/api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify({path:'tmdb',query:{action:'browse',mode:'popular',type:'movie',genre:id,page:1}})});
+    const d=await r.json();const items=d.items||[];
+    body.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px">${items.map(i=>`<button data-title="${i.title.replace(/"/g,'')}" style="background:none;border:0;cursor:pointer;text-align:left;color:#f5efe0;padding:0"><img src="${i.poster}" alt="" style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px"><div style="font-size:13px;margin-top:6px">${i.title}</div><div style="color:#8f8a7d;font-size:12px">${i.year||''} · ★${Number(i.rating||0).toFixed(1)}</div></button>`).join('')||'<p style="color:#d8d2c2">Nada por aqui ainda.</p>'}</div>`;
+    body.querySelectorAll('[data-title]').forEach(b=>b.onclick=()=>{close();const input=document.querySelector('input[type="search"],input[placeholder*="uscar" i]');const searchBtn=[...document.querySelectorAll('button')].find(e=>/buscar/i.test(e.getAttribute('aria-label')||''));if(searchBtn)searchBtn.click();setTimeout(()=>{const inp=document.querySelector('input[type="search"],input[placeholder*="uscar" i]');if(inp){const setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;setter.call(inp,b.dataset.title);inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));}},600);});
+  }catch{body.innerHTML='<p style="color:#e8c877">Não consegui carregar. Entre na sua conta e tente de novo.</p>';}
+}
+function close(){if(panel){panel.remove();panel=null;}}
+function openCats(){
+  if(panel){close();return;}
+  panel=document.createElement('div');
+  panel.style.cssText='position:fixed;inset:0;z-index:99997;background:rgba(5,5,8,.85);backdrop-filter:blur(8px);overflow:auto;padding:24px 16px';
+  panel.innerHTML=`<div style="max-width:980px;margin:0 auto;background:#101014;border:1px solid #ffffff22;border-radius:22px;padding:22px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="color:#f5efe0;margin:0">Categorias</h2>
+  <button data-close style="background:#e8c877;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer">Fechar</button></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0">${GENRES.map(g=>`<button data-genre="${g[1]}" data-name="${g[0]}" style="background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600">${g[0]}</button>`).join('')}</div>
+  <div data-body></div></div>`;
+  panel.querySelector('[data-close]').onclick=close;
+  const body=panel.querySelector('[data-body]');
+  panel.querySelectorAll('[data-genre]').forEach(b=>b.onclick=()=>genre(Number(b.dataset.genre),b.dataset.name,body));
+  document.body.appendChild(panel);
+  genre(GENRES[0][1],GENRES[0][0],body);
+}
+function add(){
+  if(!document.body)return;
+  if(!document.querySelector('[data-zo-apoio]')){
+    const b=document.createElement('button');b.textContent='♡ Apoiar';b.dataset.zoApoio='1';
+    b.style.cssText='position:fixed;left:16px;bottom:16px;z-index:99998;background:#1c1c22;color:#e8c877;border:1px solid #e8c87766;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
+    b.onclick=apoiar;document.body.appendChild(b);
+  }
+  if(!document.querySelector('[data-zo-cats]')){
+    const b=document.createElement('button');b.textContent='Categorias';b.dataset.zoCats='1';
+    b.style.cssText='position:fixed;left:16px;bottom:68px;z-index:99998;background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
+    b.onclick=openCats;document.body.appendChild(b);
+  }
+}
+setInterval(add,1000);add();
+})();
