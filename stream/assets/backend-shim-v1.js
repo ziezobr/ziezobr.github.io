@@ -1,4 +1,14 @@
 
+/* PayPal painel */
+setInterval(()=>{if(document.querySelector('.zo-paypal2'))return;
+ const btn=[...document.querySelectorAll('button')].find(b=>/Copiar chave Pix/.test(b.textContent));
+ if(!btn)return;
+ const a=document.createElement('a');a.className='zo-paypal2';
+ a.href='https://www.paypal.com/qrcodes/p2pqrc/Z6QEA4SP6B9QL';a.target='_blank';a.rel='noopener';
+ a.textContent='PayPal — for international supporters';
+ a.style.cssText='display:block;margin:14px auto;padding:14px 18px;background:#0070ba;color:#fff;border-radius:12px;font-weight:800;text-align:center;text-decoration:none;max-width:340px';
+ btn.parentElement.appendChild(a);},700);
+
 /* PayPal estrangeiros */
 setInterval(()=>{document.querySelectorAll('dialog,.modal').forEach(m=>{
  if(m.querySelector('.zo-paypal'))return;
