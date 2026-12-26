@@ -1,4 +1,15 @@
 
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button'); if(!btn)return;
+ if(!/Mais informações|Assistir/.test(btn.textContent))return;
+ const sec=btn.closest('section');
+ if(sec&&/Harry Potter/.test(sec.textContent)&&!/Vingadores|Rauls/.test(sec.querySelector('h1,h2')?.textContent||'')){
+  e.preventDefault();e.stopImmediatePropagation();
+  const cards=[...document.querySelectorAll('article')].filter(a=>/Harry Potter/.test(a.textContent)&&/Série/.test(a.textContent));
+  const b=cards[0]&&cards[0].querySelector('button');
+  if(b)b.click();
+ }},true);
+
 setInterval(()=>{
  document.querySelectorAll('h1,h2,[aria-label]').forEach(el=>{
   const txt=el.getAttribute&&el.getAttribute('aria-label')||'';
