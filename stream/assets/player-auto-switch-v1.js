@@ -876,3 +876,14 @@ new MutationObserver(()=>mark()).observe(document.body,{childList:true,subtree:t
 .series-episodes .episode-list>*{border:1px solid rgba(212,175,55,.22)!important;border-radius:16px!important;padding:14px!important;background:#121218!important}
 @media(max-width:650px){.tmdb-details{padding:18px 14px 48px}}
 `;document.head.appendChild(st);})();
+
+/* Fullscreen forte + badge visto */
+(()=>{const st=document.createElement('style');st.textContent=`
+body .modal-shade,body .glass-cinema .modal-shade{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:9999!important;background:#070709!important;padding:0!important;display:block!important}
+body .modal-shade .modal,body .modal.modal-wide,body .glass-cinema .modal{width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;margin:0!important;overflow-y:auto!important}
+.zo-badge{background:#d4af37;color:#111;font-weight:800;border-radius:999px;padding:2px 10px;font-size:12px;display:inline-block;margin:6px}
+`;document.head.appendChild(st);
+const badge=()=>{try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');
+document.querySelectorAll('.episode-list>*').forEach(el=>{const id=el.textContent.trim().slice(0,80);
+ if(v[id]&&!el.querySelector('.zo-badge')){const b=document.createElement('span');b.className='zo-badge';b.textContent='✓ Visto';el.prepend(b);el.style.opacity='.6';}});}catch{}};
+new MutationObserver(badge).observe(document.body,{childList:true,subtree:true});badge();})();
