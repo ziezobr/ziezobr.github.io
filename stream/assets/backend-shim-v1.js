@@ -16,7 +16,7 @@ setInterval(()=>{try{const v=JSON.parse(localStorage.getItem('zo-vistos2')||'{}'
   try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');v[current]=1;localStorage.setItem('zo-vistos',JSON.stringify(v))}catch{}},true);
  function nextBtn(){
   const player=document.querySelector('iframe'); if(!player||document.querySelector('.zo-next'))return;
-  const btn=document.createElement('button');btn.className='zo-next';btn.textContent='Próximo episódio ›';
+  const btn=document.createElement('button');btn.className='zo-next';btn.textContent='';
   btn.style.cssText='position:fixed;right:16px;bottom:88px;z-index:10000;background:#d4af37;color:#111;border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;min-height:48px;box-shadow:0 8px 24px rgba(0,0,0,.45)';
   btn.onclick=()=>{
    const cards=[...document.querySelectorAll('article')];
@@ -160,7 +160,7 @@ window.fetch = async (input, init = {}) => {
   try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');v[current]=1;localStorage.setItem('zo-vistos',JSON.stringify(v))}catch{}},true);
  function nextBtn(){
   const player=document.querySelector('iframe'); if(!player||document.querySelector('.zo-next'))return;
-  const btn=document.createElement('button');btn.className='zo-next';btn.textContent='Próximo episódio ›';
+  const btn=document.createElement('button');btn.className='zo-next';btn.textContent='';
   btn.style.cssText='position:fixed;right:16px;bottom:88px;z-index:10000;background:#d4af37;color:#111;border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;min-height:48px;box-shadow:0 8px 24px rgba(0,0,0,.45)';
   btn.onclick=()=>{
    const cards=[...document.querySelectorAll('article')];
@@ -184,10 +184,10 @@ window.fetch = async (input, init = {}) => {
   const title=(card.querySelector('h3,h4,strong')||card).textContent.trim().slice(0,40);
   try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');v[title]=1;localStorage.setItem('zo-vistos',JSON.stringify(v))}catch{}
   setTimeout(mark,500);},true);
- const btn=document.createElement('button');btn.textContent='Próximo episódio ›';btn.className='zo-next2';
+ const btn=document.createElement('button');btn.textContent='';btn.className='zo-next2';
  btn.style.cssText='position:fixed;right:16px;bottom:88px;z-index:10000;background:#d4af37;color:#111;border:0;border-radius:999px;padding:12px 18px;font-weight:800;min-height:48px;display:none';
  document.body.appendChild(btn);
- setInterval(()=>{btn.style.display=document.querySelector('video,iframe')?'block':'none'},800);
+ setInterval(()=>{btn.style.display='none'},800);
  btn.onclick=()=>{const cards=[...document.querySelectorAll('.episode-list article')];
   const cur=cards.findIndex(c=>c.textContent.includes(window.__zoCur||'___'));
   const next=cards[cur+1]||cards[1]; if(next){const back=[...document.querySelectorAll('button')].find(b=>/Trocar episódio|Voltar/.test(b.textContent));if(back)back.click();setTimeout(()=>{const nb=next.querySelector('button');if(nb)nb.click()},600);}};
