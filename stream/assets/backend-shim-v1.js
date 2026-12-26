@@ -1,4 +1,12 @@
 
+/* WatchPlay principal, sem troca automatica */
+window.__zoNoAutoSwitch=true;
+setInterval(()=>{const sel=document.querySelector('select[aria-label="Escolher player"]');
+ if(sel&&sel.value!=='watchplay'&&!sel.dataset.zoUser){
+  const setter=Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype,'value').set;
+  setter.call(sel,'watchplay');sel.dispatchEvent(new Event('change',{bubbles:true}));}},500);
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[aria-label="Escolher player"]'))e.target.dataset.zoUser='1'},true);
+
 /* PayPal painel */
 setInterval(()=>{if(document.querySelector('.zo-paypal2'))return;
  const btn=[...document.querySelectorAll('button')].find(b=>/Copiar chave Pix/.test(b.textContent));
