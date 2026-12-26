@@ -1,4 +1,15 @@
 
+/* Destaque Harry Potter serie no lugar de Duna */
+setInterval(()=>{
+ document.querySelectorAll('h1,h2,h3').forEach(h=>{
+  if(/Duna: Parte Dois/.test(h.textContent)&&!h.dataset.zoHp){
+   h.dataset.zoHp='1';h.textContent='Harry Potter';
+   const sec=h.closest('section,article,div');
+   if(sec){sec.querySelectorAll('p').forEach(p=>{if(/Paul Atreides|Arrakis/.test(p.textContent))p.textContent='A nova série: Harry descobre Hogwarts. Temporada 1 já começou.'});
+   sec.querySelectorAll('img').forEach(i=>i.src='https://image.tmdb.org/t/p/original/hziiv14OpD73u9gAak4XDDfBKa2.jpg');}
+  }});
+},800);
+
 /* Harry Potter serie 2026 no catalogo */
 setInterval(()=>{
  if(!/harry potter/i.test(document.body.innerText))return;
