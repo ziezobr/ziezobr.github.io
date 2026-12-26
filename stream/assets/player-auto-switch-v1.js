@@ -578,3 +578,14 @@ main button:hover img,main a:hover img{transform:none;box-shadow:none}
 .zo-memorial{background:#121218!important;border-color:#ffffff1a!important}
 `;
 document.head.appendChild(st); })();
+
+/* Apoiar bonito + memorial nao some no hover */
+(() => { const st=document.createElement('style');st.id='zo-apoiar2';
+st.textContent=`
+.zo-memorial,.zo-memorial:hover,.zo-memorial button,.zo-memorial button:hover{opacity:1!important;visibility:visible!important;transform:none!important}
+`;
+document.head.appendChild(st);
+const fix=()=>{const head=document.querySelector('header');if(!head)return;
+ const ap=[...head.querySelectorAll('button,a')].find(e=>/apoiar/i.test(e.textContent));
+ if(ap)ap.style.cssText='background:#e8c877;color:#171106;border:0;border-radius:999px;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;box-shadow:none;display:inline-flex;align-items:center;gap:6px;height:40px';};
+setInterval(fix,1000);fix(); })();
