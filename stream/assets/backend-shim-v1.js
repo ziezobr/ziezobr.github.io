@@ -1,4 +1,23 @@
 
+setInterval(()=>{
+ document.querySelectorAll('h1,h2,[aria-label]').forEach(el=>{
+  const txt=el.getAttribute&&el.getAttribute('aria-label')||'';
+  if(/Homem-Aranha: Um Novo Dia|A Hipótese do Amor/.test(txt))el.setAttribute('aria-label',txt.replace(/Homem-Aranha: Um Novo Dia|A Hipótese do Amor/g,'Harry Potter'));
+  if(/^(Homem-Aranha: Um Novo Dia|A Hipótese do Amor)$/.test(el.textContent.trim())){
+   el.textContent='Harry Potter';
+   const sec=el.closest('section')||el.parentElement;
+   if(sec){sec.querySelectorAll('p').forEach(p=>{if(p.textContent.length>20)p.textContent='Harry descobre que é bruxo e entra para Hogwarts. Temporada 1 já começou.'});
+   sec.querySelectorAll('img').forEach(i=>i.src='https://image.tmdb.org/t/p/w1280/zqhAvZvEQ51ocWegraztkwAEucN.jpg');}
+  }});
+},400);
+document.addEventListener('click',e=>{
+ const h=[...document.querySelectorAll('h1,h2')].find(x=>x.textContent.trim()==='Harry Potter');
+ if(h&&(h.closest('section')||h.parentElement).contains(e.target)&&e.target.closest('button')){
+  e.preventDefault();e.stopPropagation();
+  const card=[...document.querySelectorAll('button')].find(b=>/Ver detalhes de Harry Potter/.test(b.getAttribute('aria-label')||''));
+  if(card)card.click();
+ }},true);
+
 /* Carrossel fixo: Harry Potter, Vingadores Doutor Destino, Rauls */
 (()=>{const f=window.fetch.bind(window);
 const HP={id:224377,title:'Harry Potter',name:'Harry Potter',year:'2026',type:'tv',media_type:'tv',rating:7.4,vote_average:7.4,overview:'Harry descobre que é bruxo e entra para Hogwarts. Temporada 1 já começou.',genre:'Sci-fi e fantasia',genres:['Sci-fi e fantasia'],runtime:'60 min/episódio',durationMinutes:60,poster:'https://image.tmdb.org/t/p/w780/zqhAvZvEQ51ocWegraztkwAEucN.jpg',poster_path:'/zqhAvZvEQ51ocWegraztkwAEucN.jpg',backdrop:'https://image.tmdb.org/t/p/w1280/zqhAvZvEQ51ocWegraztkwAEucN.jpg',backdrop_path:'/zqhAvZvEQ51ocWegraztkwAEucN.jpg',sourceUrl:'https://www.themoviedb.org/tv/224377'};
