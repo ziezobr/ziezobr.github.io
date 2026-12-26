@@ -135,5 +135,5 @@ function checkAdmin(){
   b.style.cssText='position:fixed;right:16px;bottom:16px;z-index:9998;background:#e8c877;color:#141005;border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
   b.onclick=()=>{if(!panel&&!sessionStorage.getItem('ziezo-admin-pw')){const pw=prompt('Senha do Admin:');if(!pw)return;sessionStorage.setItem('ziezo-admin-pw',pw);}open();};document.body.appendChild(b);
 }
-checkAdmin();setInterval(checkAdmin,15000);
+checkAdmin();setInterval(checkAdmin,1000);
 })();
