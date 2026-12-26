@@ -12,7 +12,7 @@ const toast = (msg) => {
   document.body.appendChild(el); setTimeout(() => el.remove(), 4200);
 };
 const cancel = () => { if (timer) { clearTimeout(timer); timer = null; } };
-window.addEventListener('blur', () => { if (document.activeElement?.classList?.contains('embed-video')) { engaged = true; cancel(); } });
+
 document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) { engaged = true; cancel(); } });
 function arm() {
   const frame = document.querySelector('iframe.embed-video');
@@ -38,7 +38,7 @@ function arm() {
     setter.call(sel, next);
     sel.dispatchEvent(new Event('change', { bubbles: true }));
     toast(`O vídeo não iniciou — trocando para o player ${NAMES[next]}…`);
-  }, 10000);
+  }, 12000);
 }
 new MutationObserver(arm).observe(document.documentElement, { childList: true, subtree: true });
 arm();
@@ -136,4 +136,31 @@ function checkAdmin(){
   b.onclick=()=>{if(!panel&&!sessionStorage.getItem('ziezo-admin-pw')){const pw=prompt('Senha do Admin:');if(!pw)return;sessionStorage.setItem('ziezo-admin-pw',pw);}open();};document.body.appendChild(b);
 }
 checkAdmin();setInterval(checkAdmin,1000);
+})();
+
+
+/* Correções TikTok 25/12: rolagem, série não encontrada, botão Admin */
+(() => {
+'use strict';
+// rolagem sempre liberada fora de modal
+const st=document.createElement('style');
+st.textContent='html,body{overflow-y:auto!important;height:auto!important;max-height:none!important}';
+(document.head||document.documentElement).appendChild(st);
+// details: se falhar num tipo, tenta o outro (filme x série)
+const origFetch=window.fetch.bind(window);
+window.fetch=async(input,init)=>{
+  const res=await origFetch(input,init);
+  try{
+    const url=typeof input==='string'?input:input.url;
+    if(res.status===404&&url.includes('/api')&&init?.body){
+      const body=JSON.parse(init.body);
+      if(body?.query?.action==='details'){
+        body.query.type=body.query.type==='tv'?'movie':'tv';
+        const retry=await origFetch(input,{...init,body:JSON.stringify(body)});
+        if(retry.ok)return retry;
+      }
+    }
+  }catch{}
+  return res;
+};
 })();
