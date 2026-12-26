@@ -613,3 +613,17 @@ setInterval(fix,800);fix(); })();
 st.textContent=`header button,header a{flex:none}
 @media(max-width:900px){header{overflow-x:auto;scrollbar-width:none}}`;
 document.head.appendChild(st); })();
+
+/* Memorial hover + Apoiar original */
+(() => { const st=document.createElement('style');
+st.textContent=`
+.zo-memorial button:hover{background:#17171d!important;color:#f5efe0!important}
+.zo-memorial button:hover *{color:#f5efe0!important;fill:none!important}
+.zo-memorial-like,.zo-memorial-number{color:#e8c877!important}
+.zo-memorial button:hover .zo-memorial-like,.zo-memorial button:hover .zo-memorial-number{color:#e8c877!important}
+`;
+document.head.appendChild(st);
+const fix=()=>{const head=document.querySelector('header');if(!head)return;
+ const ap=[...head.querySelectorAll('button,a')].find(e=>/apoiar/i.test(e.textContent));
+ if(ap)ap.style.cssText='background:transparent;color:#e8c877;border:1px solid rgba(232,200,119,.55);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;white-space:nowrap;height:auto;width:auto;display:inline-flex;align-items:center;gap:6px;box-shadow:none';};
+setInterval(fix,600);fix(); })();
