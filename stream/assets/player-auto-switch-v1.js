@@ -199,7 +199,7 @@ const BACKEND = 'https://ziezo-backend-proprio.henzonline007.workers.dev';
 const GENRES = [['Ação',28],['Aventura',12],['Animação',16],['Comédia',35],['Crime',80],
   ['Documentário',99],['Drama',18],['Família',10751],['Fantasia',14],['Ficção científica',878],
   ['Guerra',10752],['História',36],['Mistério',9648],['Música',10402],['Romance',10749],
-  ['Terror',27],['Thriller',53]];
+  ['Terror',27],['Thriller',53],['Doramas',999001]];
 /* gêneros de série têm ids próprios no TMDB */
 const GENRES_TV = {28:10759,12:10759,14:10765,878:10765,27:9648,53:9648,10752:10768,36:10768,10402:0,99:99};
 const SORTS = [['Seleção do catálogo','popular'],['Mais recentes','now_playing'],['Melhor avaliação','top_rated']];
