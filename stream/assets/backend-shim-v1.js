@@ -1,4 +1,34 @@
 
+/* Harry Potter serie 2026 no catalogo */
+setInterval(()=>{
+ if(!/harry potter/i.test(document.body.innerText))return;
+ if(document.querySelector('.zo-hp'))return;
+ const grid=document.querySelector('.catalog-grid,.grid,[class*=grid]');
+ if(!grid)return;
+ const card=document.createElement('article');card.className='zo-hp';
+ card.innerHTML='<img src="https://image.tmdb.org/t/p/w500/4rtsbE9aQ1qw4gv7yYwaNYfWFoS.jpg" alt="" style="width:100%;border-radius:12px"><h3>Harry Potter</h3><p>Série · 2026 · 1 temporada</p><button type="button">Ver episódios</button>';
+ card.querySelector('button').onclick=()=>{location.hash='tv/224377';};
+ grid.prepend(card);
+},1000);
+
+/* Tela cheia celular */
+setInterval(()=>{document.querySelectorAll('iframe').forEach(f=>{
+ f.setAttribute('allowfullscreen','');f.setAttribute('webkitallowfullscreen','');
+ f.setAttribute('allow','fullscreen; autoplay; encrypted-media; picture-in-picture');});
+ if(document.querySelector('.zo-fs'))return;
+ const frame=document.querySelector('iframe.embed-video,iframe');
+ if(!frame)return;
+ const b=document.createElement('button');b.className='zo-fs';b.textContent='⛶ Tela cheia';
+ b.style.cssText='position:fixed;right:14px;bottom:24px;z-index:10001;background:#d4af37;color:#111;border:0;border-radius:999px;padding:14px 20px;font-weight:800;min-height:52px;font-size:16px';
+ b.onclick=async()=>{const el=frame.closest('.player-modal,.embed-cinema')||frame;
+  try{if(el.requestFullscreen)await el.requestFullscreen();
+  else if(frame.webkitEnterFullscreen)frame.webkitEnterFullscreen();
+  else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();}catch{}
+  try{await screen.orientation.lock('landscape')}catch{}};
+ document.body.appendChild(b);
+ setTimeout(()=>{if(!document.querySelector('iframe'))b.remove()},4000);
+},700);
+
 /* WatchPlay principal, sem troca automatica */
 window.__zoNoAutoSwitch=true;
 setInterval(()=>{const sel=document.querySelector('select[aria-label="Escolher player"]');
