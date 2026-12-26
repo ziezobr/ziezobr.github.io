@@ -266,7 +266,7 @@ setInterval(add,1000);add();
 /* Estrela vira botão Comunidade no mesmo estilo do Apoiar */
 (() => { const fix=()=>{ const b=[...document.querySelectorAll('button,a')].find(e=>/avaliar|comunidade/i.test(e.getAttribute('aria-label')||'')&&!e.dataset.zoCom);
  if(!b)return; b.dataset.zoCom='1'; b.querySelectorAll('span').forEach(x=>x.remove()); const sp=document.createElement('span'); sp.textContent='Comunidade'; b.appendChild(sp);
- b.style.cssText='background:rgba(232,200,119,.08);color:#e8c877;border:1px solid rgba(232,200,119,.55);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;width:auto;height:auto;min-width:0;white-space:nowrap;overflow:visible'; b.querySelectorAll('svg').forEach(x=>{x.style.width='16px';x.style.height='16px';x.style.flex='none'}); };
+ b.style.cssText='background:transparent;color:#b9b3a4;border:1px solid #ffffff26;border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;width:auto;height:auto;min-width:0;white-space:nowrap;overflow:visible'; b.querySelectorAll('svg').forEach(x=>{x.style.width='16px';x.style.height='16px';x.style.flex='none'}); };
  setInterval(fix,1000);fix(); })();
 
 
@@ -295,3 +295,11 @@ function openFilter(btn,sel){
  document.body.appendChild(menu);
  setTimeout(()=>document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==btn)menu.remove();},{once:true}),50);
 }
+
+
+/* Apoiar em evidência */
+(() => { const fix=()=>{ const b=[...document.querySelectorAll('button,a')].find(e=>/apoiar/i.test(e.textContent)&&!e.dataset.zoApoio);
+ if(!b||b.dataset.zoEv)return; b.dataset.zoEv='1';
+ b.style.background='linear-gradient(135deg,#f0d48a,#d9a93f)';b.style.color='#1a1205';b.style.border='0';
+ b.style.fontWeight='900';b.style.boxShadow='0 6px 20px rgba(217,169,63,.45)';b.style.padding='10px 18px'; };
+ setInterval(fix,1000);fix(); })();
