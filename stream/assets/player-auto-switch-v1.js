@@ -231,7 +231,9 @@ function add(){
   if(!document.body)return;
   const sel=[...document.querySelectorAll('select')].find(e=>/seleção do catálogo/i.test(e.textContent)||/seleção do catálogo/i.test(e.getAttribute('aria-label')||''));
   const header=document.querySelector('header');
-  if(!document.querySelector('[data-zo-apoio]')&&header){
+  const nativeApoio=[...document.querySelectorAll('button,a')].some(e=>/apoiar/i.test(e.textContent)&&!e.dataset.zoApoio);
+  if(nativeApoio)document.querySelector('[data-zo-apoio]')?.remove();
+  if(!nativeApoio&&!document.querySelector('[data-zo-apoio]')&&header){
     const b=document.createElement('button');b.textContent='♡ Apoiar';b.dataset.zoApoio='1';
     b.style.cssText='background:#1c1c22;color:#e8c877;border:1px solid #e8c87766;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;margin-left:8px';
     b.onclick=apoiar;header.appendChild(b);
