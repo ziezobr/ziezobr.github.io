@@ -568,3 +568,13 @@ document.head.appendChild(st); })();
  if(sel.value!==opt.value){ const setter=Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype,'value').set;
   setter.call(sel,opt.value); sel.dispatchEvent(new Event('change',{bubbles:true})); } };
  new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true}); fix(); })();
+
+/* Menos cheguei: discreto */
+(() => { const st=document.createElement('style');st.id='zo-discreto';
+st.textContent=`
+body{background:#0b0b0e!important}
+header{background:rgba(11,11,14,.94)!important;backdrop-filter:none}
+main button:hover img,main a:hover img{transform:none;box-shadow:none}
+.zo-memorial{background:#121218!important;border-color:#ffffff1a!important}
+`;
+document.head.appendChild(st); })();
