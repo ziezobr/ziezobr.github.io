@@ -24,9 +24,9 @@ function arm() {
   const frame = document.querySelector('iframe.embed-video');
   const select = document.querySelector('select[aria-label="Escolher player"]');
   if (!frame || !select) { currentKey = ''; cancel(); return; }
-  const key = frame.title + '|' + select.value;
+  const key = select.value;
   if (key === currentKey) return;
-  const sameTitle = currentKey.split('|')[0] === frame.title;
+  const sameTitle = true;
   currentKey = key;
   if (!sameTitle) { switches = 0; engaged = false; }
   cancel();
@@ -544,3 +544,18 @@ const fix=()=>{
   star.style.cssText='background:transparent;color:#b9b3a4;border:1px solid #ffffff26;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;white-space:nowrap;width:auto;height:auto'; }
 };
 setInterval(fix,1000);fix(); })();
+
+/* Inovação visual: cinema premium */
+(() => { const st=document.createElement('style');st.id='zo-inova';
+st.textContent=`
+body{background:radial-gradient(1200px 600px at 80% -10%,rgba(232,200,119,.10),transparent 60%),radial-gradient(900px 500px at 0% 0%,rgba(120,90,255,.08),transparent 55%),#08090b!important}
+header{backdrop-filter:blur(16px) saturate(1.4);background:rgba(10,10,13,.72)!important}
+main h2{letter-spacing:-.02em}
+main img{border-radius:14px;transition:transform .25s ease,box-shadow .25s ease}
+@media(hover:hover){main button:hover img,main a:hover img{transform:translateY(-4px) scale(1.02);box-shadow:0 18px 36px rgba(0,0,0,.55),0 0 0 1px rgba(232,200,119,.35)}}
+.zo-memorial{border:1px solid rgba(232,200,119,.28)!important;background:linear-gradient(90deg,rgba(232,200,119,.10),rgba(255,255,255,.03))!important;border-radius:18px!important}
+select,button{transition:filter .15s,transform .15s}
+button:active{transform:scale(.98)}
+::-webkit-scrollbar{width:10px;height:8px}::-webkit-scrollbar-thumb{background:#2a2a33;border-radius:99px}::-webkit-scrollbar-thumb:hover{background:#e8c877}
+`;
+document.head.appendChild(st); })();
