@@ -559,3 +559,12 @@ button:active{transform:scale(.98)}
 ::-webkit-scrollbar{width:10px;height:8px}::-webkit-scrollbar-thumb{background:#2a2a33;border-radius:99px}::-webkit-scrollbar-thumb:hover{background:#e8c877}
 `;
 document.head.appendChild(st); })();
+
+/* EmbedMovies primeiro: é o que toca */
+(() => { let done=''; const fix=()=>{ const sel=document.querySelector('select[aria-label="Escolher player"]'); if(!sel)return;
+ const opt=[...sel.options].find(o=>/embedmovies/i.test(o.textContent)); if(!opt)return;
+ const key=location.href+document.querySelector('iframe')?.title;
+ if(done===key)return; done=key;
+ if(sel.value!==opt.value){ const setter=Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype,'value').set;
+  setter.call(sel,opt.value); sel.dispatchEvent(new Event('change',{bubbles:true})); } };
+ new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true}); fix(); })();
