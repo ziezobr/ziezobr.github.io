@@ -63,7 +63,28 @@ window.fetch = async (input, init = {}) => {
   }
   // ---- Edge Function ziezo-api -> /api do backend (mesmo envelope)
   if (u.pathname.startsWith('/functions/v1/ziezo-api')) {
-    return backend('/api', { method: 'POST', body: JSON.stringify(body) });
+    let res = await backend('/api', { method: 'POST', body: JSON.stringify(body) });
+    try {
+      const q = (body?.query?.query || '').trim();
+      if (res.ok && q && (!body.query.action || body.query.action === 'browse')) {
+        const data = await res.clone().json().catch(() => null);
+        if (data && Array.isArray(data.items) && data.items.length === 0) {
+          const alias = {'garota fofoqueira':'gossip girl','fofoqueira':'gossip girl'};
+          const alt = alias[q.toLowerCase()] || q.split(' ')[0];
+          if (alt && alt.toLowerCase() !== q.toLowerCase()) {
+            body.query.query = alt;
+            const retry = await backend('/api', { method: 'POST', body: JSON.stringify(body) });
+            if (retry.ok) res = retry;
+          }
+        }
+      }
+      if (res.status === 404 && body?.query?.action === 'details') {
+        body.query.type = body.query.type === 'tv' ? 'movie' : 'tv';
+        const retry = await backend('/api', { method: 'POST', body: JSON.stringify(body) });
+        if (retry.ok) res = retry;
+      }
+    } catch {}
+    return res;
   }
   // ---- REST: account_state
   if (u.pathname.startsWith('/rest/v1/ziezo_account_state')) {
