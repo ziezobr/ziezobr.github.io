@@ -1,3 +1,4 @@
+setInterval(()=>document.querySelectorAll('.zo-next,.zo-next2').forEach(b=>b.remove()),300);
 
 /* Visto direto no clique */
 document.addEventListener('click',e=>{const card=e.target.closest('.episode-list article');if(!card||card.querySelector('.zo-badge'))return;
