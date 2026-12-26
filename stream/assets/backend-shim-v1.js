@@ -1,4 +1,14 @@
 
+setInterval(()=>{
+ document.querySelectorAll('h1,h2').forEach(t=>{
+  if(/Duna/.test(t.textContent)&&t.textContent.length<40){
+   t.innerHTML='Harry Potter<em> A nova série.</em>';
+   const sec=t.closest('section')||t.parentElement;
+   if(sec){sec.querySelectorAll('p').forEach(p=>{if(/Paul Atreides|Imperador/.test(p.textContent))p.textContent='Harry descobre que é bruxo e entra para Hogwarts. Temporada 1 já começou.'});
+   sec.querySelectorAll('img').forEach(i=>i.src='https://image.tmdb.org/t/p/w1280/zqhAvZvEQ51ocWegraztkwAEucN.jpg');}
+  }});
+},500);
+
 /* Destaque: Harry Potter serie no lugar de Duna */
 setInterval(()=>{
  const hero=document.querySelector('.hero'); if(!hero)return;
