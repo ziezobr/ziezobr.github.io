@@ -1,3 +1,11 @@
+
+/* Visto direto no clique */
+document.addEventListener('click',e=>{const card=e.target.closest('.episode-list article');if(!card||card.querySelector('.zo-badge'))return;
+ const b=document.createElement('span');b.className='zo-badge';b.textContent='✓ Visto';card.prepend(b);card.style.opacity='.6';
+ try{const v=JSON.parse(localStorage.getItem('zo-vistos2')||'{}');v[card.querySelector('h4').textContent]=1;localStorage.setItem('zo-vistos2',JSON.stringify(v))}catch{}},true);
+setInterval(()=>{try{const v=JSON.parse(localStorage.getItem('zo-vistos2')||'{}');
+ document.querySelectorAll('.episode-list article').forEach(c=>{const h=c.querySelector('h4');if(h&&v[h.textContent]&&!c.querySelector('.zo-badge')){const b=document.createElement('span');b.className='zo-badge';b.textContent='✓ Visto';c.prepend(b);c.style.opacity='.6';}});}catch{}},700);
+
 (()=>{const start=()=>{
  const idOf=el=>{const m=el.textContent.match(/\d+\.\s*[^\n]{1,60}/);return m?m[0]:el.textContent.trim().slice(0,60)};
  let current=null;
