@@ -589,3 +589,11 @@ const fix=()=>{const head=document.querySelector('header');if(!head)return;
  const ap=[...head.querySelectorAll('button,a')].find(e=>/apoiar/i.test(e.textContent));
  if(ap)ap.style.cssText='background:#e8c877;color:#171106;border:0;border-radius:999px;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;box-shadow:none;display:inline-flex;align-items:center;gap:6px;height:40px';};
 setInterval(fix,1000);fix(); })();
+
+/* Tela cheia no celular */
+(() => { const fix=()=>{ document.querySelectorAll('iframe').forEach(f=>{
+ f.setAttribute('allowfullscreen',''); f.setAttribute('allow',(f.getAttribute('allow')||'')+'; fullscreen; autoplay; encrypted-media'); });
+ document.querySelectorAll('button').forEach(b=>{ if(/tela cheia/i.test(b.textContent+b.getAttribute('aria-label')||'')&&!b.dataset.zoFs){
+  b.dataset.zoFs='1'; b.addEventListener('click',()=>{ const w=b.closest('.player-modal')||document.querySelector('iframe')?.parentElement;
+   const el=document.querySelector('iframe')||w; if(el&&!document.fullscreenElement){ (el.requestFullscreen||el.webkitRequestFullscreen)?.call(el); } },true); } }); };
+ new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true}); fix(); })();
