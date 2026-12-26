@@ -687,13 +687,161 @@ st.textContent=`.zo-memorial{width:min(760px,calc(100% - 32px))!important;max-wi
 .zo-memorial-like{flex:none!important;margin-left:auto!important}`;
 document.head.appendChild(st); })();
 
-/* Temporada nao reseta ao voltar do player */
-(() => { const key=()=> 'zo-season-'+location.pathname+location.search;
- const fix=()=>{ document.querySelectorAll('select').forEach(sel=>{
-  const opts=[...sel.options]; if(!opts.some(o=>/temporada/i.test(o.textContent)))return;
-  if(!sel.dataset.zoSeason){sel.dataset.zoSeason='1';
-   sel.addEventListener('change',()=>{try{sessionStorage.setItem(key(),sel.value)}catch{}});
-   const saved=(()=>{try{return sessionStorage.getItem(key())}catch{return null}})();
-   if(saved&&opts.some(o=>o.value===saved)&&sel.value!==saved){sel.value=saved;sel.dispatchEvent(new Event('change',{bubbles:true}));}}
- });};
- setInterval(fix,800);fix(); })();
+/* ============================================================
+   ZIEZO STREAM — Correção: temporada não reseta / clique no celular
+   (arquivo de preparação — NÃO publicado)
+
+   PROBLEMA
+   1) Ao sair do player ("Trocar episódio ou temporada") a tela de
+      detalhes remonta e o estado React da temporada volta pra 1ª
+      (useState("") + effect que escolhe a primeira season_number>0).
+   2) A correção v43 tentava restaurar com `sel.value = saved` +
+      dispatchEvent('change'). Num <select> CONTROLADO pelo React
+      isso não funciona: a atribuição direta atualiza o "value
+      tracker" interno do React, que então enxerga o evento como
+      "sem mudança" e ignora o onChange. Resultado: continua na T1.
+   3) A chave da v43 era pathname+search — numa SPA isso é igual
+      pra todas as séries, então a temporada de uma vazava pra outra.
+   4) No celular o alvo de toque era pequeno (min-height 36–44px,
+      fonte <16px em algumas regras = zoom automático no iOS e
+      clique impreciso).
+
+   CORREÇÃO (este arquivo)
+   - Restaura usando o setter NATIVO do HTMLSelectElement (bypassa
+     o value tracker) + eventos input/change — o React aceita.
+   - Chave por título (h1 da página + assinatura das opções), em
+     localStorage com validade de 30 dias: voltar do player ou
+     reabrir a série mantém a temporada escolhida, sem vazar
+     entre séries diferentes.
+   - Salva também ao clicar num episódio (garante a temporada do
+     episódio assistido mesmo se o change não tiver sido ouvido).
+   - MutationObserver (sem setInterval): só age quando o seletor
+     (re)aparece; retenta por até ~2,5s se o React reverter, e
+     para na hora se o usuário tocar/mudar manualmente.
+   - CSS: alvo de toque ≥48px, fonte 16px (sem zoom no iOS),
+     pointer-events/touch-action explícitos, largura contida.
+
+   COMO INTEGRAR (quando o Henzo aprovar publicar)
+   1) Em publish/stream/assets/player-auto-switch-v1.js, APAGAR o
+      bloco final "Temporada nao reseta ao voltar do player"
+      (a v43) e colar o conteúdo deste arquivo no lugar.
+      (Alternativa: salvar como assets/fix-temporada-v1.js e
+      adicionar <script src="/stream/assets/fix-temporada-v1.js?v=1">
+      no index.html ANTES do bundle module — mas colar no script
+      injetado existente é menos um request e segue o padrão atual.)
+   2) Subir a versão no index.html: player-auto-switch-v1.js?v=44
+   3) Publicar pelo fluxo normal (branch + PR em
+      ziezobr/ziezobr.github.io, só pasta stream/).
+   4) Testar: Teen Wolf T4 → abrir episódio → "Trocar episódio ou
+      temporada" → tem que voltar na T4; trocar pra T2, sair e
+      voltar → T2; abrir outra série → temporada dela, sem herdar;
+      no celular, tocar no seletor abre a lista nativa e aplica.
+   ============================================================ */
+(() => {
+  if (window.__zoSeasonFix) return;
+  window.__zoSeasonFix = 1;
+
+  /* ---------- CSS: clique/toque confiável no celular ---------- */
+  const st = document.createElement('style');
+  st.textContent = `
+    .tmdb-details .episode-head{position:relative}
+    select[aria-label="Selecionar temporada"]{
+      pointer-events:auto!important;
+      touch-action:manipulation;
+      -webkit-tap-highlight-color:transparent;
+      min-height:48px!important;
+      font-size:16px!important;
+      max-width:100%!important;
+      padding:12px 36px 12px 14px!important;
+      cursor:pointer;
+      position:relative;
+      z-index:2;
+    }`;
+  document.head.appendChild(st);
+
+  /* ---------- armazenamento por título ---------- */
+  const PREFIX = 'zo-season:';
+  const TTL = 30 * 24 * 60 * 60 * 1000;
+
+  const titleKey = (sel) => {
+    const h = document.querySelector('h1')?.textContent?.trim().toLowerCase() || '';
+    const sig = [...sel.options].map(o => o.value).join(',');
+    return PREFIX + h + '|' + sig;
+  };
+  const load = (sel) => {
+    try {
+      const raw = localStorage.getItem(titleKey(sel));
+      if (!raw) return null;
+      const { v, t } = JSON.parse(raw);
+      if (!v || Date.now() - t > TTL) return null;
+      return String(v);
+    } catch { return null; }
+  };
+  const save = (sel) => {
+    try {
+      localStorage.setItem(titleKey(sel),
+        JSON.stringify({ v: sel.value, t: Date.now() }));
+    } catch {}
+  };
+
+  const isSeasonSelect = (el) =>
+    el instanceof HTMLSelectElement &&
+    (el.getAttribute('aria-label') === 'Selecionar temporada' ||
+     [...el.options].some(o => /temporada|especiais/i.test(o.textContent)));
+
+  /* ---------- aplicar valor num select controlado pelo React ---------- */
+  const nativeSetter =
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')?.set;
+  const applyValue = (sel, value) => {
+    if (nativeSetter) nativeSetter.call(sel, value);
+    else sel.value = value;
+    sel.dispatchEvent(new Event('input', { bubbles: true }));
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  /* ---------- salvar escolha do usuário ---------- */
+  let lastUserTouch = 0;
+  document.addEventListener('pointerdown', (e) => {
+    if (isSeasonSelect(e.target)) lastUserTouch = Date.now();
+  }, true);
+  document.addEventListener('change', (e) => {
+    if (isSeasonSelect(e.target)) save(e.target);
+  }, true);
+  // Clicar num episódio também grava a temporada atual (a do episódio).
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest?.('.episode-list')) return;
+    const sel = document.querySelector('select[aria-label="Selecionar temporada"]');
+    if (sel) save(sel);
+  }, true);
+
+  /* ---------- restaurar quando o seletor (re)aparece ---------- */
+  const handled = new WeakSet();
+  const restore = (sel) => {
+    if (handled.has(sel)) return;
+    handled.add(sel);
+    const saved = load(sel);
+    if (!saved || sel.value === saved) return;
+    if (![...sel.options].some(o => o.value === saved)) return;
+    const born = Date.now();
+    const attempt = () => {
+      if (!sel.isConnected) return;
+      if (sel.value === saved) return;               // já aplicou
+      if (Date.now() - lastUserTouch < 3000) return;  // usuário mexeu: não brigar
+      if (Date.now() - born > 2500) return;           // janela de restauração acabou
+      applyValue(sel, saved);
+      setTimeout(attempt, 350);                       // React pode reverter 1x
+    };
+    attempt();
+  };
+
+  const scan = () =>
+    document.querySelectorAll('select').forEach(sel => {
+      if (isSeasonSelect(sel)) restore(sel);
+    });
+
+  new MutationObserver(scan).observe(document.documentElement,
+    { childList: true, subtree: true });
+  scan();
+})();
+
+;(()=>{const st=document.createElement('style');st.textContent='/* Correção 2 — seletor de temporada tocável no celular (360–430px)\n   Preparado, NÃO publicado. Classes reais do bundle:\n   .series-episodes > .episode-head > h3 + select[aria-label="Selecionar temporada"]\n   Problema alvo: alvo de toque pequeno / sobreposição de camadas\n   injetadas (player-auto-switch) por cima do select no mobile. */\n\n@media (max-width: 430px) {\n  /* Cabeçalho empilhado: título em cima, seletor embaixo, sem disputa de largura */\n  .series-episodes .episode-head {\n    flex-direction: column;\n    align-items: stretch;\n    gap: 10px;\n    position: relative;\n    z-index: 2;\n  }\n\n  .series-episodes .episode-head h3 {\n    margin: 0;\n    min-width: 0;\n  }\n\n  /* Alvo de toque confortável: largura total, 48px de altura,\n     fonte 16px (evita zoom automático do iOS ao focar) */\n  .series-episodes .episode-head select[aria-label="Selecionar temporada"],\n  .series-episodes select {\n    display: block;\n    width: 100%;\n    max-width: 100%;\n    min-height: 48px;\n    padding: 12px 40px 12px 14px;\n    font-size: 16px;\n    line-height: 1.25;\n    border-radius: 12px;\n    box-sizing: border-box;\n\n    /* Tocável de verdade: nada por cima interceptando o toque */\n    position: relative;\n    z-index: 3;\n    pointer-events: auto;\n    touch-action: manipulation;\n    -webkit-tap-highlight-color: transparent;\n\n    /* Aparência nativa preservada (setinha do sistema continua visível) */\n    -webkit-appearance: menulist;\n    appearance: auto;\n    color: #f2f2f2;\n    background-color: #131519;\n    border: 1px solid rgba(255, 255, 255, .18);\n  }\n\n  .series-episodes .episode-head select:focus-visible {\n    outline: 3px solid #e6d3aa;\n    outline-offset: 2px;\n  }\n\n  /* Card sem vazamento lateral em telas estreitas */\n  .detail-series .series-episodes,\n  .series-episodes {\n    max-width: 100%;\n    box-sizing: border-box;\n    overflow-x: clip;\n  }\n\n  /* Lista de episódios nunca sobe por cima do seletor */\n  .series-episodes .episode-list {\n    position: relative;\n    z-index: 1;\n  }\n}\n\n/* Faixa alvo explícita 360–430px: respiro lateral proporcional */\n@media (min-width: 360px) and (max-width: 430px) {\n  .detail-series .series-episodes {\n    padding: 16px;\n    border-radius: 14px;\n  }\n}\n';document.head.appendChild(st)})();
