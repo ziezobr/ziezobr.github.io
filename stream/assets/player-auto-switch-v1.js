@@ -1,8 +1,8 @@
 /* Botão Admin (senha no backend) */
 (() => { const add=()=>{ if(!document.body||document.querySelector('[data-zo-admin]'))return;
  const b=document.createElement('button');b.textContent='Admin';b.dataset.zoAdmin='1';
- b.style.cssText='position:fixed;right:16px;bottom:16px;z-index:99998;background:#e8c877;color:#141005;border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
- b.onclick=()=>window.dispatchEvent(new Event('zo-admin-open'));document.body.appendChild(b); };
+ b.style.cssText='background:#e8c877;color:#141005;border:0;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;margin:8px';
+ b.onclick=()=>window.dispatchEvent(new Event('zo-admin-open'));const f=document.querySelector('footer');if(f)f.appendChild(b);else return; };
  setInterval(add,1000);add(); })();
 /* ZIEZO STREAM: se o player não for usado em 10s (ex.: "não encontrada"),
    troca automaticamente para o próximo provedor. Clique no vídeo cancela. */
@@ -229,15 +229,17 @@ function openCats(){
 }
 function add(){
   if(!document.body)return;
-  if(!document.querySelector('[data-zo-apoio]')){
+  const sel=[...document.querySelectorAll('select')].find(e=>/seleção do catálogo/i.test(e.textContent)||/seleção do catálogo/i.test(e.getAttribute('aria-label')||''));
+  const header=document.querySelector('header');
+  if(!document.querySelector('[data-zo-apoio]')&&header){
     const b=document.createElement('button');b.textContent='♡ Apoiar';b.dataset.zoApoio='1';
-    b.style.cssText='position:fixed;left:16px;bottom:16px;z-index:99998;background:#1c1c22;color:#e8c877;border:1px solid #e8c87766;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
-    b.onclick=apoiar;document.body.appendChild(b);
+    b.style.cssText='background:#1c1c22;color:#e8c877;border:1px solid #e8c87766;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;margin-left:8px';
+    b.onclick=apoiar;header.appendChild(b);
   }
-  if(!document.querySelector('[data-zo-cats]')){
+  if(!document.querySelector('[data-zo-cats]')&&sel){
     const b=document.createElement('button');b.textContent='Categorias';b.dataset.zoCats='1';
-    b.style.cssText='position:fixed;left:16px;bottom:68px;z-index:99998;background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
-    b.onclick=openCats;document.body.appendChild(b);
+    b.style.cssText='background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;margin-left:8px';
+    b.onclick=openCats;sel.after(b);
   }
 }
 setInterval(add,1000);add();
