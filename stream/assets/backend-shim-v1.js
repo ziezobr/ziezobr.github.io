@@ -1,56 +1,22 @@
 
-/* Troca Duna por Harry Potter serie nos dados */
+/* Carrossel fixo: Harry Potter, Vingadores Doutor Destino, Rauls */
 (()=>{const f=window.fetch.bind(window);
+const HP={id:224377,title:'Harry Potter',name:'Harry Potter',year:'2026',type:'tv',media_type:'tv',rating:7.4,vote_average:7.4,overview:'Harry descobre que é bruxo e entra para Hogwarts. Temporada 1 já começou.',genre:'Sci-fi e fantasia',genres:['Sci-fi e fantasia'],runtime:'60 min/episódio',durationMinutes:60,poster:'https://image.tmdb.org/t/p/w780/zqhAvZvEQ51ocWegraztkwAEucN.jpg',poster_path:'/zqhAvZvEQ51ocWegraztkwAEucN.jpg',backdrop:'https://image.tmdb.org/t/p/w1280/zqhAvZvEQ51ocWegraztkwAEucN.jpg',backdrop_path:'/zqhAvZvEQ51ocWegraztkwAEucN.jpg',sourceUrl:'https://www.themoviedb.org/tv/224377'};
 window.fetch=async(...a)=>{const r=await f(...a);
  try{const ct=r.headers.get('content-type')||'';
   if(ct.includes('json')){const t=await r.clone().text();
-   if(/Duna: Parte|Homem-Aranha: Um Novo Dia|A Hipótese do Amor/.test(t)){
-    const hp={id:224377,title:'Harry Potter',year:'2026',type:'tv',rating:7.4,overview:'Harry descobre que é bruxo e entra para Hogwarts. Temporada 1 já começou.',genre:'Sci-fi e fantasia',genres:['Sci-fi e fantasia'],runtime:'60 min/episódio',durationMinutes:60,poster:'https://image.tmdb.org/t/p/w780/zqhAvZvEQ51ocWegraztkwAEucN.jpg',backdrop:'https://image.tmdb.org/t/p/w1280/zqhAvZvEQ51ocWegraztkwAEucN.jpg',sourceUrl:'https://www.themoviedb.org/tv/224377'};
+   if(/Vingadores|Doomsday|Rauls/.test(t)&&/items|results/.test(t)){
     let d=JSON.parse(t);
-    const walk=o=>{if(Array.isArray(o))return o.map(walk);
-     if(o&&typeof o==='object'){if(/Duna: Parte|Homem-Aranha: Um Novo Dia|A Hipótese do Amor/.test(o.title||o.name||''))return {...o,...hp};
-      for(const k in o)o[k]=walk(o[k]);}return o};
-    d=walk(d);
+    const fix=arr=>{if(!Array.isArray(arr))return arr;
+     const hasV=arr.some(o=>/Vingadores|Doomsday/.test(o.title||o.name||''));
+     if(hasV&&arr.length>=3&&arr.length<50){arr[2]=HP;}
+     return arr};
+    if(Array.isArray(d.items))d.items=fix(d.items);
+    if(Array.isArray(d.results))d.results=fix(d.results);
+    if(Array.isArray(d))d=fix(d);
     return new Response(JSON.stringify(d),{status:r.status,headers:r.headers});
    }}}catch{}
  return r};})();
-
-document.addEventListener('click',e=>{
- const t=[...document.querySelectorAll('h1,h2')].find(h=>/Harry Potter/.test(h.textContent)&&/nova série/.test(h.textContent));
- if(!t)return;
- const sec=t.closest('section')||t.parentElement;
- if(sec&&sec.contains(e.target)&&e.target.closest('button')){
-  e.preventDefault();e.stopPropagation();
-  const search=document.querySelector('input[type=search],input[placeholder*=uscar]');
-  if(search){search.focus();document.execCommand('selectAll',false,null);document.execCommand('insertText',false,'Harry Potter');search.dispatchEvent(new Event('input',{bubbles:true}));}
-  else location.href='/stream/?q=Harry+Potter';
- }
-},true);
-
-setInterval(()=>{
- document.querySelectorAll('h1,h2').forEach(t=>{
-  if(/Duna/.test(t.textContent)&&t.textContent.length<40){
-   t.innerHTML='Harry Potter<em> A nova série.</em>';
-   const sec=t.closest('section')||t.parentElement;
-   if(sec){sec.querySelectorAll('p').forEach(p=>{if(/Paul Atreides|Imperador/.test(p.textContent))p.textContent='Harry descobre que é bruxo e entra para Hogwarts. Temporada 1 já começou.'});
-   sec.querySelectorAll('img').forEach(i=>i.src='https://image.tmdb.org/t/p/w1280/zqhAvZvEQ51ocWegraztkwAEucN.jpg');}
-  }});
-},500);
-
-/* Destaque: Harry Potter serie no lugar de Duna */
-setInterval(()=>{
- const hero=document.querySelector('.hero'); if(!hero)return;
- const t=hero.querySelector('.hero-title');
- if(t&&/Duna/.test(t.textContent)){
-  t.innerHTML='Harry Potter<em>A nova série.</em>';
-  const d=hero.querySelector('.hero-description'); if(d)d.textContent='Harry descobre que é bruxo e entra para Hogwarts. Temporada 1 já começou, episódios novos toda semana.';
-  hero.querySelectorAll('img').forEach(i=>i.src='https://image.tmdb.org/t/p/w1280/zqhAvZvEQ51ocWegraztkwAEucN.jpg');
-  const meta=hero.querySelector('.meta'); if(meta)meta.innerHTML='<span>★ 7,4 no TMDB</span><span>2026</span><span>SÉRIE</span>';
- }
-},600);
-setInterval(()=>{document.querySelectorAll('img[src*="image.tmdb.org/t/p/w500"]').forEach(i=>{i.src=i.src.replace('/w500/','/w780/')})},1000);
-
-
 
 /* Tela cheia celular */
 setInterval(()=>{document.querySelectorAll('iframe').forEach(f=>{
