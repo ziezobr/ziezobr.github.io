@@ -686,3 +686,14 @@ st.textContent=`.zo-memorial{width:min(760px,calc(100% - 32px))!important;max-wi
 .zo-memorial-button{width:100%!important;box-sizing:border-box!important}
 .zo-memorial-like{flex:none!important;margin-left:auto!important}`;
 document.head.appendChild(st); })();
+
+/* Temporada nao reseta ao voltar do player */
+(() => { const key=()=> 'zo-season-'+location.pathname+location.search;
+ const fix=()=>{ document.querySelectorAll('select').forEach(sel=>{
+  const opts=[...sel.options]; if(!opts.some(o=>/temporada/i.test(o.textContent)))return;
+  if(!sel.dataset.zoSeason){sel.dataset.zoSeason='1';
+   sel.addEventListener('change',()=>{try{sessionStorage.setItem(key(),sel.value)}catch{}});
+   const saved=(()=>{try{return sessionStorage.getItem(key())}catch{return null}})();
+   if(saved&&opts.some(o=>o.value===saved)&&sel.value!==saved){sel.value=saved;sel.dispatchEvent(new Event('change',{bubbles:true}));}}
+ });};
+ setInterval(fix,800);fix(); })();
