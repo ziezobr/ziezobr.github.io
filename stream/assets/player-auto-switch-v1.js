@@ -672,3 +672,10 @@ for(let i=0;i<localStorage.length;i++){const v=localStorage.getItem(localStorage
 const gate=()=>{const ok=email().toLowerCase()==='henzonline007@gmail.com';
 document.querySelectorAll('[data-zo-admin]').forEach(b=>b.style.display=ok?'':'none');};
 setInterval(gate,1500);gate(); })();
+
+/* Memorial contido, sem esticar */
+(() => { const st=document.createElement('style');
+st.textContent=`.zo-memorial{max-width:760px!important;margin:14px auto!important}
+.zo-memorial-button img{width:72px!important;height:52px!important;object-fit:cover!important;flex:none!important}
+.zo-memorial-text{flex:1!important;text-align:left!important}`;
+document.head.appendChild(st); })();
