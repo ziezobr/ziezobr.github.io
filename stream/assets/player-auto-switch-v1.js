@@ -597,3 +597,13 @@ setInterval(fix,1000);fix(); })();
   b.dataset.zoFs='1'; b.addEventListener('click',()=>{ const w=b.closest('.player-modal')||document.querySelector('iframe')?.parentElement;
    const el=document.querySelector('iframe')||w; if(el&&!document.fullscreenElement){ (el.requestFullscreen||el.webkitRequestFullscreen)?.call(el); } },true); } }); };
  new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true}); fix(); })();
+
+/* Apoiar e Comunidade como era antes */
+(() => { const fix=()=>{const head=document.querySelector('header');if(!head)return;
+ const bs=[...head.querySelectorAll('button,a')];
+ const ap=bs.find(e=>/apoiar/i.test(e.textContent));
+ if(ap)ap.style.cssText='background:rgba(232,200,119,.08);color:#e8c877;border:1px solid rgba(232,200,119,.55);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;white-space:nowrap;height:auto;display:inline-flex;align-items:center;gap:6px';
+ const star=bs.find(e=>/avaliar|comunidade/i.test(e.getAttribute('aria-label')||''));
+ if(star){star.style.cssText='background:transparent;color:#b9b3a4;border:1px solid #ffffff26;border-radius:12px;padding:9px 16px;font-weight:600;cursor:pointer;white-space:nowrap;width:auto;height:auto;display:inline-flex;align-items:center;gap:6px';
+  if(!/comunidade/i.test(star.textContent))star.innerHTML='☆ Comunidade';}};
+setInterval(fix,800);fix(); })();
