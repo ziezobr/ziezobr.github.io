@@ -254,9 +254,9 @@ function add(){
     b.onclick=apoiar;header.appendChild(b);
   }
   if(!document.querySelector('[data-zo-cats]')&&sel){
-    const b=document.createElement('button');b.textContent='Categorias';b.dataset.zoCats='1';
+    const b=document.createElement('button');b.textContent='Filtro ▾';b.dataset.zoCats='1';
     b.style.cssText='background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;margin-left:8px';
-    b.onclick=openCats;const cs=getComputedStyle(sel);b.style.cssText=`background:${cs.backgroundColor};color:${cs.color};border:${cs.border};border-radius:${cs.borderRadius};padding:${cs.padding};font:${cs.font};cursor:pointer;margin-left:8px;height:${cs.height}`;sel.after(b);
+    b.onclick=()=>openFilter(b,sel);const cs=getComputedStyle(sel);b.style.cssText=`background:${cs.backgroundColor};color:${cs.color};border:${cs.border};border-radius:${cs.borderRadius};padding:${cs.padding};font:${cs.font};cursor:pointer;margin-left:8px;height:${cs.height}`;sel.after(b);
   }
 }
 setInterval(add,1000);add();
@@ -268,3 +268,30 @@ setInterval(add,1000);add();
  if(!b)return; b.dataset.zoCom='1'; b.querySelectorAll('span').forEach(x=>x.remove()); const sp=document.createElement('span'); sp.textContent='Comunidade'; b.appendChild(sp);
  b.style.cssText='background:rgba(232,200,119,.08);color:#e8c877;border:1px solid rgba(232,200,119,.55);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;width:auto;height:auto;min-width:0;white-space:nowrap;overflow:visible'; b.querySelectorAll('svg').forEach(x=>{x.style.width='16px';x.style.height='16px';x.style.flex='none'}); };
  setInterval(fix,1000);fix(); })();
+
+
+/* Filtro embutido igual Seleção do catálogo */
+function openFilter(btn,sel){
+ document.querySelector('[data-zo-filter]')?.remove();
+ const h=(document.querySelector('h1')?.textContent||'').toLowerCase();
+ const type=/série|serie/.test(h)?'tv':'movie';
+ const menu=document.createElement('div');menu.dataset.zoFilter='1';
+ const r=btn.getBoundingClientRect();
+ menu.style.cssText=`position:absolute;top:${r.bottom+window.scrollY+6}px;left:${r.left+window.scrollX}px;z-index:99999;background:#14141a;border:1px solid #ffffff2a;border-radius:14px;padding:8px;min-width:220px;box-shadow:0 18px 40px rgba(0,0,0,.5)`;
+ const opts=[['Seleção do catálogo','popular',0],['Mais recentes','now_playing',0],['Melhor avaliação','top_rated',0],
+ ['Ação','popular',28],['Comédia','popular',35],['Drama','popular',18],['Terror','popular',27],['Romance','popular',10749],['Ficção','popular',878],['Animação','popular',16],['Crime','popular',80],['Aventura','popular',12],['Mistério','popular',9648]];
+ menu.innerHTML=opts.map(o=>`<button data-mode="${o[1]}" data-genre="${o[2]}" style="display:block;width:100%;text-align:left;background:none;border:0;color:#f5efe0;padding:10px 12px;border-radius:9px;cursor:pointer;font-size:14px">${o[0]}</button>`).join('');
+ menu.querySelectorAll('button').forEach(b=>{b.onmouseenter=()=>b.style.background='#ffffff14';b.onmouseleave=()=>b.style.background='none';
+  b.onclick=async()=>{menu.remove();btn.textContent=b.textContent+' ▾';
+   const grid=document.querySelector('main [class*="grid"],main [style*="grid"]')||document.querySelector('main');
+   if(!grid)return; grid.innerHTML='<p style="color:#d8d2c2;padding:20px">Carregando…</p>';
+   try{const tok=(()=>{try{const s=JSON.parse(localStorage.getItem('ziezo-session')||'null');return s?.token}catch{return null}})();
+    const res=await fetch('https://ziezo-backend-proprio.henzonline007.workers.dev/api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({path:'tmdb',query:{action:'browse',mode:b.dataset.mode,type,genre:Number(b.dataset.genre),page:1}})});
+    const d=await res.json();const items=d.items||[];
+    grid.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:8px">${items.map(i=>`<button data-t="${i.title.replace(/"/g,'')}" style="background:none;border:0;cursor:pointer;text-align:left;color:#f5efe0;padding:0"><img src="${i.poster}" style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px"><div style="font-size:13px;margin-top:6px">${i.title}</div><div style="color:#8f8a7d;font-size:12px">${i.year||''} · ★${Number(i.rating||0).toFixed(1)}</div></button>`).join('')}</div>`;
+    grid.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{const inp=document.querySelector('input[type="search"],input[placeholder*="uscar" i]');const sb=[...document.querySelectorAll('button')].find(e=>/buscar/i.test(e.getAttribute('aria-label')||''));if(sb)sb.click();setTimeout(()=>{const i2=document.querySelector('input[type="search"],input[placeholder*="uscar" i]');if(i2){Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set.call(i2,x.dataset.t);i2.dispatchEvent(new Event('input',{bubbles:true}));}},500);});
+   }catch{grid.innerHTML='<p style="color:#e8c877;padding:20px">Não consegui carregar.</p>';}
+  };});
+ document.body.appendChild(menu);
+ setTimeout(()=>document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==btn)menu.remove();},{once:true}),50);
+}
