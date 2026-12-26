@@ -129,7 +129,7 @@ function open(){
 }
 function myEmail(){try{const s=JSON.parse(localStorage.getItem('ziezo-session')||'null');if(s?.user?.email)return s.user.email;const t=token();return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch{return ''}}
 function checkAdmin(){
-  const t=token();if(!t||document.querySelector('[data-zo-admin]'))return;
+  if(document.querySelector('[data-zo-admin]')||!document.body)return;
   
   const b=document.createElement('button');b.textContent='Admin';b.dataset.zoAdmin='1';
   b.style.cssText='position:fixed;right:16px;bottom:16px;z-index:9998;background:#e8c877;color:#141005;border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
