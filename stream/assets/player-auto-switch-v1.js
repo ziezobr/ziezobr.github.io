@@ -202,10 +202,11 @@ function apoiar(){
   if(home){home.click();setTimeout(apoiar,800);}
 }
 let panel=null;
+let catType='movie',catMode='popular';
 async function genre(id,name,body){
   body.innerHTML='<p style="color:#d8d2c2">Carregando…</p>';
   try{
-    const r=await fetch(BACKEND+'/api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify({path:'tmdb',query:{action:'browse',mode:'popular',type:'movie',genre:id,page:1}})});
+    const r=await fetch(BACKEND+'/api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify({path:'tmdb',query:{action:'browse',mode:catMode,type:catType,genre:id,page:1}})});
     const d=await r.json();const items=d.items||[];
     body.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px">${items.map(i=>`<button data-title="${i.title.replace(/"/g,'')}" style="background:none;border:0;cursor:pointer;text-align:left;color:#f5efe0;padding:0"><img src="${i.poster}" alt="" style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px"><div style="font-size:13px;margin-top:6px">${i.title}</div><div style="color:#8f8a7d;font-size:12px">${i.year||''} · ★${Number(i.rating||0).toFixed(1)}</div></button>`).join('')||'<p style="color:#d8d2c2">Nada por aqui ainda.</p>'}</div>`;
     body.querySelectorAll('[data-title]').forEach(b=>b.onclick=()=>{close();const input=document.querySelector('input[type="search"],input[placeholder*="uscar" i]');const searchBtn=[...document.querySelectorAll('button')].find(e=>/buscar/i.test(e.getAttribute('aria-label')||''));if(searchBtn)searchBtn.click();setTimeout(()=>{const inp=document.querySelector('input[type="search"],input[placeholder*="uscar" i]');if(inp){const setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;setter.call(inp,b.dataset.title);inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));}},600);});
@@ -219,11 +220,20 @@ function openCats(){
   panel.innerHTML=`<div style="max-width:980px;margin:0 auto;background:#101014;border:1px solid #ffffff22;border-radius:22px;padding:22px">
   <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="color:#f5efe0;margin:0">Categorias</h2>
   <button data-close style="background:#e8c877;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer">Fechar</button></div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0">${GENRES.map(g=>`<button data-genre="${g[1]}" data-name="${g[0]}" style="background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600">${g[0]}</button>`).join('')}</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px">
+  <button data-tab="movie" style="background:#e8c877;color:#141005;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:800">Filmes</button>
+  <button data-tab="tv" style="background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700">Séries</button>
+  <button data-mode="now_playing" style="background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700">Recentes</button>
+  <button data-mode="top_rated" style="background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700">Melhor avaliação</button>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px">${GENRES.map(g=>`<button data-genre="${g[1]}" data-name="${g[0]}" style="background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600">${g[0]}</button>`).join('')}</div>
   <div data-body></div></div>`;
   panel.querySelector('[data-close]').onclick=close;
   const body=panel.querySelector('[data-body]');
-  panel.querySelectorAll('[data-genre]').forEach(b=>b.onclick=()=>genre(Number(b.dataset.genre),b.dataset.name,body));
+  let curGenre=GENRES[0][1],curName=GENRES[0][0];
+  panel.querySelectorAll('[data-genre]').forEach(b=>b.onclick=()=>{curGenre=Number(b.dataset.genre);curName=b.dataset.name;genre(curGenre,curName,body);});
+  panel.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{catType=b.dataset.tab;genre(curGenre,curName,body);});
+  panel.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{catMode=b.dataset.mode;genre(curGenre,curName,body);});
   document.body.appendChild(panel);
   genre(GENRES[0][1],GENRES[0][0],body);
 }
@@ -233,7 +243,7 @@ function add(){
   const header=document.querySelector('header');
   const nativeApoio=[...document.querySelectorAll('button,a')].some(e=>/apoiar/i.test(e.textContent)&&!e.dataset.zoApoio);
   if(nativeApoio)document.querySelector('[data-zo-apoio]')?.remove();
-  if(!nativeApoio&&!document.querySelector('[data-zo-apoio]')&&header){
+  if(false){
     const b=document.createElement('button');b.textContent='♡ Apoiar';b.dataset.zoApoio='1';
     b.style.cssText='background:#1c1c22;color:#e8c877;border:1px solid #e8c87766;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;margin-left:8px';
     b.onclick=apoiar;header.appendChild(b);
@@ -241,8 +251,15 @@ function add(){
   if(!document.querySelector('[data-zo-cats]')&&sel){
     const b=document.createElement('button');b.textContent='Categorias';b.dataset.zoCats='1';
     b.style.cssText='background:#1c1c22;color:#f5efe0;border:1px solid #ffffff2a;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;margin-left:8px';
-    b.onclick=openCats;sel.after(b);
+    b.onclick=openCats;const cs=getComputedStyle(sel);b.style.cssText=`background:${cs.backgroundColor};color:${cs.color};border:${cs.border};border-radius:${cs.borderRadius};padding:${cs.padding};font:${cs.font};cursor:pointer;margin-left:8px;height:${cs.height}`;sel.after(b);
   }
 }
 setInterval(add,1000);add();
 })();
+
+
+/* Estrela vira botão Comunidade no mesmo estilo do Apoiar */
+(() => { const fix=()=>{ const b=[...document.querySelectorAll('button,a')].find(e=>/avaliar|comunidade/i.test(e.getAttribute('aria-label')||'')&&!e.dataset.zoCom);
+ if(!b)return; b.dataset.zoCom='1'; b.innerHTML='☆ Comunidade';
+ b.style.cssText='background:rgba(232,200,119,.08);color:#e8c877;border:1px solid rgba(232,200,119,.55);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px'; };
+ setInterval(fix,1000);fix(); })();
