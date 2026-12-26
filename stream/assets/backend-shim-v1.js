@@ -1,26 +1,5 @@
 
-/* Destaque Harry Potter serie no lugar de Duna */
-setInterval(()=>{
- document.querySelectorAll('h1,h2,h3').forEach(h=>{
-  if(/Duna: Parte Dois/.test(h.textContent)&&!h.dataset.zoHp){
-   h.dataset.zoHp='1';h.textContent='Harry Potter';
-   const sec=h.closest('section,article,div');
-   if(sec){sec.querySelectorAll('p').forEach(p=>{if(/Paul Atreides|Arrakis/.test(p.textContent))p.textContent='A nova série: Harry descobre Hogwarts. Temporada 1 já começou.'});
-   sec.querySelectorAll('img').forEach(i=>i.src='https://image.tmdb.org/t/p/original/hziiv14OpD73u9gAak4XDDfBKa2.jpg');}
-  }});
-},800);
 
-/* Harry Potter serie 2026 no catalogo */
-setInterval(()=>{
- if(!/harry potter/i.test(document.body.innerText))return;
- if(document.querySelector('.zo-hp'))return;
- const grid=document.querySelector('.catalog-grid,.grid,[class*=grid]');
- if(!grid)return;
- const card=document.createElement('article');card.className='zo-hp';
- card.innerHTML='<img src="https://image.tmdb.org/t/p/w500/4rtsbE9aQ1qw4gv7yYwaNYfWFoS.jpg" alt="" style="width:100%;border-radius:12px"><h3>Harry Potter</h3><p>Série · 2026 · 1 temporada</p><button type="button">Ver episódios</button>';
- card.querySelector('button').onclick=()=>{location.hash='tv/224377';};
- grid.prepend(card);
-},1000);
 
 /* Tela cheia celular */
 setInterval(()=>{document.querySelectorAll('iframe').forEach(f=>{
