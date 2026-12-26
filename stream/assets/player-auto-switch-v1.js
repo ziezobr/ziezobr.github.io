@@ -233,7 +233,7 @@ function add(){
   const header=document.querySelector('header');
   const nativeApoio=[...document.querySelectorAll('button,a')].some(e=>/apoiar/i.test(e.textContent)&&!e.dataset.zoApoio);
   if(nativeApoio)document.querySelector('[data-zo-apoio]')?.remove();
-  if(!nativeApoio&&!document.querySelector('[data-zo-apoio]')&&header){
+  if(false){
     const b=document.createElement('button');b.textContent='♡ Apoiar';b.dataset.zoApoio='1';
     b.style.cssText='background:#1c1c22;color:#e8c877;border:1px solid #e8c87766;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;margin-left:8px';
     b.onclick=apoiar;header.appendChild(b);
@@ -246,3 +246,10 @@ function add(){
 }
 setInterval(add,1000);add();
 })();
+
+
+/* Estrela vira botão Comunidade no mesmo estilo do Apoiar */
+(() => { const fix=()=>{ const b=[...document.querySelectorAll('button,a')].find(e=>/avaliar|comunidade/i.test(e.getAttribute('aria-label')||'')&&!e.dataset.zoCom);
+ if(!b)return; b.dataset.zoCom='1'; b.innerHTML='☆ Comunidade';
+ b.style.cssText='background:rgba(232,200,119,.08);color:#e8c877;border:1px solid rgba(232,200,119,.55);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px'; };
+ setInterval(fix,1000);fix(); })();
