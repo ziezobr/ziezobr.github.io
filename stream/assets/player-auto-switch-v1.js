@@ -1,3 +1,9 @@
+/* Botão Admin (senha no backend) */
+(() => { const add=()=>{ if(!document.body||document.querySelector('[data-zo-admin]'))return;
+ const b=document.createElement('button');b.textContent='Admin';b.dataset.zoAdmin='1';
+ b.style.cssText='position:fixed;right:16px;bottom:16px;z-index:99998;background:#e8c877;color:#141005;border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
+ b.onclick=()=>window.dispatchEvent(new Event('zo-admin-open'));document.body.appendChild(b); };
+ setInterval(add,1000);add(); })();
 /* ZIEZO STREAM: se o player não for usado em 10s (ex.: "não encontrada"),
    troca automaticamente para o próximo provedor. Clique no vídeo cancela. */
 (() => {
@@ -135,7 +141,7 @@ function checkAdmin(){
   b.style.cssText='position:fixed;right:16px;bottom:16px;z-index:9998;background:#e8c877;color:#141005;border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
   b.onclick=()=>{if(!panel&&!sessionStorage.getItem('ziezo-admin-pw')){const pw=prompt('Senha do Admin:');if(!pw)return;sessionStorage.setItem('ziezo-admin-pw',pw);}open();};document.body.appendChild(b);
 }
-checkAdmin();setInterval(checkAdmin,1000);
+window.addEventListener('zo-admin-open',()=>{if(!panel&&!sessionStorage.getItem('ziezo-admin-pw')){const pw=prompt('Senha do Admin:');if(!pw)return;sessionStorage.setItem('ziezo-admin-pw',pw);}open();});
 })();
 
 
@@ -148,10 +154,27 @@ st.textContent='html,body{overflow-y:auto!important;height:auto!important;max-he
 (document.head||document.documentElement).appendChild(st);
 // details: se falhar num tipo, tenta o outro (filme x série)
 const origFetch=window.fetch.bind(window);
+const origFetch2=origFetch;
 window.fetch=async(input,init)=>{
   const res=await origFetch(input,init);
   try{
     const url=typeof input==='string'?input:input.url;
+    if(res.ok&&url.includes('/api')&&init?.body){
+      const body=JSON.parse(init.body);
+      const q=(body?.query?.query||'').trim();
+      if(body?.query?.action==='browse'&&q){
+        const data=await res.clone().json().catch(()=>null);
+        if(data&&Array.isArray(data.items)&&data.items.length===0){
+          const alias={'garota fofoqueira':'gossip girl','fofoqueira':'gossip girl'};
+          const alt=alias[q.toLowerCase()]||q.split(' ')[0];
+          if(alt&&alt.toLowerCase()!==q.toLowerCase()){
+            body.query.query=alt;
+            const retry=await origFetch(input,{...init,body:JSON.stringify(body)});
+            if(retry.ok)return retry;
+          }
+        }
+      }
+    }
     if(res.status===404&&url.includes('/api')&&init?.body){
       const body=JSON.parse(init.body);
       if(body?.query?.action==='details'){
