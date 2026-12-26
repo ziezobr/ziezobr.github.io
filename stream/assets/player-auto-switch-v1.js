@@ -162,7 +162,7 @@ window.fetch=async(input,init)=>{
     if(res.ok&&url.includes('/api')&&init?.body){
       const body=JSON.parse(init.body);
       const q=(body?.query?.query||'').trim();
-      if(body?.query?.action==='browse'&&q){
+      if((!body?.query?.action||body.query.action==='browse')&&q){
         const data=await res.clone().json().catch(()=>null);
         if(data&&Array.isArray(data.items)&&data.items.length===0){
           const alias={'garota fofoqueira':'gossip girl','fofoqueira':'gossip girl'};
