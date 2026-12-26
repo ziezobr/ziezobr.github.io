@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded',()=>{
+(()=>{const start=()=>{
  const idOf=el=>{const m=el.textContent.match(/\d+\.\s*[^\n]{1,60}/);return m?m[0]:el.textContent.trim().slice(0,60)};
  let current=null;
  const badge=()=>{try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');
@@ -21,4 +21,4 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.body.appendChild(btn);
   setTimeout(()=>{if(!document.querySelector('iframe'))btn.remove();},5000);
  }
-});
+};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
