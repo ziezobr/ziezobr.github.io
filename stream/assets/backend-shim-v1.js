@@ -142,3 +142,22 @@ window.fetch = async (input, init = {}) => {
   setTimeout(()=>{if(!document.querySelector('iframe'))btn.remove();},5000);
  }
 };if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
+/* Visto direto */
+(()=>{const run=()=>{
+ const mark=()=>{try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');
+  document.querySelectorAll('.episode-list article').forEach(el=>{const t=el.textContent;const k=Object.keys(v).find(x=>t.includes(x.split('·')[0].trim().slice(0,20)));
+   if(k&&!el.querySelector('.zo-badge')){const b=document.createElement('span');b.className='zo-badge';b.textContent='✓ Visto';el.prepend(b);el.style.opacity='.6';}});}catch{}};
+ setInterval(mark,800);
+ document.addEventListener('click',e=>{const card=e.target.closest('.episode-list article');if(!card)return;
+  const title=(card.querySelector('h3,h4,strong')||card).textContent.trim().slice(0,40);
+  try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');v[title]=1;localStorage.setItem('zo-vistos',JSON.stringify(v))}catch{}
+  setTimeout(mark,500);},true);
+ const btn=document.createElement('button');btn.textContent='Próximo episódio ›';btn.className='zo-next2';
+ btn.style.cssText='position:fixed;right:16px;bottom:88px;z-index:10000;background:#d4af37;color:#111;border:0;border-radius:999px;padding:12px 18px;font-weight:800;min-height:48px;display:none';
+ document.body.appendChild(btn);
+ setInterval(()=>{btn.style.display=document.querySelector('video,iframe')?'block':'none'},800);
+ btn.onclick=()=>{const cards=[...document.querySelectorAll('.episode-list article')];
+  const cur=cards.findIndex(c=>c.textContent.includes(window.__zoCur||'___'));
+  const next=cards[cur+1]||cards[1]; if(next){const back=[...document.querySelectorAll('button')].find(b=>/Trocar episódio|Voltar/.test(b.textContent));if(back)back.click();setTimeout(()=>{const nb=next.querySelector('button');if(nb)nb.click()},600);}};
+ document.addEventListener('click',e=>{const card=e.target.closest('.episode-list article');if(card)window.__zoCur=(card.querySelector('h3,h4,strong')||card).textContent.trim().slice(0,20)},true);
+};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
