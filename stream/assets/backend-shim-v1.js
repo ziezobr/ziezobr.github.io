@@ -1,4 +1,19 @@
 
+setInterval(()=>{
+ document.querySelectorAll('select').forEach(sel=>{
+  if(/Temporada|Especiais/.test(sel.textContent)&&!sel.dataset.zoPills){
+   sel.dataset.zoPills='1';
+   const wrap=document.createElement('div');
+   wrap.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;position:relative;z-index:20';
+   [...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent;
+    b.style.cssText='padding:14px 18px;border-radius:999px;border:1px solid #d4af37;background:#111;color:#fff;font-weight:800;min-height:52px;font-size:16px';
+    b.onclick=()=>{const setter=Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype,'value').set;
+     setter.call(sel,o.value);sel.dispatchEvent(new Event('change',{bubbles:true}));};
+    wrap.appendChild(b);});
+   sel.parentElement.insertBefore(wrap,sel);
+  }});
+},600);
+
 setInterval(()=>{document.querySelectorAll('select').forEach(sel=>{
  const opt=[...sel.options].find(o=>/WatchPlay/.test(o.textContent));
  if(opt&&sel.value!==opt.value&&!sel.dataset.zoUser){
