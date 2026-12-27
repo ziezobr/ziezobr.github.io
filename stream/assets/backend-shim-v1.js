@@ -1,3 +1,9 @@
+
+setInterval(()=>{document.querySelectorAll('select').forEach(sel=>{
+ const opt=[...sel.options].find(o=>/WatchPlay/.test(o.textContent));
+ if(opt&&sel.value!==opt.value&&!sel.dataset.zoUser){
+  const setter=Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype,'value').set;
+  setter.call(sel,opt.value);sel.dispatchEvent(new Event('change',{bubbles:true}));}})},600);
 setInterval(()=>document.querySelectorAll('.zo-fs').forEach(b=>b.remove()),300);
 
 setInterval(()=>{document.querySelectorAll('section').forEach(sec=>{
