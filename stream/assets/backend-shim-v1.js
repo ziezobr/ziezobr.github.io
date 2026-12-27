@@ -1,7 +1,7 @@
 
 setInterval(()=>{
  document.querySelectorAll('select').forEach(sel=>{
-  if(/Temporada|Especiais/.test(sel.textContent)&&!sel.dataset.zoPills){
+  if(sel.options.length>1&&/temporada|season/i.test(sel.getAttribute('aria-label')||sel.textContent)&&!sel.dataset.zoPills){
    sel.dataset.zoPills='1';
    const wrap=document.createElement('div');
    wrap.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;position:relative;z-index:20';

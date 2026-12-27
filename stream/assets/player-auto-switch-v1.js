@@ -561,14 +561,7 @@ button:active{transform:scale(.98)}
 `;
 document.head.appendChild(st); })();
 
-/* EmbedMovies primeiro: é o que toca */
-(() => { let done=''; const fix=()=>{ const sel=document.querySelector('select[aria-label="Escolher player"]'); if(!sel)return;
- const opt=[...sel.options].find(o=>/embedmovies/i.test(o.textContent)); if(!opt)return;
- const key=location.href+document.querySelector('iframe')?.title;
- if(done===key)return; done=key;
- if(sel.value!==opt.value){ const setter=Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype,'value').set;
-  setter.call(sel,opt.value); sel.dispatchEvent(new Event('change',{bubbles:true})); } };
- new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true}); fix(); })();
+/* WatchPlay principal */
 
 /* Menos cheguei: discreto */
 (() => { const st=document.createElement('style');st.id='zo-discreto';
