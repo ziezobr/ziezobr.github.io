@@ -16,11 +16,11 @@ function card(x){return `<button class="card" data-open="${x.type}:${x.id}"><img
 function bindCards(root=document){root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const[t,id]=b.dataset.open.split(':');openDetails(byId(id,t))})}
 const heroes=[
  {kind:'title',id:224377,type:'tv',title:'Harry Potter',label:'Série · 2026',text:'Harry descobre que é bruxo e entra para Hogwarts. Temporada 1 já começou.',img:'https://image.tmdb.org/t/p/w1280/zqhAvZvEQ51ocWegraztkwAEucN.jpg',cta:'Ver detalhes'},
- {kind:'title',id:null,type:'movie',title:'Vingadores: Doutor Destino',label:'Filme · Em breve',text:'O próximo capítulo dos Vingadores.',img:'',cta:'Ver detalhes'},
+ {kind:'title',id:null,type:'movie',title:'Vingadores: Doutor Destino',label:'Filme · Em breve',text:'O próximo capítulo dos Vingadores.',img:'https://image.tmdb.org/t/p/w1280/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg',cta:'Ver detalhes'},
  {kind:'institutional',title:'Rauls',label:'ZIEZO',text:'Conheça o ZIEZO por trás do STREAM.',img:'assets/rauls.jpg',cta:'Conhecer o ZIEZO'}];
 function heroHtml(i){const h=heroes[i];const found=h.id?byId(h.id,h.type):null;const img=h.img||poster(found?.backdrop||found?.poster,'w1280');
  return `<section class="hero"><img class="bg" src="${img}" alt=""><div class="hero-copy"><div class="eyebrow">${esc(h.label)}</div><h1>${esc(h.title)}</h1><p>${esc(h.text)}</p><button class="primary" id="heroCta">${esc(h.cta)}</button></div>
- <div class="hero-dots">${heroes.map((x,j)=>`<button data-hero="${j}" aria-label="Destaque ${j+1}: ${esc(x.title)}" aria-current="${j===i}">${j+1}</button>`).join('')}</div></section>`}
+ <div class="hero-dots">${heroes.map((x,j)=>`<button data-hero="${j}" aria-label="Destaque ${j+1}: ${esc(x.title)}" aria-current="${j===i}">${esc(x.title)}</button>`).join('')}</div></section>`}
 async function home(){let i=0;const render=()=>{app.innerHTML=heroHtml(i)+`<section class="memorial"><img src="assets/fiona-atreus-v1.svg" alt="Atreus e Fiona"><div><strong>Em memória de Atreus e Fiona</strong><div class="meta">Para sempre no coração do ZIEZO.</div></div><button id="likeBtn">♡ <span id="likeTotal">…</span></button></section>
  ${state.continue.length?`<section class="section"><h2>Continue de onde parou</h2><div class="row">${state.continue.map(c=>byId(c.id,c.type)).filter(Boolean).map(card).join('')}</div></section>`:''}
  <section class="section"><h2>Novidades para explorar</h2><div class="row">${catalog.slice(0,30).map(card).join('')}</div></section>
@@ -47,7 +47,7 @@ function listing(type){clearInterval(heroTimer);let q='',sort='recentes';
 async function tmdb(query){return api('/api',{method:'POST',body:JSON.stringify({path:'tmdb',query})})}
 async function openDetails(x){if(!x)return;modal.innerHTML=`<div class="modal-body"><button class="ghost close" onclick="document.querySelector('#modal').close()">Fechar</button><div class="modal-head"><img src="${poster(x.poster,'w780')}" alt=""><div><h2>${esc(x.title)}</h2><p class="meta">${x.type==='tv'?'Série':'Filme'} · ${esc(x.year||'—')}${x.rating?' · ★ '+Number(x.rating).toFixed(1):''}</p><p>${esc(x.overview||'')}</p><div class="toolbar">${x.type==='movie'?`<button class="primary" id="playBtn">▶ Assistir filme</button>`:'<span class="meta">Escolha a temporada e o episódio abaixo.</span>'}<button class="ghost" id="listBtn">+ Minha Lista</button></div></div></div><div id="detailExtra"><p class="meta">Carregando detalhes…</p></div></div>`;
  modal.showModal();$('#listBtn').onclick=()=>toggleList(x);const pb=$('#playBtn');if(pb)pb.onclick=()=>play(x);
- if(!user){$('#detailExtra').innerHTML='<p>Entre para ver temporadas, episódios e elenco.</p><button class="primary" id="loginBtn">Entrar</button>';$('#loginBtn').onclick=()=>openLogin();return}
+ if(!user){$('#detailExtra').innerHTML=(x.type==='tv'?'<h3>Temporadas e episódios</h3><p class="meta">Entre com sua conta de sempre para escolher temporada e episódio.</p>':'<p class="meta">Entre com sua conta de sempre para assistir.</p>')+'<button class="primary" id="loginBtn">Entrar para escolher episódio</button>';$('#loginBtn').onclick=()=>openLogin();return}
  try{const d=await tmdb({action:'details',type:x.type,id:x.id});const cast=(d.credits?.cast||[]).slice(0,12);
   let extra=cast.length?`<h3>Elenco</h3><div class="cast">${cast.map(c=>`<div><img loading="lazy" src="${poster(c.profile_path)}" alt=""><strong>${esc(c.name)}</strong><div class="meta">${esc(c.character||'')}</div></div>`).join('')}</div>`:'';
   if(x.type==='tv'){const seasons=(d.seasons||[]).filter(s=>s.episode_count>0);extra+=`<h3>Temporadas e episódios</h3><div class="pills">${seasons.map(s=>`<button class="chip" data-season="${s.season_number}">${s.season_number===0?'Especiais':'Temporada '+s.season_number} · ${s.episode_count}</button>`).join('')}</div><div id="episodes" class="episodes"></div>`}
@@ -65,13 +65,28 @@ function watchplayUrl(x,season,episode){return x.type==='tv'?`https://v1.watchpl
 function play(x,season,episode){if(modal.open)modal.close();
  if(x.type==='tv')state.seen[`${x.id}|${season}|${episode}`]=true;
  state.continue=[{id:x.id,type:x.type,season,episode,at:Date.now()},...state.continue.filter(c=>!(c.id===x.id&&c.type===x.type))].slice(0,30);saveState();
- const wrap=document.createElement('div');wrap.className='player';wrap.innerHTML=`<div class="player-bar"><button class="ghost" id="backBtn">← Voltar</button><strong>${esc(x.title)}${x.type==='tv'?` — T${season} E${episode}`:''}</strong><span class="meta">WatchPlay · Dublado</span><span style="flex:1"></span>${x.type==='tv'?'<button class="ghost" id="changeEp">Trocar episódio ou temporada</button>':''}<button class="ghost" id="fsBtn">Tela cheia</button></div>
+ const wrap=document.createElement('div');wrap.className='player';wrap.innerHTML=`<div class="player-bar"><button class="ghost" id="backBtn">← Voltar</button><strong>${esc(x.title)}${x.type==='tv'?` — T${season} E${episode}`:''}</strong><span class="meta">WatchPlay · Dublado</span><span style="flex:1"></span>${x.type==='tv'?'<button class="ghost" id="changeEp">Episódios · trocar temporada</button>':''}<button class="ghost" id="fsBtn">Tela cheia</button></div>
+ <div class="player-panel" id="epPanel" hidden><h3 style="margin:0 0 8px">Temporadas e episódios</h3><div class="pills" id="panelSeasons"></div><div class="episodes" id="panelEpisodes"><p class="meta">Carregando…</p></div></div>
  <iframe title="Player WatchPlay" src="${watchplayUrl(x,season,episode)}" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
  document.body.appendChild(wrap);document.body.style.overflow='hidden';
  const close=()=>{wrap.remove();document.body.style.overflow=''};
  wrap.querySelector('#backBtn').onclick=close;
  wrap.querySelector('#fsBtn').onclick=()=>{const f=wrap.querySelector('iframe');(f.requestFullscreen||wrap.requestFullscreen).call(f.requestFullscreen?f:wrap)};
- const ch=wrap.querySelector('#changeEp');if(ch)ch.onclick=()=>{close();openDetails(x)}}
+ const ch=wrap.querySelector('#changeEp');
+ if(ch)ch.onclick=async()=>{const panel=wrap.querySelector('#epPanel');panel.hidden=!panel.hidden;if(panel.hidden)return;
+  const seasonsBox=wrap.querySelector('#panelSeasons'),epsBox=wrap.querySelector('#panelEpisodes');
+  const loadEps=async(sn)=>{seasonsBox.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===sn));
+   epsBox.innerHTML='<p class="meta">Carregando episódios…</p>';
+   try{const d=await tmdb({action:'season',type:'tv',id:x.id,season:sn});
+    epsBox.innerHTML=(d.episodes||[]).map(ep=>`<button class="episode" data-e="${ep.episode_number}"><span><strong>${ep.episode_number}. ${esc(ep.name||'Episódio '+ep.episode_number)}</strong> <span class="meta">${esc(ep.air_date||'')}</span></span>${sn===season&&ep.episode_number===episode?'<span class="seen">▶ Atual</span>':state.seen[`${x.id}|${sn}|${ep.episode_number}`]?'<span class="seen">✓ Visto</span>':''}</button>`).join('');
+    epsBox.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{close();play(x,sn,+b.dataset.e)});
+   }catch(e){epsBox.innerHTML='<p class="error">Entre para trocar de episódio.</p>'}};
+  try{const d=await tmdb({action:'details',type:'tv',id:x.id});
+   const seasons=(d.seasons||[]).filter(z=>z.episode_count>0);
+   seasonsBox.innerHTML=seasons.map(z=>`<button class="chip" data-s="${z.season_number}">${z.season_number===0?'Especiais':'Temporada '+z.season_number} · ${z.episode_count}</button>`).join('');
+   seasonsBox.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>loadEps(+b.dataset.s));
+   loadEps(season||1);
+  }catch(e){epsBox.innerHTML='<p class="error">Entre para trocar de episódio.</p>'}}}
 async function saveState(){localStorage.setItem('ziezo.state',JSON.stringify(state));if(user)try{await api('/account-state',{method:'PUT',body:JSON.stringify({payload:state})})}catch{}}
 function toggleList(x){const i=state.list.findIndex(c=>c.id===x.id&&c.type===x.type);if(i>=0)state.list.splice(i,1);else state.list.unshift({id:x.id,type:x.type});saveState();alert(i>=0?'Removido da Minha Lista.':'Adicionado à Minha Lista.')}
 function openLogin(msg=''){modal.innerHTML=`<div class="modal-body"><button class="ghost close" onclick="document.querySelector('#modal').close()">Fechar</button><h2>Entrar</h2><p class="meta">Use o mesmo e-mail e senha de sempre.</p>${msg?`<p>${esc(msg)}</p>`:''}
