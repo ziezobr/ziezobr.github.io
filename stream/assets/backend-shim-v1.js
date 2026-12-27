@@ -1,4 +1,11 @@
 
+setInterval(()=>{document.querySelectorAll('section').forEach(sec=>{
+ const h=sec.querySelector('h1,h2'); if(h&&h.textContent.trim()==='Harry Potter'){
+  sec.querySelectorAll('span,div').forEach(el=>{if(el.children.length===0){
+   if(el.textContent.trim()==='FILME')el.textContent='SÉRIE';
+   if(/2h 23min/.test(el.textContent))el.textContent='60 min/episódio';
+   if(/8\.4 no TMDB/.test(el.textContent))el.textContent='7.4 no TMDB';}});}})},400);
+
 document.addEventListener('click',e=>{
  const btn=e.target.closest('button'); if(!btn)return;
  if(!/Mais informações|Assistir/.test(btn.textContent))return;
