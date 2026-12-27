@@ -1,3 +1,4 @@
+setInterval(()=>document.querySelectorAll('.zo-fs').forEach(b=>b.remove()),300);
 
 setInterval(()=>{document.querySelectorAll('section').forEach(sec=>{
  const h=sec.querySelector('h1,h2'); if(h&&h.textContent.trim()==='Harry Potter'){
