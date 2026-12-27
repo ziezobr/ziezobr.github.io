@@ -31,7 +31,7 @@ function arm() {
   if (!sameTitle) { switches = 0; engaged = false; }
   cancel();
   if (engaged || switches >= ORDER.length - 1) return;
-  timer = null; if(false) setTimeout(() => {
+  timer = setTimeout(() => {
     if (engaged || !document.querySelector('iframe.embed-video')) return;
     const sel = document.querySelector('select[aria-label="Escolher player"]');
     if (!sel) return;
@@ -839,26 +839,10 @@ document.head.appendChild(st); })();
 
 ;(()=>{const st=document.createElement('style');st.textContent='/* Correção 2 — seletor de temporada tocável no celular (360–430px)\n   Preparado, NÃO publicado. Classes reais do bundle:\n   .series-episodes > .episode-head > h3 + select[aria-label="Selecionar temporada"]\n   Problema alvo: alvo de toque pequeno / sobreposição de camadas\n   injetadas (player-auto-switch) por cima do select no mobile. */\n\n@media (max-width: 430px) {\n  /* Cabeçalho empilhado: título em cima, seletor embaixo, sem disputa de largura */\n  .series-episodes .episode-head {\n    flex-direction: column;\n    align-items: stretch;\n    gap: 10px;\n    position: relative;\n    z-index: 2;\n  }\n\n  .series-episodes .episode-head h3 {\n    margin: 0;\n    min-width: 0;\n  }\n\n  /* Alvo de toque confortável: largura total, 48px de altura,\n     fonte 16px (evita zoom automático do iOS ao focar) */\n  .series-episodes .episode-head select[aria-label="Selecionar temporada"],\n  .series-episodes select {\n    display: block;\n    width: 100%;\n    max-width: 100%;\n    min-height: 48px;\n    padding: 12px 40px 12px 14px;\n    font-size: 16px;\n    line-height: 1.25;\n    border-radius: 12px;\n    box-sizing: border-box;\n\n    /* Tocável de verdade: nada por cima interceptando o toque */\n    position: relative;\n    z-index: 3;\n    pointer-events: auto;\n    touch-action: manipulation;\n    -webkit-tap-highlight-color: transparent;\n\n    /* Aparência nativa preservada (setinha do sistema continua visível) */\n    -webkit-appearance: menulist;\n    appearance: auto;\n    color: #f2f2f2;\n    background-color: #131519;\n    border: 1px solid rgba(255, 255, 255, .18);\n  }\n\n  .series-episodes .episode-head select:focus-visible {\n    outline: 3px solid #e6d3aa;\n    outline-offset: 2px;\n  }\n\n  /* Card sem vazamento lateral em telas estreitas */\n  .detail-series .series-episodes,\n  .series-episodes {\n    max-width: 100%;\n    box-sizing: border-box;\n    overflow-x: clip;\n  }\n\n  /* Lista de episódios nunca sobe por cima do seletor */\n  .series-episodes .episode-list {\n    position: relative;\n    z-index: 1;\n  }\n}\n\n/* Faixa alvo explícita 360–430px: respiro lateral proporcional */\n@media (min-width: 360px) and (max-width: 430px) {\n  .detail-series .series-episodes {\n    padding: 16px;\n    border-radius: 14px;\n  }\n}\n';document.head.appendChild(st)})();
 
-/* Episodios estilo novo: visto marcado + cartoes */
+/* Episódios: cartões */
 (()=>{const css=`.series-episodes .episode-list{display:flex;flex-direction:column;gap:10px}
-.episode-list>*,.series-episodes article,.tmdb-details article{border:1px solid rgba(212,175,55,.18);border-radius:14px;padding:12px;background:rgba(255,255,255,.03)}
-.zo-visto{opacity:.55}.zo-visto::after{content:"✓ Visto";color:#d4af37;font-weight:700;font-size:12px;margin-left:8px}`;
-const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-const key='zo-vistos';const get=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return{}}};
-const title=()=> (document.querySelector('.tmdb-details h1,.modal h1')?.textContent||'').trim();
-const mark=()=>{const v=get();document.querySelectorAll('.episode-list>*,.series-episodes article,.tmdb-details article').forEach(el=>{
- const t=el.textContent.trim().slice(0,80);const id=t;
- el.classList.toggle('zo-visto',!!v[id]);
- if(!el.dataset.zoV){el.dataset.zoV='1';el.addEventListener('click',()=>{const vv=get();vv[id]=1;try{localStorage.setItem(key,JSON.stringify(vv))}catch{} el.classList.add('zo-visto');});}
-});};
-new MutationObserver(()=>mark()).observe(document.body,{childList:true,subtree:true});mark();})();
-
-/* Visto captura */
-(()=>{document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!/Assistir episódio/.test(b.textContent))return;
- const card=b.closest('.episode-list>*')||b.parentElement; if(!card)return;
- const id=card.textContent.trim().slice(0,80);
- try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');v[id]=1;localStorage.setItem('zo-vistos',JSON.stringify(v))}catch{}
- card.classList.add('zo-visto');},true);})();
+.episode-list>*,.series-episodes article,.tmdb-details article{border:1px solid rgba(212,175,55,.18);border-radius:14px;padding:12px;background:rgba(255,255,255,.03)}`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);})();
 
 /* Detalhes em tela cheia - modelo novo */
 (()=>{const st=document.createElement('style');st.textContent=`
@@ -870,29 +854,14 @@ new MutationObserver(()=>mark()).observe(document.body,{childList:true,subtree:t
 @media(max-width:650px){.tmdb-details{padding:18px 14px 48px}}
 `;document.head.appendChild(st);})();
 
-/* Fullscreen forte + badge visto */
+/* Fullscreen forte */
 (()=>{const st=document.createElement('style');st.textContent=`
 body .modal-shade,body .glass-cinema .modal-shade{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:9999!important;background:#070709!important;padding:0!important;display:block!important}
 body .modal-shade .modal,body .modal.modal-wide,body .glass-cinema .modal{width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;margin:0!important;overflow-y:auto!important}
-.zo-badge{background:#d4af37;color:#111;font-weight:800;border-radius:999px;padding:2px 10px;font-size:12px;display:inline-block;margin:6px}
-`;document.head.appendChild(st);
-const badge=()=>{try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');
-document.querySelectorAll('.episode-list>*').forEach(el=>{const id=el.textContent.trim().slice(0,80);
- if(v[id]&&!el.querySelector('.zo-badge')){const b=document.createElement('span');b.className='zo-badge';b.textContent='✓ Visto';el.prepend(b);el.style.opacity='.6';}});}catch{}};
-new MutationObserver(badge).observe(document.body,{childList:true,subtree:true});badge();})();
+`;document.head.appendChild(st);})();
 
 /* Dialog fullscreen */
 (()=>{const st=document.createElement('style');st.textContent=`
 dialog, dialog.modal, .modal{position:fixed!important;inset:0!important;width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important}
 dialog::backdrop{background:#070709!important}
 `;document.head.appendChild(st);})();
-
-/* Visto v53 */
-document.addEventListener('DOMContentLoaded',()=>{
- const idOf=el=>{const m=el.textContent.match(/\d+\.\s*[^\n]{1,60}/);return m?m[0]:el.textContent.trim().slice(0,60)};
- const badge=()=>{try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');
-  document.querySelectorAll('article').forEach(el=>{if(v[idOf(el)]&&!el.querySelector('.zo-badge')){const b=document.createElement('span');b.className='zo-badge';b.textContent='✓ Visto';el.prepend(b);el.style.opacity='.6';}});}catch{}};
- new MutationObserver(badge).observe(document.body,{childList:true,subtree:true});badge();
- document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('article');if(!card)return;
-  try{const v=JSON.parse(localStorage.getItem('zo-vistos')||'{}');v[idOf(card)]=1;localStorage.setItem('zo-vistos',JSON.stringify(v))}catch{}},true);
-});
