@@ -1,0 +1,2726 @@
+/* ==========================================================================
+   ZIEZO Stream · RedeFlix Theme v1
+   File: stream/assets/redeflix-theme-v1.css  (self-contained, no remote assets)
+
+   Reskins the ZIEZO Stream SPA with the RedeFlix catalog look:
+   near-black canvas, RedeFlix red accent, flat dark topbar + subbar with pill
+   tabs and search, stat cards, section header rows, 6-column poster grid with
+   type badges (Filme/Série/Anime/Dorama), "HD · VOD/Episódios" sublines,
+   clean detail/player modals and a minimal footer.
+
+   Works in two layers:
+   1. Always on — restyles the Ziezo shell (header, dock, rails, catalog grid,
+      cards, modals, footer) so the catalog looks like RedeFlix even without JS.
+   2. body.rf-mode — added by redeflix-catalog-v1.js (companion enhancer). Only
+      then do we hide Ziezo-only chrome/clutter and show the .rf-* chrome the
+      enhancer injects (#rf-topbar, #rf-subbar, #rf-dashboard, .rf-badge,
+      .rf-subline, .rf-more, .rf-legacy markers).
+
+   TV mode (.cinema.tv-mode) is never touched: every Ziezo rule is scoped to
+   #root .premium-stream:not(.tv-mode). #root is used on purpose so these
+   rules out-rank the many `.premium-stream:not(.tv-mode) ...` overrides in
+   the other Ziezo stylesheets without spraying !important.
+
+   Breakpoints: 1120 (4 cols) · 900 / 860 (tablet) · 650 (mobile chrome)
+                640 / 600 (2 cols) · 440 (compact)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Design tokens
+   ========================================================================== */
+
+:root {
+  /* palette (RedeFlix reference tokens) */
+  --rf-bg: #08090d;
+  --rf-bg-soft: #0d0f15;
+  --rf-surface: #11141b;
+  --rf-surface-2: #171b24;
+  --rf-surface-hover: #1c2230;
+  --rf-border: rgba(255, 255, 255, .10);
+  --rf-border-strong: rgba(255, 255, 255, .16);
+  --rf-text: #f7f7f8;
+  --rf-muted: #a8afbd;
+  --rf-muted-2: #707889;
+  --rf-red: #fa1228;            /* RedeFlix brand red (≈ #e11d2e) */
+  --rf-red-2: #ff4456;
+  --rf-red-deep: #d4051d;
+  --rf-red-deeper: #c50519;
+  --rf-blue: #2f7ff0;           /* Série badge */
+  --rf-blue-soft: #38bdf8;
+  --rf-amber: #f59e0b;          /* Anime badge / gold stat */
+  --rf-green: #21d07a;          /* Dorama badge / ok stat */
+
+  /* radii */
+  --rf-radius-xs: 5px;
+  --rf-radius-sm: 8px;
+  --rf-radius: 12px;
+  --rf-radius-lg: 16px;
+  --rf-radius-pill: 999px;
+
+  /* layout */
+  --rf-container: 1180px;
+  --rf-gutter: clamp(16px, 4vw, 48px);
+  --rf-gutter-m: 16px;
+
+  /* fixed bars — rf-mode chrome injected by redeflix-catalog-v1.js */
+  --rf-topbar-h: 68px;
+  --rf-subbar-h: 62px;
+  /* legacy Ziezo header height (fallback when the enhancer is absent) */
+  --rf-header-h: 64px;
+  --rf-header-h-m: 58px;
+
+  /* poster grid: 6 desktop → 4 tablet → 3 small tablet → 2 mobile */
+  --rf-cols: 6;
+  --rf-gap: 16px;
+  --rf-row-gap: 22px;
+
+  /* type — system stack only (optional local Inter, no webfont download) */
+  --rf-font: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --rf-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+@media (max-width: 1120px) {
+  :root { --rf-cols: 4; }
+}
+
+/* Chrome heights. Declared on `html body.rf-mode` so they outrank the fallback
+   tokens the enhancer injects from `body.rf-mode` in its SAFETY_CSS.
+   • topbar goes two-row below 1280px (brand + actions / scrollable nav)
+   • subbar stacks tabs + full-width search below 861px */
+@media (max-width: 1279px) {
+  html body.rf-mode { --rf-topbar-h: 100px; }
+}
+
+@media (max-width: 860px) {
+  :root { --rf-cols: 3; --rf-gap: 14px; --rf-row-gap: 20px; }
+  html body.rf-mode { --rf-subbar-h: 100px; }
+}
+
+@media (max-width: 640px) {
+  html body.rf-mode { --rf-topbar-h: 94px; --rf-subbar-h: 90px; }
+}
+
+@media (max-width: 600px) {
+  :root { --rf-cols: 2; --rf-gap: 12px; --rf-row-gap: 18px; }
+}
+
+/* ==========================================================================
+   2. Base canvas + Ziezo variable bridge
+   ========================================================================== */
+
+html {
+  background: var(--rf-bg) !important;
+  color-scheme: dark;
+}
+
+body {
+  color: var(--rf-text);
+  font-family: var(--rf-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* player-auto-switch-v1.js injects `body{background:…!important}` at runtime;
+   two type selectors win regardless of injection order */
+html body {
+  background: var(--rf-bg) !important;
+}
+
+::selection {
+  background: rgba(250, 18, 40, .35);
+  color: #fff;
+}
+
+/* Flip Ziezo's gold/green accents to the RedeFlix palette everywhere its own
+   rules read these variables (hero kicker, eyebrows, focus rings, filters). */
+#root .premium-stream:not(.tv-mode) {
+  --bg: var(--rf-bg);
+  --canvas-premium: var(--rf-bg);
+  --accent: var(--rf-red);
+  --action-accent: var(--rf-red);
+  --gold-premium: var(--rf-red);
+  --ink-premium: var(--rf-text);
+  --grey-premium: var(--rf-muted);
+  --content-secondary: var(--rf-muted);
+  --line: var(--rf-border);
+  --edge-premium: var(--rf-border-strong);
+  --muted: var(--rf-muted);
+  background: var(--rf-bg);
+  color: var(--rf-text);
+  font-family: var(--rf-font);
+}
+
+#root .premium-stream:not(.tv-mode) a {
+  text-decoration: none;
+}
+
+/* Native controls that remain visible (seasons, sorts, etc.) */
+#root .premium-stream:not(.tv-mode) select {
+  background-color: var(--rf-surface-2);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius-sm);
+  color: var(--rf-text);
+  font-family: var(--rf-font);
+}
+
+/* red focus ring everywhere except text fields (those use the field's own
+   :focus-within ring) — !important beats the runtime gold `:focus-visible` */
+:focus-visible:not(input):not(textarea):not(select) {
+  outline: 2px solid var(--rf-red) !important;
+  outline-offset: 2px !important;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: none !important;
+}
+
+select:focus-visible {
+  outline: 2px solid var(--rf-red) !important;
+  outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   3. RedeFlix chrome injected by redeflix-catalog-v1.js
+      (body > header#rf-topbar, body > div#rf-subbar) — present in rf-mode
+   ========================================================================== */
+
+.rf-container {
+  width: min(var(--rf-container), calc(100% - 2 * var(--rf-gutter)));
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* ---- topbar ---- */
+
+#rf-topbar.rf-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  box-sizing: border-box;
+  height: calc(var(--rf-topbar-h) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  /* !important: runtime `header{background:rgba(11,11,14,.94)!important}` */
+  background: rgba(8, 9, 13, .86) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--rf-border);
+  color: var(--rf-text);
+  font-family: var(--rf-font);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#rf-topbar .rf-topbar-inner {
+  height: var(--rf-topbar-h);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 22px;
+}
+
+#rf-topbar .rf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#rf-topbar .rf-brand .rf-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--rf-red);
+  filter: drop-shadow(0 0 10px rgba(250, 18, 40, .5));
+}
+
+#rf-topbar .rf-brand-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  line-height: 1;
+  color: #fff;
+}
+
+#rf-topbar .rf-brand-sub {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--rf-red);
+}
+
+#rf-topbar .rf-nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 5px;
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+}
+
+#rf-topbar .rf-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--rf-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+
+#rf-topbar .rf-nav-link .rf-icon {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  opacity: .85;
+}
+
+#rf-topbar .rf-nav-link:hover {
+  color: var(--rf-text);
+  background: rgba(255, 255, 255, .06);
+}
+
+#rf-topbar .rf-nav-link.active,
+#rf-topbar .rf-nav-link.is-active,
+#rf-topbar .rf-nav-link[aria-current="page"] {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(250, 18, 40, .26), rgba(250, 18, 40, .10));
+  border-color: rgba(250, 18, 40, .5);
+  box-shadow: 0 4px 14px rgba(250, 18, 40, .18), inset 0 0 0 1px rgba(250, 18, 40, .08);
+}
+
+#rf-topbar .rf-nav-link.active .rf-icon,
+#rf-topbar .rf-nav-link.is-active .rf-icon,
+#rf-topbar .rf-nav-link[aria-current="page"] .rf-icon {
+  color: var(--rf-red-2);
+  opacity: 1;
+}
+
+#rf-topbar .rf-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#rf-topbar .rf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease, filter .18s ease;
+}
+
+#rf-topbar .rf-btn .rf-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+#rf-topbar .rf-btn-ghost {
+  background: rgba(255, 255, 255, .045);
+  border-color: var(--rf-border-strong);
+  color: var(--rf-text);
+}
+
+#rf-topbar .rf-btn-ghost:hover {
+  background: rgba(255, 255, 255, .09);
+  border-color: rgba(255, 255, 255, .26);
+}
+
+#rf-topbar .rf-btn-primary {
+  background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
+  border-color: rgba(250, 18, 40, .6);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(250, 18, 40, .28);
+}
+
+#rf-topbar .rf-btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* ---- subbar: category tabs + search ---- */
+
+#rf-subbar.rf-subbar {
+  position: fixed;
+  top: calc(var(--rf-topbar-h) + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  z-index: 85;
+  box-sizing: border-box;
+  height: var(--rf-subbar-h);
+  padding: 0;
+  background: rgba(13, 15, 21, .94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rf-border);
+  color: var(--rf-text);
+  font-family: var(--rf-font);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#rf-subbar .rf-subbar-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#rf-subbar .rf-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#rf-subbar .rf-tabs::-webkit-scrollbar { display: none; }
+
+#rf-subbar .rf-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 9px;
+  border: 1px solid var(--rf-border);
+  background: rgba(255, 255, 255, .03);
+  color: var(--rf-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+#rf-subbar .rf-tab .rf-icon {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+}
+
+#rf-subbar .rf-tab:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+  border-color: var(--rf-border-strong);
+}
+
+#rf-subbar .rf-tab.active,
+#rf-subbar .rf-tab.is-active,
+#rf-subbar .rf-tab[aria-pressed="true"] {
+  color: #fff;
+  background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deeper));
+  border-color: rgba(250, 18, 40, .6);
+  box-shadow: 0 4px 14px rgba(250, 18, 40, .25);
+}
+
+#rf-subbar .rf-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 360px;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 3px 4px 3px 12px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+#rf-subbar .rf-search:focus-within {
+  border-color: var(--rf-red);
+  background: rgba(255, 255, 255, .06);
+  box-shadow: 0 0 0 3px rgba(250, 18, 40, .16);
+}
+
+#rf-subbar .rf-search-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--rf-muted-2);
+}
+
+#rf-subbar .rf-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+#rf-subbar .rf-search-input::placeholder { color: var(--rf-muted-2); }
+
+#rf-subbar .rf-search-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--rf-red);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .18s ease;
+}
+
+#rf-subbar .rf-search-btn:hover { background: var(--rf-red-2); }
+
+/* ---- compact chrome: tablet — topbar nav becomes a scrollable second row ----
+   The enhancer (redeflix-catalog-v1.js) injects a minimal fallback for these
+   widths from `body.rf-mode …`; the `html body.rf-mode` prefix here outranks
+   that fallback so the theme layout + tokens below are the ones that apply. */
+
+@media (max-width: 1279px) {
+  html body.rf-mode #rf-topbar .rf-topbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    gap: 2px 12px;
+  }
+
+  html body.rf-mode #rf-topbar .rf-brand { order: 1; height: 48px; }
+  html body.rf-mode #rf-topbar .rf-actions { order: 2; height: 48px; margin-left: auto; }
+
+  html body.rf-mode #rf-topbar .rf-nav {
+    order: 3;
+    flex: 1 1 100%;
+    box-sizing: border-box;
+    height: 42px;
+    min-height: 42px;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: 3px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html body.rf-mode #rf-topbar .rf-nav::-webkit-scrollbar { display: none; }
+
+  html body.rf-mode #rf-topbar .rf-nav-link {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+}
+
+/* ---- compact chrome: small tablet — subbar stacks tabs + full-width search ---- */
+
+@media (max-width: 860px) {
+  html body.rf-mode #rf-subbar .rf-subbar-inner {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 0;
+    box-sizing: border-box;
+  }
+
+  html body.rf-mode #rf-subbar .rf-tabs,
+  html body.rf-mode #rf-subbar .rf-search {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* ---- compact chrome: phone ---- */
+
+@media (max-width: 640px) {
+  html body.rf-mode #rf-topbar .rf-topbar-inner { gap: 2px 8px; }
+  html body.rf-mode #rf-topbar .rf-brand,
+  html body.rf-mode #rf-topbar .rf-actions { height: 44px; }
+
+  html body.rf-mode #rf-topbar .rf-brand { gap: 7px; }
+  html body.rf-mode #rf-topbar .rf-brand .rf-icon { width: 22px; height: 22px; }
+  html body.rf-mode #rf-topbar .rf-brand-text { gap: 5px; font-size: 18px; }
+  html body.rf-mode #rf-topbar .rf-brand-sub { font-size: 9.5px; }
+
+  html body.rf-mode #rf-topbar .rf-actions { gap: 7px; }
+  html body.rf-mode #rf-topbar .rf-btn { min-height: 38px; padding: 0 11px; gap: 6px; border-radius: 9px; font-size: 13px; }
+  html body.rf-mode #rf-topbar .rf-btn .rf-icon { width: 15px; height: 15px; }
+
+  html body.rf-mode #rf-topbar .rf-nav { height: 40px; min-height: 40px; border-radius: 9px; }
+  html body.rf-mode #rf-topbar .rf-nav-link { min-height: 32px; padding: 0 10px; gap: 6px; border-radius: 6px; font-size: 12px; }
+  html body.rf-mode #rf-topbar .rf-nav-link .rf-icon { width: 14px; height: 14px; }
+
+  html body.rf-mode #rf-subbar .rf-subbar-inner { gap: 6px; padding: 7px 0; }
+  html body.rf-mode #rf-subbar .rf-tabs { gap: 5px; }
+  html body.rf-mode #rf-subbar .rf-tab { min-height: 32px; padding: 0 11px; gap: 6px; border-radius: 8px; font-size: 12.5px; }
+  html body.rf-mode #rf-subbar .rf-tab .rf-icon { width: 14px; height: 14px; }
+  html body.rf-mode #rf-subbar .rf-search { box-sizing: border-box; min-height: 38px; padding: 2px 3px 2px 10px; border-radius: 9px; }
+  html body.rf-mode #rf-subbar .rf-search-icon svg { display: block; width: 15px; height: 15px; }
+  html body.rf-mode #rf-subbar .rf-search-input { height: 32px; font-size: 16px; } /* 16px: no iOS focus zoom */
+  html body.rf-mode #rf-subbar .rf-search-btn { padding: 0 14px; }
+}
+
+/* narrow phones: icon-only "Entrar" so brand + both actions fit on one row */
+@media (max-width: 380px) {
+  html body.rf-mode #rf-topbar .rf-btn-login { padding: 0 10px; }
+  html body.rf-mode #rf-topbar .rf-btn-login .rf-btn-label { display: none; }
+}
+
+/* ==========================================================================
+   4. Dashboard (home, rf-mode): page head + 4 stat cards
+   ========================================================================== */
+
+#rf-dashboard.rf-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0 0 30px;
+  min-width: 0;
+}
+
+#rf-dashboard .rf-pagehead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+#rf-dashboard .rf-pagehead-main { min-width: 0; }
+
+#rf-dashboard .rf-pagehead-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--rf-text);
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+
+#rf-dashboard .rf-pagehead-title .rf-icon {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  color: var(--rf-red);
+}
+
+#rf-dashboard .rf-pagehead-subtitle {
+  margin: 6px 0 0;
+  color: var(--rf-muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+#rf-dashboard .rf-pagehead-meta {
+  margin: 0;
+  color: var(--rf-muted-2);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+#rf-dashboard .rf-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#rf-dashboard .rf-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px 18px;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+
+#rf-dashboard .rf-stat:hover {
+  border-color: var(--rf-border-strong);
+  background: var(--rf-surface-2);
+  transform: translateY(-1px);
+}
+
+#rf-dashboard .rf-stat-icon {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .06);
+  color: var(--rf-muted);
+}
+
+#rf-dashboard .rf-stat-icon .rf-icon { width: 20px; height: 20px; }
+#rf-dashboard .rf-stat-icon--red,   #rf-dashboard .rf-stat-icon.red   { background: rgba(250, 18, 40, .12);  color: var(--rf-red); }
+#rf-dashboard .rf-stat-icon--blue,  #rf-dashboard .rf-stat-icon.blue  { background: rgba(56, 189, 248, .12); color: var(--rf-blue-soft); }
+#rf-dashboard .rf-stat-icon--amber, #rf-dashboard .rf-stat-icon.amber { background: rgba(245, 158, 11, .12); color: var(--rf-amber); }
+#rf-dashboard .rf-stat-icon--green, #rf-dashboard .rf-stat-icon.green { background: rgba(33, 208, 122, .12); color: var(--rf-green); }
+
+#rf-dashboard .rf-stat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+#rf-dashboard .rf-stat-value {
+  color: #fff;
+  font-family: var(--rf-font-mono);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+#rf-dashboard .rf-stat-label {
+  color: var(--rf-muted);
+  font-size: 12.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 900px) {
+  #rf-dashboard .rf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #rf-dashboard .rf-pagehead-meta { white-space: normal; }
+}
+
+@media (max-width: 600px) {
+  #rf-dashboard { gap: 14px; margin-bottom: 22px; }
+  #rf-dashboard .rf-stats { gap: 10px; }
+  #rf-dashboard .rf-stat { gap: 10px; padding: 11px 12px; border-radius: 10px; }
+  #rf-dashboard .rf-stat-icon { flex-basis: 36px; width: 36px; height: 36px; border-radius: 9px; }
+  #rf-dashboard .rf-stat-icon .rf-icon { width: 17px; height: 17px; }
+  #rf-dashboard .rf-stat-value { font-size: 17px; }
+  #rf-dashboard .rf-stat-label { font-size: 11px; }
+  #rf-dashboard .rf-pagehead-title { font-size: 21px; gap: 8px; }
+  #rf-dashboard .rf-pagehead-title .rf-icon { width: 22px; height: 22px; }
+  #rf-dashboard .rf-pagehead-subtitle { font-size: 12.5px; }
+  #rf-dashboard .rf-pagehead-meta { font-size: 11.5px; }
+}
+
+/* ==========================================================================
+   5. rf-mode only: retire the legacy Ziezo chrome and catalog clutter
+      (hero, PIX banner, memorial card, picks, editorial/discovery blocks,
+      APK strip and the legacy header/dock marked [data-rf-legacy="1"]).
+   ========================================================================== */
+
+body.rf-mode #root .premium-stream:not(.tv-mode) :is(.glass-feature-grid, .glass-picks, .glass-page-heading, .zo-pix, .zo-memorial, .editorial-banner, .discovery-deck, .discovery-bar, .install-strip, .premium-explore-title),
+body.rf-mode [data-rf-legacy="1"],
+body.rf-mode .glass-dock-backdrop,
+body.rf-mode .glass-dock-glow {
+  display: none !important;
+}
+
+/* ==========================================================================
+   6. Main container + offset for the fixed chrome
+      • non-rf-mode: legacy .glass-header height (--rf-header-h)
+      • rf-mode: #rf-topbar + #rf-subbar (--rf-topbar-h + --rf-subbar-h)
+   ========================================================================== */
+
+#root .premium-stream:not(.tv-mode) > main {
+  width: min(var(--rf-container), calc(100% - 2 * var(--rf-gutter)));
+  max-width: none;
+  margin-inline: auto;
+  padding: calc(var(--rf-header-h) + 24px) 0 48px;
+  box-sizing: border-box;
+  min-height: 60vh;
+}
+
+body.rf-mode #root .premium-stream:not(.tv-mode) > main {
+  padding-top: calc(var(--rf-topbar-h) + var(--rf-subbar-h) + 26px + env(safe-area-inset-top, 0px));
+}
+
+body.rf-mode[data-rf-view="live"] #root .premium-stream:not(.tv-mode) > main,
+body.rf-mode[data-rf-view="downloads"] #root .premium-stream:not(.tv-mode) > main {
+  padding-top: calc(var(--rf-topbar-h) + 26px + env(safe-area-inset-top, 0px));
+}
+
+@media (max-width: 650px) {
+  #root .premium-stream:not(.tv-mode) > main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: calc(var(--rf-header-h-m) + 16px + env(safe-area-inset-top, 0px)) var(--rf-gutter-m) 36px;
+  }
+
+  body.rf-mode #root .premium-stream:not(.tv-mode) > main {
+    padding-top: calc(var(--rf-topbar-h) + var(--rf-subbar-h) + 16px + env(safe-area-inset-top, 0px));
+  }
+
+  body.rf-mode[data-rf-view="live"] #root .premium-stream:not(.tv-mode) > main,
+  body.rf-mode[data-rf-view="downloads"] #root .premium-stream:not(.tv-mode) > main {
+    padding-top: calc(var(--rf-topbar-h) + 16px + env(safe-area-inset-top, 0px));
+  }
+}
+
+#root .premium-stream:not(.tv-mode) .home-content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 4px 0 8px;
+  gap: 0;
+  min-width: 0;
+  background: transparent;
+}
+
+#root .premium-stream:not(.tv-mode) .home-content > .section {
+  margin: 0 0 34px;
+  padding: 0;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   7. Catalog sections: header rows (red icon + title + "Ver todos"),
+      rails converted to a responsive poster grid
+   ========================================================================== */
+
+:root {
+  --rf-icon-play: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%23000'%20fill-rule='evenodd'%20d='M12%202a10%2010%200%201%201%200%2020%2010%2010%200%200%201%200-20Zm-2%205.5v9l6-4.5-6-4.5Z'/%3E%3C/svg%3E");
+}
+
+#root .premium-stream:not(.tv-mode) .section-head {
+  display: flex;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 14px !important;
+  padding: 0;
+  min-height: 0;
+  text-align: left !important;
+}
+
+#root .premium-stream:not(.tv-mode) .section-head > div:first-child {
+  min-width: 0;
+}
+
+#root .premium-stream:not(.tv-mode) .section-head .eyebrow {
+  margin: 0 0 4px;
+  color: var(--rf-red);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+body.rf-mode #root .premium-stream:not(.tv-mode) .section-head .eyebrow {
+  display: none;
+}
+
+#root .premium-stream:not(.tv-mode) .section-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--rf-text);
+  font-size: clamp(18px, 1.55vw, 22px);
+  font-weight: 800;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+}
+
+/* red section icon (inline SVG mask, no remote asset) */
+#root .premium-stream:not(.tv-mode) .section-head h2::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  background-color: var(--rf-red);
+  -webkit-mask: var(--rf-icon-play) center / contain no-repeat;
+  mask: var(--rf-icon-play) center / contain no-repeat;
+}
+
+/* "Ver todos" (button.rf-more injected by redeflix-catalog-v1.js) */
+#root .premium-stream:not(.tv-mode) .rf-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 6px 2px;
+  background: transparent;
+  border: 0;
+  color: var(--rf-red);
+  font-family: var(--rf-font);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .rf-more:hover { color: var(--rf-red-2); }
+
+#root .premium-stream:not(.tv-mode) .rf-more-arrow {
+  display: inline-block;
+  transition: transform .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .rf-more:hover .rf-more-arrow { transform: translateX(3px); }
+
+/* carousel arrows are meaningless once rails are grids */
+#root .premium-stream:not(.tv-mode) .rail-arrows {
+  display: none !important;
+}
+
+/* rails → 6/4/3/2-column grid (same track as .catalog-grid) */
+#root .premium-stream:not(.tv-mode) .rail {
+  display: grid;
+  grid-template-columns: repeat(var(--rf-cols), minmax(0, 1fr));
+  gap: var(--rf-row-gap) var(--rf-gap);
+  align-items: start;
+  overflow: visible;
+  margin: 0;
+  padding: 2px 2px 8px;
+  min-width: 0;
+  scroll-snap-type: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+#root .premium-stream:not(.tv-mode) .rail > * {
+  width: 100%;
+  min-width: 0;
+  flex: initial;
+  scroll-snap-align: none;
+}
+
+@media (max-width: 600px) {
+  #root .premium-stream:not(.tv-mode) .home-content > .section { margin-bottom: 24px; }
+
+  #root .premium-stream:not(.tv-mode) .section-head {
+    gap: 6px 10px;
+    margin-bottom: 10px !important;
+  }
+
+  #root .premium-stream:not(.tv-mode) .section-head h2 {
+    font-size: 17px;
+    gap: 8px;
+  }
+
+  #root .premium-stream:not(.tv-mode) .section-head h2::before {
+    width: 16px;
+    height: 16px;
+  }
+
+  #root .premium-stream:not(.tv-mode) .rf-more { font-size: 12px; padding: 4px 2px; }
+  #root .premium-stream:not(.tv-mode) .rail { padding: 2px 0 6px; }
+}
+
+/* ==========================================================================
+   8. Cards: poster, type badge, title, subline, save button, rank
+   ========================================================================== */
+
+#root .premium-stream:not(.tv-mode) .title-card {
+  width: 100%;
+  min-width: 0;
+}
+
+#root .premium-stream:not(.tv-mode) .title-card .cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--rf-radius);
+  border: 1px solid var(--rf-border);
+  background: var(--rf-surface-2);
+  overflow: hidden;
+  box-shadow: none;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .title-card .cover-button {
+  border-radius: inherit;
+  background: var(--rf-surface-2);
+  overflow: hidden;
+}
+
+#root .premium-stream:not(.tv-mode) .title-card .cover-button img {
+  transition: transform .35s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .title-card .cover-shade {
+  background: linear-gradient(180deg, rgba(8, 9, 13, 0) 52%, rgba(8, 9, 13, .84) 100%);
+  transition: opacity .2s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .title-card .card-play {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--rf-red);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(250, 18, 40, .45);
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+@media (hover: hover) {
+  #root .premium-stream:not(.tv-mode) .title-card:hover .cover-wrap {
+    transform: translateY(-4px);
+    border-color: rgba(250, 18, 40, .55);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, .55), 0 0 0 1px rgba(250, 18, 40, .25), 0 10px 30px rgba(250, 18, 40, .2);
+  }
+
+  #root .premium-stream:not(.tv-mode) .title-card:hover .cover-button img {
+    transform: scale(1.045);
+  }
+}
+
+/* save (+) button: quiet dark chip top-right, revealed on hover (always on touch) */
+#root .premium-stream:not(.tv-mode) .title-card .save-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  bottom: auto;
+  left: auto;
+  z-index: 4;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(8, 9, 13, .72);
+  border: 1px solid rgba(255, 255, 255, .26);
+  color: #fff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: none;
+  transition: opacity .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .title-card:hover .save-button,
+#root .premium-stream:not(.tv-mode) .title-card:focus-within .save-button,
+#root .premium-stream:not(.tv-mode) .title-card .save-button.is-saved,
+#root .premium-stream:not(.tv-mode) .title-card .save-button.saved,
+#root .premium-stream:not(.tv-mode) .title-card .save-button[aria-pressed="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+#root .premium-stream:not(.tv-mode) .title-card .save-button:hover {
+  background: rgba(250, 18, 40, .92);
+  border-color: rgba(250, 18, 40, .9);
+  transform: scale(1.06);
+}
+
+#root .premium-stream:not(.tv-mode) .title-card .save-button.is-saved,
+#root .premium-stream:not(.tv-mode) .title-card .save-button.saved,
+#root .premium-stream:not(.tv-mode) .title-card .save-button[aria-pressed="true"] {
+  background: var(--rf-red);
+  border-color: transparent;
+  color: #fff;
+}
+
+@media (hover: none) {
+  #root .premium-stream:not(.tv-mode) .title-card .save-button {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* title + meta */
+#root .premium-stream:not(.tv-mode) .title-card .card-copy {
+  padding: 10px 2px 0;
+}
+
+#root .premium-stream:not(.tv-mode) .title-card .card-copy h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin: 0;
+  min-height: calc(1.35em * 2);
+  overflow: hidden;
+  white-space: normal;
+  color: var(--rf-text);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -.005em;
+}
+
+#root .premium-stream:not(.tv-mode) .title-card .card-copy p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 5px 0 0;
+  overflow: hidden;
+  color: var(--rf-muted-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#root .premium-stream:not(.tv-mode) .title-card .card-copy p > span { opacity: .5; }
+
+/* RedeFlix subline ("HD" … "VOD" / "Episódios"), injected by the enhancer */
+#root .premium-stream:not(.tv-mode) .title-card .rf-subline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  color: var(--rf-muted-2);
+  font-family: var(--rf-font);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#root .premium-stream:not(.tv-mode) .title-card .rf-subline-left { color: var(--rf-muted); }
+#root .premium-stream:not(.tv-mode) .title-card .rf-subline-right { color: var(--rf-muted-2); }
+
+/* the old "2024 · Filme" line is replaced by the subline */
+body.rf-mode #root .premium-stream:not(.tv-mode) .title-card .card-copy > p,
+#root .premium-stream:not(.tv-mode) .title-card .card-copy:has(> .rf-subline) > p {
+  display: none;
+}
+
+/* type badges: span.rf-badge.rf-badge--<filme|serie|anime|dorama>.card-badge-type
+   injected inside .cover-wrap by redeflix-catalog-v1.js */
+#root .premium-stream:not(.tv-mode) .rf-badge {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--rf-radius-xs);
+  background: rgba(250, 18, 40, .94);
+  color: #fff;
+  font-family: var(--rf-font);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+}
+
+#root .premium-stream:not(.tv-mode) .rf-badge.rf-badge--filme { background: rgba(250, 18, 40, .94); color: #fff; }
+#root .premium-stream:not(.tv-mode) .rf-badge.rf-badge--serie { background: var(--rf-blue); color: #fff; }
+#root .premium-stream:not(.tv-mode) .rf-badge.rf-badge--anime { background: var(--rf-amber); color: #1b1300; }
+#root .premium-stream:not(.tv-mode) .rf-badge.rf-badge--dorama { background: var(--rf-green); color: #04170d; }
+
+/* ranked rows: keep the rank pill top-left and push the type badge beside it */
+#root .premium-stream:not(.tv-mode) .title-card[data-rf-card] .cover-wrap:has(> .rank-number) > .rf-badge {
+  left: 40px;
+}
+
+#root .premium-stream:not(.tv-mode) .title-card .rank-number {
+  background: rgba(8, 9, 13, .86);
+  border: 1px solid rgba(250, 18, 40, .45);
+  border-radius: var(--rf-radius-xs);
+  color: var(--rf-red-2);
+  font-family: var(--rf-font-mono);
+  font-weight: 800;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* continue-watching cards (when logged in) follow the grid */
+#root .premium-stream:not(.tv-mode) .rail > .continue-card,
+#root .premium-stream:not(.tv-mode) .continue-card {
+  width: 100%;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius);
+  overflow: hidden;
+}
+
+#root .premium-stream:not(.tv-mode) .continue-card .progress-track > i { background: var(--rf-red); }
+#root .premium-stream:not(.tv-mode) .continue-card .card-play.always { background: var(--rf-red); color: #fff; }
+
+@media (max-width: 600px) {
+  #root .premium-stream:not(.tv-mode) .title-card .cover-wrap { border-radius: 10px; }
+  #root .premium-stream:not(.tv-mode) .title-card .card-copy { padding-top: 8px; }
+  #root .premium-stream:not(.tv-mode) .title-card .card-copy h3 { font-size: 13.5px; }
+  #root .premium-stream:not(.tv-mode) .title-card .save-button { top: 6px; right: 6px; width: 30px; height: 30px; min-width: 30px; min-height: 30px; }
+  #root .premium-stream:not(.tv-mode) .title-card .rf-badge { top: 6px; left: 6px; height: 19px; font-size: 9.5px; }
+  #root .premium-stream:not(.tv-mode) .title-card .card-play { width: 38px; height: 38px; }
+  #root .premium-stream:not(.tv-mode) .title-card .rf-subline { font-size: 10px; }
+}
+
+/* RedeFlix catalog pages show title + subtitle only — drop Ziezo's brand eyebrow */
+body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { display: none; }
+
+/* ==========================================================================
+   9. Browse / catalog view: title block, filter bar, poster grid, load more
+   ========================================================================== */
+
+#root .premium-stream:not(.tv-mode) .browse-page {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 36px;
+}
+
+#root .premium-stream:not(.tv-mode) .browse-page > .eyebrow {
+  margin: 0 0 6px;
+  text-align: left;
+  color: var(--rf-red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+#root .premium-stream:not(.tv-mode) .browse-page > h1 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 4px 0 10px;
+  color: var(--rf-text);
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+
+#root .premium-stream:not(.tv-mode) .browse-page > h1::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  background-color: var(--rf-red);
+  -webkit-mask: var(--rf-icon-play) center / contain no-repeat;
+  mask: var(--rf-icon-play) center / contain no-repeat;
+}
+
+#root .premium-stream:not(.tv-mode) .browse-intro {
+  max-width: 660px;
+  margin: 0 0 6px;
+  text-align: left;
+  color: var(--rf-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#root .premium-stream:not(.tv-mode) .browse-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin: 22px 0 14px;
+  padding: 14px 18px;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius);
+}
+
+#root .premium-stream:not(.tv-mode) .browse-filters > div { min-width: 0; text-align: left; }
+#root .premium-stream:not(.tv-mode) .browse-filters strong { color: var(--rf-text); font-size: 16px; font-weight: 800; }
+#root .premium-stream:not(.tv-mode) .browse-filters small { color: var(--rf-muted-2); font-size: 12px; }
+
+#root .premium-stream:not(.tv-mode) .browse-filters .zo-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#root .premium-stream:not(.tv-mode) .browse-filters .zo-filter { margin-left: 0; }
+
+#root .premium-stream:not(.tv-mode) .browse-filters select {
+  min-height: 40px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+#root .premium-stream:not(.tv-mode) .tmdb-hint {
+  margin: 0 0 14px;
+  text-align: left;
+  color: var(--rf-muted-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#root .premium-stream:not(.tv-mode) .tmdb-hint a { color: var(--rf-red); }
+
+/* !important: counters the runtime blanket rule injected by
+   player-auto-switch-v1.js — `@media(max-width:768px){main [class*="grid"]
+   {grid-template-columns:repeat(3,1fr)!important;gap:10px!important}}` */
+#root .premium-stream:not(.tv-mode) .catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--rf-cols), minmax(0, 1fr)) !important;
+  gap: var(--rf-row-gap) var(--rf-gap) !important;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+#root .premium-stream:not(.tv-mode) .catalog-grid .title-card {
+  width: 100%;
+  min-width: 0;
+}
+
+#root .premium-stream:not(.tv-mode) .load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 26px auto 0;
+  padding: 0 24px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--rf-border-strong);
+  border-radius: 10px;
+  color: var(--rf-text);
+  font-family: var(--rf-font);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .load-more:hover {
+  background: rgba(250, 18, 40, .12);
+  border-color: rgba(250, 18, 40, .55);
+  color: #fff;
+}
+
+#root .premium-stream:not(.tv-mode) .tmdb-status {
+  display: block;
+  margin: 14px 0;
+  padding: 12px 14px;
+  background: rgba(250, 18, 40, .08);
+  border: 1px solid rgba(250, 18, 40, .35);
+  border-radius: 10px;
+  color: var(--rf-text);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#root .premium-stream:not(.tv-mode) .empty-state {
+  max-width: 560px;
+  margin: 28px auto;
+  padding: 30px 22px;
+  text-align: center;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: 14px;
+}
+
+#root .premium-stream:not(.tv-mode) .empty-state h2 {
+  margin: 0 0 6px;
+  color: var(--rf-text);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+#root .premium-stream:not(.tv-mode) .empty-state p {
+  margin: 0 0 14px;
+  color: var(--rf-muted);
+  font-size: 13.5px;
+}
+
+#root .premium-stream:not(.tv-mode) .empty-state button {
+  min-height: 40px;
+  padding: 0 16px;
+  background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  font-family: var(--rf-font);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  #root .premium-stream:not(.tv-mode) .browse-page > h1 { font-size: 23px; gap: 9px; margin: 2px 0 8px; }
+  #root .premium-stream:not(.tv-mode) .browse-page > h1::before { width: 20px; height: 20px; }
+  #root .premium-stream:not(.tv-mode) .browse-intro { font-size: 13px; }
+  #root .premium-stream:not(.tv-mode) .browse-filters { margin: 16px 0 12px; padding: 12px 14px; gap: 10px; border-radius: 10px; }
+  #root .premium-stream:not(.tv-mode) .browse-filters strong { font-size: 15px; }
+  #root .premium-stream:not(.tv-mode) .browse-filters .zo-toolbar { width: 100%; }
+  #root .premium-stream:not(.tv-mode) .browse-filters .zo-filter { flex: 1 1 auto; }
+  #root .premium-stream:not(.tv-mode) .browse-filters .zo-filter-btn { width: 100%; justify-content: center; }
+  #root .premium-stream:not(.tv-mode) .load-more { width: 100%; margin-top: 20px; }
+  #root .premium-stream:not(.tv-mode) .empty-state { padding: 24px 16px; }
+}
+
+/* ==========================================================================
+   10. Catalog filter menu (.zo-toolbar / .zo-menu / .zo-chip / .zo-grid …)
+       Injected at runtime by player-auto-switch-v1.js — restyled from the gold
+       palette to RedeFlix dark/red. #root beats the injected <style>.
+   ========================================================================== */
+
+#root .premium-stream:not(.tv-mode) .zo-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, .03);
+  color: var(--rf-text);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius-sm);
+  font: 700 13px/1 var(--rf-font);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-filter-btn:hover {
+  background: rgba(255, 255, 255, .07);
+  border-color: rgba(250, 18, 40, .5);
+}
+
+#root .premium-stream:not(.tv-mode) .zo-filter-btn.ativo,
+#root .premium-stream:not(.tv-mode) .zo-filter-btn[aria-expanded="true"] {
+  background: rgba(250, 18, 40, .14);
+  border-color: rgba(250, 18, 40, .55);
+  color: #fff;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-filter-btn .zo-dot { background: var(--rf-red); }
+
+#root .premium-stream:not(.tv-mode) .zo-menu {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border-strong);
+  border-radius: var(--rf-radius);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+  color: var(--rf-text);
+}
+
+#root .premium-stream:not(.tv-mode) .zo-menu h4 {
+  color: var(--rf-muted-2);
+  font: 800 10.5px/1.2 var(--rf-font);
+  letter-spacing: .12em;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-chip {
+  background: var(--rf-surface-2);
+  color: var(--rf-text);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius-pill);
+  padding: 8px 13px;
+  font: 600 12.5px/1 var(--rf-font);
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-chip:hover { border-color: rgba(250, 18, 40, .5); }
+
+#root .premium-stream:not(.tv-mode) .zo-chip[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
+  border-color: rgba(250, 18, 40, .55);
+  color: #fff;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-menu-foot button {
+  height: 40px;
+  border-radius: var(--rf-radius-sm);
+  font: 800 13px/1 var(--rf-font);
+  cursor: pointer;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-clear {
+  background: transparent;
+  color: var(--rf-muted);
+  border: 1px solid var(--rf-border-strong);
+}
+
+#root .premium-stream:not(.tv-mode) .zo-apply {
+  background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
+  color: #fff;
+  border: 0;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--rf-cols), minmax(0, 1fr)) !important;
+  gap: var(--rf-row-gap) var(--rf-gap) !important;
+  padding: 6px 0 22px;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-card {
+  color: var(--rf-text);
+  font-family: var(--rf-font);
+  text-align: left;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-card img {
+  border-radius: var(--rf-radius);
+  background: var(--rf-surface-2);
+  border: 1px solid var(--rf-border);
+  transition: border-color .18s ease, transform .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-card:hover img {
+  outline: none;
+  border-color: rgba(250, 18, 40, .55);
+  transform: translateY(-3px);
+}
+
+#root .premium-stream:not(.tv-mode) .zo-card b {
+  margin: 8px 0 2px;
+  color: var(--rf-text);
+  font-size: 13.5px;
+  font-weight: 650;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-card span {
+  color: var(--rf-muted-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-skel {
+  border-radius: var(--rf-radius);
+  background: linear-gradient(100deg, var(--rf-surface) 40%, var(--rf-surface-2) 50%, var(--rf-surface) 60%);
+  background-size: 200% 100%;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-msg {
+  color: var(--rf-muted);
+  font: 500 14px/1.5 var(--rf-font);
+}
+
+#root .premium-stream:not(.tv-mode) .zo-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  margin: 4px auto 24px;
+  padding: 0 26px;
+  background: rgba(255, 255, 255, .04);
+  color: var(--rf-text);
+  border: 1px solid var(--rf-border-strong);
+  border-radius: 10px;
+  font: 700 13px/1 var(--rf-font);
+  cursor: pointer;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-more:hover {
+  background: rgba(250, 18, 40, .12);
+  border-color: rgba(250, 18, 40, .55);
+  color: #fff;
+}
+
+/* ==========================================================================
+   11. Fallback chrome: legacy Ziezo header + dock restyled when the enhancer
+       is not present (without body.rf-mode). Hidden entirely in rf-mode.
+   ========================================================================== */
+
+#root .premium-stream:not(.tv-mode) .glass-header {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--rf-header-h);
+  padding: 0 max(var(--rf-gutter), calc((100% - var(--rf-container)) / 2));
+  gap: 18px;
+  background: rgba(8, 9, 13, .86);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 0;
+  border-bottom: 1px solid var(--rf-border);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--rf-text);
+}
+
+/* logo: keep the white ZIEZO mark readable, add the red accent on "STREAM" */
+#root .premium-stream:not(.tv-mode) .glass-header .glass-brand {
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #fff;
+}
+
+#root .premium-stream:not(.tv-mode) .glass-header .real-brand-type {
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: .005em;
+}
+
+#root .premium-stream:not(.tv-mode) .glass-header .real-brand-type > span {
+  color: var(--rf-red);
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+#root .premium-stream:not(.tv-mode) .glass-header .real-brand-mark img {
+  filter: drop-shadow(0 0 9px rgba(250, 18, 40, .35));
+}
+
+/* nav: bordered pill group, active = red pill + underline accent */
+#root .premium-stream:not(.tv-mode) .glass-header .glass-top-links {
+  margin-inline: auto;
+  gap: 4px;
+  padding: 5px;
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+#root .premium-stream:not(.tv-mode) .glass-header .glass-top-links > button {
+  position: relative;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--rf-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-shadow: none;
+  box-shadow: none;
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .glass-header .glass-top-links > button:hover {
+  color: var(--rf-text);
+  background: rgba(255, 255, 255, .06);
+}
+
+#root .premium-stream:not(.tv-mode) .glass-header .glass-top-links > button[aria-current="page"] {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(250, 18, 40, .26), rgba(250, 18, 40, .10));
+  border-color: rgba(250, 18, 40, .5);
+  box-shadow: 0 4px 14px rgba(250, 18, 40, .18);
+}
+
+#root .premium-stream:not(.tv-mode) .glass-header .glass-top-links > button[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rf-red-2);
+  transform: translateX(-50%);
+}
+
+/* actions: square dark tool buttons + red pill Entrar */
+#root .premium-stream:not(.tv-mode) .glass-header .glass-header-actions { gap: 8px; }
+
+#root .premium-stream:not(.tv-mode) .glass-header .glass-tool {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--rf-border);
+  color: var(--rf-muted);
+  box-shadow: none;
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .glass-header .glass-tool:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+  border-color: var(--rf-border-strong);
+}
+
+#root .premium-stream:not(.tv-mode) .glass-header .zo-pix-shortcut {
+  min-height: 40px;
+  padding: 0 12px;
+  gap: 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--rf-border);
+  color: var(--rf-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+#root .premium-stream:not(.tv-mode) .glass-header .zo-pix-shortcut > span:first-child {
+  color: var(--rf-red);
+}
+
+#root .premium-stream:not(.tv-mode) .glass-header .glass-header-divider {
+  background: var(--rf-border);
+}
+
+#root .premium-stream:not(.tv-mode) .glass-header .glass-login {
+  min-height: 40px;
+  padding: 0 16px;
+  gap: 6px;
+  border: 1px solid rgba(250, 18, 40, .55);
+  border-radius: var(--rf-radius-pill);
+  background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(250, 18, 40, .28);
+  transition: filter .18s ease, transform .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .glass-header .glass-login:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* desktop only: turn the legacy search button into a RedeFlix-like search box
+   (visual affordance; clicking still opens Ziezo's search view) */
+@media (min-width: 1100px) {
+  body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-header .glass-tool.glass-search {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: clamp(190px, 19vw, 260px);
+    padding: 0 12px;
+    color: var(--rf-muted-2);
+  }
+
+  body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-header .glass-tool.glass-search::after {
+    content: "Buscar filmes, séries, animes...";
+    overflow: hidden;
+    color: var(--rf-muted-2);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+}
+
+/* Ziezo search view input → RedeFlix search box */
+#root .premium-stream:not(.tv-mode) .search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 640px;
+  min-height: 48px;
+  padding: 4px 6px 4px 14px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .search-field:focus-within {
+  border-color: var(--rf-red);
+  background: rgba(255, 255, 255, .06);
+  box-shadow: 0 0 0 3px rgba(250, 18, 40, .16);
+}
+
+#root .premium-stream:not(.tv-mode) .search-field input,
+#root .premium-stream:not(.tv-mode) .search-field textarea {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #fff;
+  font-family: var(--rf-font);
+  font-size: 14px;
+}
+
+#root .premium-stream:not(.tv-mode) .search-field input::placeholder { color: var(--rf-muted-2); }
+
+#root .premium-stream:not(.tv-mode) .search-field button {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 0 14px;
+  background: var(--rf-red);
+  border: 0;
+  border-radius: var(--rf-radius-sm);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+/* legacy mobile dock → full-width dark tabbar with red active icon + top bar */
+@media (max-width: 650px) {
+  #root .premium-stream:not(.tv-mode) .glass-header {
+    height: calc(var(--rf-header-h-m) + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) var(--rf-gutter-m) 0;
+    gap: 8px;
+    background: rgba(8, 9, 13, .94);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--rf-border);
+  }
+
+  #root .premium-stream:not(.tv-mode) .glass-header .glass-tool,
+  #root .premium-stream:not(.tv-mode) .glass-header .glass-login {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0;
+    border-radius: 12px;
+  }
+
+  #root .premium-stream:not(.tv-mode) .glass-header .glass-login { border-radius: var(--rf-radius-pill); }
+
+  #root .premium-stream:not(.tv-mode) .glass-mobile-dock {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    min-height: 0;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    z-index: 50;
+    background: rgba(8, 9, 13, .94) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    backdrop-filter: blur(14px) !important;
+    border: 0 !important;
+    border-top: 1px solid var(--rf-border-strong) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 -12px 30px rgba(0, 0, 0, .55) !important;
+  }
+
+  #root .premium-stream:not(.tv-mode) .glass-mobile-dock > button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 52px;
+    padding: 6px 2px;
+    border-radius: 10px;
+    background: transparent !important;
+    color: #9aa3b2 !important;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    text-shadow: none !important;
+    transform: none !important;
+  }
+
+  #root .premium-stream:not(.tv-mode) .glass-mobile-dock > button > svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  #root .premium-stream:not(.tv-mode) .glass-mobile-dock > button[aria-current="page"] {
+    color: #fff !important;
+    background: transparent !important;
+  }
+
+  #root .premium-stream:not(.tv-mode) .glass-mobile-dock > button[aria-current="page"] > svg {
+    color: var(--rf-red);
+    filter: drop-shadow(0 0 10px rgba(250, 18, 40, .55));
+  }
+
+  #root .premium-stream:not(.tv-mode) .glass-mobile-dock > button[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 26px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: var(--rf-red);
+    transform: translateX(-50%);
+  }
+
+  #root .premium-stream:not(.tv-mode) .glass-dock-glow,
+  #root .premium-stream:not(.tv-mode) .glass-dock-backdrop {
+    display: none !important;
+  }
+}
+
+/* very small phones: keep the legacy header on a single row */
+@media (max-width: 360px) {
+  #root .premium-stream:not(.tv-mode) .glass-header {
+    height: calc(var(--rf-header-h-m) + env(safe-area-inset-top, 0px));
+    flex-direction: row;
+    padding: env(safe-area-inset-top, 0px) 12px 0;
+    gap: 8px;
+  }
+
+  #root .premium-stream:not(.tv-mode) .glass-header .glass-brand { flex: 0 1 auto; }
+  #root .premium-stream:not(.tv-mode) .glass-header .glass-top-links { display: none; }
+}
+
+/* ==========================================================================
+   12. Legacy home extras (only visible without body.rf-mode)
+   ========================================================================== */
+
+body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
+  margin-bottom: 20px;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius-lg);
+  overflow: hidden;
+}
+
+#root .premium-stream:not(.tv-mode) .hero-actions .primary {
+  background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(250, 18, 40, .28);
+}
+
+#root .premium-stream:not(.tv-mode) .hero-actions .secondary {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--rf-border-strong);
+  border-radius: 10px;
+  color: var(--rf-text);
+}
+
+#root .premium-stream:not(.tv-mode) .quality-tag {
+  padding: 2px 6px;
+  background: var(--rf-red);
+  border: 0;
+  border-radius: var(--rf-radius-xs);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+#root .premium-stream:not(.tv-mode) .age-tag {
+  padding: 2px 6px;
+  border: 1px solid var(--rf-border-strong);
+  border-radius: var(--rf-radius-xs);
+  color: var(--rf-text);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-pix {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius);
+}
+
+#root .premium-stream:not(.tv-mode) .zo-pix-heart { color: var(--rf-red); }
+
+#root .premium-stream:not(.tv-mode) .zo-pix-action {
+  background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  font-weight: 800;
+}
+
+#root .premium-stream:not(.tv-mode) .zo-memorial {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius);
+}
+
+#root .premium-stream:not(.tv-mode) .zo-memorial-like,
+#root .premium-stream:not(.tv-mode) .zo-memorial-number { color: var(--rf-red); }
+
+#root .premium-stream:not(.tv-mode) .install-strip {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+}
+
+#root .premium-stream:not(.tv-mode) .genre-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 4px 0 0;
+}
+
+#root .premium-stream:not(.tv-mode) .genre-tile {
+  min-height: 48px;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+  color: var(--rf-text);
+  font-family: var(--rf-font);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .genre-tile:hover {
+  background: var(--rf-surface-2);
+  border-color: rgba(250, 18, 40, .5);
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  #root .premium-stream:not(.tv-mode) .genre-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #root .premium-stream:not(.tv-mode) .genre-tile { min-height: 44px; font-size: 12.5px; }
+}
+
+/* ==========================================================================
+   13. Modals: shared shade/close + detail (non-player) modal
+   ========================================================================== */
+
+/* Runtime styles in player-auto-switch-v1.js force `body .modal-shade{display:
+   block!important;z-index:9999!important}` and `dialog,.modal{position:fixed!
+   important;inset:0!important;…}`. Re-declare the whole overlay model here so
+   the card stays a centred dialog (scrollable shade, auto margins). */
+#root .premium-stream:not(.tv-mode) .modal-shade {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 100000 !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  overflow-y: auto !important;
+  padding: 24px 16px !important;
+  background: rgba(3, 4, 8, .84) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+#root .premium-stream:not(.tv-mode) .modal > .modal-close {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  z-index: 9 !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  padding: 0 !important;
+  border: 1px solid var(--rf-border-strong) !important;
+  border-radius: 10px !important;
+  background: rgba(8, 9, 13, .74) !important;
+  color: #fff !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background .18s ease, border-color .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .modal > .modal-close:hover {
+  background: var(--rf-red) !important;
+  border-color: transparent !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal:not(.player-modal) {
+  position: relative !important;
+  inset: auto !important;
+  width: min(860px, 100%) !important;
+  max-width: 860px !important;
+  height: auto !important;
+  max-height: calc(100dvh - 40px) !important;
+  margin: auto !important;
+  border: 1px solid var(--rf-border-strong) !important;
+  border-radius: var(--rf-radius-lg) !important;
+  background: var(--rf-surface) !important;
+  color: var(--rf-text) !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .6) !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-hero {
+  flex: 0 0 auto;
+  height: min(340px, 42dvh);
+  border-radius: var(--rf-radius-lg) var(--rf-radius-lg) 0 0;
+}
+
+#root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-hero .detail-shade {
+  background: linear-gradient(180deg, rgba(8, 9, 13, .08) 0%, rgba(8, 9, 13, .55) 55%, var(--rf-surface) 100%);
+}
+
+#root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-heading {
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  padding: 0 26px;
+}
+
+#root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-heading h2 {
+  margin: 4px 0 8px;
+  color: #fff;
+  font-size: clamp(24px, 3.2vw, 38px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .5);
+}
+
+#root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-heading .eyebrow {
+  color: var(--rf-red);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+#root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-content {
+  padding: 18px 26px 26px;
+}
+
+#root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-actions {
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+#root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-actions .primary {
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(250, 18, 40, .28);
+}
+
+#root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-actions .secondary,
+#root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-actions .icon-button {
+  border: 1px solid var(--rf-border-strong);
+  border-radius: 10px;
+  background: var(--rf-surface-2);
+  color: var(--rf-text);
+}
+
+#root .premium-stream:not(.tv-mode) .modal .synopsis {
+  color: var(--rf-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#root .premium-stream:not(.tv-mode) .modal .title-facts dt {
+  color: var(--rf-muted-2);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+#root .premium-stream:not(.tv-mode) .modal .title-facts dd {
+  color: var(--rf-text);
+  font-size: 13.5px;
+}
+
+#root .premium-stream:not(.tv-mode) .modal .availability a { color: var(--rf-red); }
+
+#root .premium-stream:not(.tv-mode) .modal .more-heading {
+  margin: 22px 0 12px;
+  color: var(--rf-text);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+#root .premium-stream:not(.tv-mode) .modal .related-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal .related-grid img {
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius-sm);
+}
+
+#root .premium-stream:not(.tv-mode) .modal .series-episodes {
+  background: var(--rf-surface-2);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius);
+}
+
+#root .premium-stream:not(.tv-mode) .modal .episode-play {
+  background: var(--rf-red);
+  border-radius: 9px;
+  color: #fff;
+}
+
+/* !important: runtime `.series-episodes .episode-list>*{border:1px solid
+   rgba(212,175,55,.22)!important;border-radius:16px!important;padding:14px!
+   important;background:#121218!important}` (gold episode cards) */
+#root .premium-stream:not(.tv-mode) .modal .episode-list > * {
+  background: transparent !important;
+  border: 1px solid var(--rf-border) !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+}
+
+@media (max-width: 700px) {
+  #root .premium-stream:not(.tv-mode) .modal-shade { padding: 10px !important; }
+
+  #root .premium-stream:not(.tv-mode) .modal:not(.player-modal) {
+    max-height: calc(100dvh - 20px) !important;
+    border-radius: 14px !important;
+  }
+
+  #root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-hero { height: 250px; border-radius: 14px 14px 0 0; }
+  #root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-heading { bottom: 14px; padding: 0 16px; }
+  #root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-heading h2 { font-size: 24px; }
+  #root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-content { padding: 14px 16px 20px; }
+  #root .premium-stream:not(.tv-mode) .modal .related-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+}
+
+/* ==========================================================================
+   14. Player modal: RedeFlix iframe shell
+       max-width 1100px · 16:9 screen · dark card · 16px radius · clean heading
+       Overrides the !important rules in the inline <style id="zo-janela"> and
+       player-colors-v1.css (higher specificity + later cascade).
+   ========================================================================== */
+
+#root .premium-stream:not(.tv-mode) .modal-shade.player-modal-shade {
+  padding: 20px 16px !important;
+  background: rgba(2, 3, 6, .88) !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal {
+  position: relative !important;
+  inset: auto !important;
+  width: min(1100px, calc(100vw - 32px)) !important;
+  max-width: 1100px !important;
+  max-height: calc(100dvh - 32px) !important;
+  height: auto !important;
+  margin: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  border: 1px solid var(--rf-border-strong) !important;
+  border-radius: var(--rf-radius-lg) !important;
+  background: var(--rf-surface) !important;
+  color: var(--rf-text) !important;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .65) !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-cinema {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  border: 0 !important;
+  border-radius: var(--rf-radius-lg) !important;
+  background: var(--rf-surface) !important;
+  color: var(--rf-text) !important;
+}
+
+/* heading row: red kicker + title + tool buttons */
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-heading {
+  order: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px 16px !important;
+  padding: 16px 64px 14px 20px !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--rf-border) !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-heading > div:first-child {
+  min-width: 0;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-heading .eyebrow {
+  margin: 0 0 4px !important;
+  color: var(--rf-red) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .12em !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-heading h2 {
+  margin: 0 !important;
+  color: var(--rf-text) !important;
+  font-size: clamp(17px, 1.9vw, 21px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.015em !important;
+  line-height: 1.25 !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-episode-label {
+  margin: 4px 0 0 !important;
+  color: var(--rf-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-tools {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  padding: 0 !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-tools .icon-button {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  border: 1px solid var(--rf-border) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, .05) !important;
+  color: var(--rf-text) !important;
+  box-shadow: none !important;
+  transition: background .18s ease, border-color .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-tools .icon-button:hover {
+  background: rgba(250, 18, 40, .16) !important;
+  border-color: rgba(250, 18, 40, .5) !important;
+  color: #fff !important;
+}
+
+/* 16:9 screen */
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-screen {
+  order: 2 !important;
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--rf-border) !important;
+  border-bottom: 1px solid var(--rf-border) !important;
+  border-radius: 0 !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-screen iframe,
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-screen iframe.embed-video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  background: #000 !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-loading {
+  background: #05060a !important;
+  color: var(--rf-muted) !important;
+  font-size: 12.5px !important;
+}
+
+/* obsolete provider UI — safety net only (redeflix-player-v1.js also removes it) */
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-controls,
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-notes,
+#root .premium-stream:not(.tv-mode) .modal.player-modal .player-protection,
+#root .premium-stream:not(.tv-mode) .modal.player-modal .mobile-player-help,
+#root .premium-stream:not(.tv-mode) .modal.player-modal .image-state,
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access > label,
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access > select,
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access > p,
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access > small,
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access > button.secondary,
+#root .premium-stream:not(.tv-mode) .modal.player-modal select[aria-label="Escolher player"] {
+  display: none !important;
+}
+
+/* bottom bar stays only if it still carries something useful (e.g. a kept link) */
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access {
+  order: 3 !important;
+  padding: 12px 20px 14px !important;
+  background: var(--rf-surface) !important;
+  border: 0 !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access:not(:has(> a, > .rf-player-link, > .rf-btn, > [data-rf-keep])) {
+  display: none !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access a,
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access .rf-player-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--rf-border-strong);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .04);
+  color: var(--rf-text);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-feedback {
+  margin: 12px 20px;
+  padding: 12px 14px;
+  background: rgba(250, 18, 40, .08);
+  border: 1px solid rgba(250, 18, 40, .35);
+  border-radius: 10px;
+  color: var(--rf-text);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* trailer / "cinema aberto" shell (non iframe player) */
+#root .premium-stream:not(.tv-mode) .modal .player-shell {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius-lg);
+  overflow: hidden;
+}
+
+#root .premium-stream:not(.tv-mode) .modal .player-title {
+  padding: 18px 60px 14px 20px;
+}
+
+#root .premium-stream:not(.tv-mode) .modal .player-title h2 {
+  margin: 4px 0 0;
+  color: var(--rf-text);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 800;
+  letter-spacing: -.015em;
+}
+
+#root .premium-stream:not(.tv-mode) .modal .player-title .eyebrow {
+  color: var(--rf-red);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+#root .premium-stream:not(.tv-mode) .modal .player-note {
+  margin: 0;
+  padding: 10px 20px 14px;
+  color: var(--rf-muted);
+  font-size: 12px;
+}
+
+#root .premium-stream:not(.tv-mode) .modal .player-error {
+  margin: 0;
+  padding: 12px 20px 14px;
+  color: var(--rf-red-2);
+  font-size: 12.5px;
+}
+
+@media (max-width: 700px) {
+  #root .premium-stream:not(.tv-mode) .modal-shade.player-modal-shade { padding: 8px !important; }
+
+  #root .premium-stream:not(.tv-mode) .modal.player-modal {
+    width: calc(100vw - 16px) !important;
+    max-height: calc(100dvh - 16px) !important;
+    border-radius: 14px !important;
+  }
+
+  #root .premium-stream:not(.tv-mode) .modal.player-modal .embed-cinema { border-radius: 14px !important; }
+
+  #root .premium-stream:not(.tv-mode) .modal.player-modal .embed-heading {
+    padding: 12px 54px 10px 14px !important;
+    gap: 8px 10px !important;
+  }
+
+  #root .premium-stream:not(.tv-mode) .modal.player-modal .embed-tools { gap: 6px !important; }
+  #root .premium-stream:not(.tv-mode) .modal.player-modal .embed-tools .icon-button { width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important; border-radius: 9px !important; }
+  #root .premium-stream:not(.tv-mode) .modal.player-modal .modal-close,
+  #root .premium-stream:not(.tv-mode) .modal.player-modal > .modal-close { top: 8px !important; right: 8px !important; width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important; }
+  #root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access { padding: 10px 14px 12px !important; }
+}
+
+/* ==========================================================================
+   15. Footer: minimal single-band footer
+   ========================================================================== */
+
+#root .premium-stream:not(.tv-mode) .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px 22px;
+  margin: 24px 0 0 !important;
+  padding: 34px max(var(--rf-gutter), calc((100% - var(--rf-container)) / 2)) 36px !important;
+  background: var(--rf-bg-soft) !important;
+  border-top: 1px solid var(--rf-border) !important;
+  color: var(--rf-muted) !important;
+  font-family: var(--rf-font);
+}
+
+#root .premium-stream:not(.tv-mode) .site-footer .real-brand-type { color: #fff; }
+#root .premium-stream:not(.tv-mode) .site-footer .real-brand-type > span { color: var(--rf-red); }
+
+#root .premium-stream:not(.tv-mode) .site-footer p {
+  margin: 0;
+  color: var(--rf-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+#root .premium-stream:not(.tv-mode) .site-footer small {
+  color: var(--rf-muted-2);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+#root .premium-stream:not(.tv-mode) .site-footer button,
+#root .premium-stream:not(.tv-mode) .site-footer a {
+  padding: 6px 2px;
+  background: transparent;
+  border: 0;
+  color: var(--rf-muted);
+  font-family: var(--rf-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .site-footer button:hover,
+#root .premium-stream:not(.tv-mode) .site-footer a:hover { color: #fff; }
+
+#root .premium-stream:not(.tv-mode) .site-footer .zo-community-footer {
+  color: var(--rf-red) !important;
+  font-weight: 700;
+}
+
+#root .premium-stream:not(.tv-mode) .site-footer > div { gap: 8px 18px; }
+
+@media (max-width: 650px) {
+  #root .premium-stream:not(.tv-mode) .site-footer {
+    align-items: flex-start;
+    gap: 10px 16px;
+    margin-top: 18px !important;
+    padding: 24px var(--rf-gutter-m) 26px !important;
+    font-size: 12px;
+  }
+
+  #root .premium-stream:not(.tv-mode) .site-footer > div { gap: 6px 14px; }
+
+  body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .site-footer {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* ==========================================================================
+   16. Generic .rf-* helpers (safe to use from any enhancer / future code)
+   ========================================================================== */
+
+.rf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: var(--rf-radius-pill);
+  border: 1px solid var(--rf-border);
+  background: rgba(255, 255, 255, .04);
+  color: var(--rf-muted);
+  font-family: var(--rf-font);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rf-chip.is-active {
+  background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
+  border-color: rgba(250, 18, 40, .55);
+  color: #fff;
+}
+
+.rf-empty {
+  max-width: 560px;
+  margin: 28px auto;
+  padding: 30px 22px;
+  text-align: center;
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: 14px;
+  color: var(--rf-muted);
+  font-family: var(--rf-font);
+  font-size: 13.5px;
+}
+
+.rf-player-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--rf-radius-lg);
+  background: #000;
+  overflow: hidden;
+}
+
+.rf-player-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.rf-section-more,
+.rf-section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rf-red);
+  font-family: var(--rf-font);
+  font-size: 13px;
+  font-weight: 700;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+/* RedeFlix mobile tabbar (only if a .rf-tabbar is injected; Ziezo uses the
+   legacy dock restyled above) */
+.rf-tabbar { display: none; }
+
+@media (max-width: 980px) {
+  .rf-tabbar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--rf-border-strong);
+    background: rgba(8, 9, 13, .93);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 -12px 30px rgba(0, 0, 0, .55);
+    font-family: var(--rf-font);
+  }
+
+  .rf-tabbar a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 52px;
+    padding: 4px 2px;
+    border-radius: 12px;
+    color: #9aa3b2;
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .rf-tabbar a.is-active { color: #fff; }
+  .rf-tabbar a.is-active i { color: var(--rf-red); }
+  .rf-tabbar a.is-active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 26px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: var(--rf-red);
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   17. Motion / scrollbars
+   ========================================================================== */
+
+@media (hover: hover) {
+  #root .premium-stream:not(.tv-mode) .title-card,
+  #root .premium-stream:not(.tv-mode) .rf-badge,
+  #root .premium-stream:not(.tv-mode) .genre-tile {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .premium-stream:not(.tv-mode) .title-card .cover-wrap,
+  #root .premium-stream:not(.tv-mode) .title-card .cover-button img,
+  #root .premium-stream:not(.tv-mode) .title-card .save-button,
+  #root .premium-stream:not(.tv-mode) .rf-more-arrow,
+  #root .premium-stream:not(.tv-mode) .zo-card img,
+  #rf-topbar .rf-btn,
+  #rf-topbar .rf-nav-link,
+  #rf-subbar .rf-tab {
+    transition: none !important;
+  }
+
+  #root .premium-stream:not(.tv-mode) .title-card:hover .cover-wrap,
+  #root .premium-stream:not(.tv-mode) .title-card:hover .cover-button img,
+  #root .premium-stream:not(.tv-mode) .title-card:hover .save-button,
+  #root .premium-stream:not(.tv-mode) .zo-card:hover img,
+  #rf-topbar .rf-btn-primary:hover {
+    transform: none !important;
+  }
+}
+
+#rf-dashboard .rf-stats,
+#rf-topbar .rf-nav,
+#rf-subbar .rf-tabs {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .18) transparent;
+}

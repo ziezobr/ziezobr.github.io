@@ -1,5 +1,5 @@
-import e from "./index-watchplay-default-v1.js";
-import { TMDBBrowse as t } from "./index-watchplay-default-v1.js";
+import e from "./index-redeflix-v1.js";
+import { TMDBBrowse as t } from "./index-redeflix-v1.js";
 // .local/provider-catalog-entry.js
 var n = (e) => e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), r = {
 	all: "Todo o catálogo",
