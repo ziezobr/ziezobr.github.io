@@ -1,5 +1,5 @@
 /*!
- * ZIEZO Stream · extras v1 (ziezo-extras-redeflix-v1.js)
+ * ZIEZO Stream · extras v2 (ziezo-extras-redeflix-v2.js)
  * Substituto enxuto do player-auto-switch-v1.js, sem nada de provedor de vídeo.
  * Mantém: presença + Admin (botão/painel), selo DUBLADO na janela do player,
  * limpeza da janela do player, homenagem Atreus e Fiona, correções de busca e
@@ -37,7 +37,7 @@ async function load(){
       ${card('Curtidas memorial',d.likes,'')}
     </div>
     <h3 style="color:#f5efe0;margin:22px 0 8px">Cadastros por dia (14 dias)</h3>
-    <div style="display:flex;align-items:flex-end;gap:6px;height:90px">${d.porDia.map(x=>`<div title="${x.d}: ${x.n}" style="flex:1;background:linear-gradient(#fa1228,#a30a1a);border-radius:6px 6px 0 0;height:${Math.max(4,x.n/max*100)}%"></div>`).join('')||'<span style="color:#8f8a7d">Sem cadastros no período</span>'}</div>
+    <div style="display:flex;align-items:flex-end;gap:6px;height:90px">${d.porDia.map(x=>`<div title="${x.d}: ${x.n}" style="flex:1;background:linear-gradient(#dabe83,#9c8150);border-radius:6px 6px 0 0;height:${Math.max(4,x.n/max*100)}%"></div>`).join('')||'<span style="color:#8f8a7d">Sem cadastros no período</span>'}</div>
     <h3 style="color:#f5efe0;margin:22px 0 8px">Online agora</h3>
     <div style="color:#d8d2c2;font-size:14px;line-height:1.7">${fmt(d.online.length)} pessoa(s) nos últimos 5 min</div>
     <h3 style="color:#f5efe0;margin:22px 0 8px">Cadastros recentes</h3>
@@ -51,7 +51,7 @@ function open(){
   panel.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(5,5,8,.82);backdrop-filter:blur(8px);overflow:auto;padding:24px 16px';
   panel.innerHTML=`<div style="max-width:980px;margin:0 auto;background:#101014;border:1px solid #ffffff22;border-radius:22px;padding:22px">
     <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="color:#f5efe0;margin:0">Admin · ZIEZO Stream</h2>
-    <button data-close style="background:#fa1228;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer">Fechar</button></div>
+    <button data-close style="background:#dabe83;color:#17130b;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer">Fechar</button></div>
     <div data-body style="margin-top:18px;color:#d8d2c2">Carregando…</div></div>`;
   panel.querySelector('[data-close]').onclick=open;
   document.body.appendChild(panel);load();timer=setInterval(load,10000);
@@ -66,7 +66,7 @@ function ensureAdminButton(){
   if(!ok){ if(b) b.style.display='none'; return; }
   if(!b){
     b=document.createElement('button');b.textContent='Admin';b.dataset.zoAdmin='1';
-    b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9998;background:rgba(17,20,27,.92);color:#f7f7f8;border:1px solid rgba(250,18,40,.55);border-radius:999px;padding:10px 18px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(8px)';
+    b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9998;background:rgba(17,20,27,.92);color:#f7f7f8;border:1px solid rgba(218,190,131,.55);border-radius:999px;padding:10px 18px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(8px)';
     b.onclick=()=>window.dispatchEvent(new Event('zo-admin-open'));
     document.body.appendChild(b);
   }
@@ -90,7 +90,7 @@ const st=document.createElement('style');
 st.textContent='.player-modal .embed-tools .rotate-player span{display:none!important}';
 (document.head||document.documentElement).appendChild(st);
 const KEEP=/voltar ao catálogo|trocar episódio/i;
-const clean=()=>{document.querySelectorAll('.player-modal .embed-access .secondary').forEach(b=>{if(!KEEP.test(b.textContent))b.style.setProperty('display','none','important');});const n=document.querySelector('.player-modal .embed-notes');if(n)n.style.setProperty('display','none','important');const acc=document.querySelector('.player-modal .embed-access');if(acc){const vis=[...acc.children].some(c=>getComputedStyle(c).display!=='none');if(vis)acc.style.removeProperty('display');else acc.style.setProperty('display','none','important');}};
+const clean=()=>{document.querySelectorAll('.player-modal .embed-access .secondary').forEach(b=>{if(KEEP.test(b.textContent)){if(b.getAttribute('data-rf-keep')!=='1')b.setAttribute('data-rf-keep','1');b.style.removeProperty('display');}else if(b.getAttribute('data-rf-keep')!=='1'){b.style.setProperty('display','none','important');}});const n=document.querySelector('.player-modal .embed-notes');if(n)n.style.setProperty('display','none','important');const acc=document.querySelector('.player-modal .embed-access');if(acc){const vis=[...acc.children].some(c=>c.hasAttribute('data-rf-keep')||getComputedStyle(c).display!=='none');if(vis)acc.style.removeProperty('display');else acc.style.setProperty('display','none','important');}};
 new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});clean();
 })();
 
@@ -278,7 +278,7 @@ fix();
 'use strict';
 const style = 'body.rf-mode #root .premium-stream:not(.tv-mode) aside.zo-memorial{display:flex!important;margin:14px auto 22px!important;padding:0 12px!important;max-width:var(--rf-container,1180px);min-height:70px;border:1px solid var(--rf-border,rgba(255,255,255,.08))!important;border-radius:14px!important;background:var(--rf-surface,#11141b)!important}'
  + 'body.rf-mode #root .premium-stream:not(.tv-mode) aside.zo-memorial::before,body.rf-mode #root .premium-stream:not(.tv-mode) aside.zo-memorial::after{display:none!important}'
- + 'body.rf-mode #root .premium-stream:not(.tv-mode) aside.zo-memorial .zo-memorial-like{color:var(--rf-red,#fa1228)!important}'
+ + 'body.rf-mode #root .premium-stream:not(.tv-mode) aside.zo-memorial .zo-memorial-like{color:var(--rf-red,#dabe83)!important}'
  + 'body.rf-mode #root .premium-stream:not(.tv-mode) aside.zo-memorial .zo-memorial-button{color:var(--rf-text,#f5f5f7)!important}';
 const st = document.createElement('style');
 st.textContent = style;
