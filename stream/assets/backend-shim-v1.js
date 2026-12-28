@@ -14,8 +14,6 @@ setInterval(()=>{
   }});
 },600);
 
-setInterval(()=>document.querySelectorAll('.zo-fs').forEach(b=>b.remove()),300);
-
 setInterval(()=>{document.querySelectorAll('section').forEach(sec=>{
  const h=sec.querySelector('h1,h2'); if(h&&h.textContent.trim()==='Harry Potter'){
   sec.querySelectorAll('span,div').forEach(el=>{if(el.children.length===0){
@@ -72,25 +70,17 @@ window.fetch=async(...a)=>{const r=await f(...a);
    }}}catch{}
  return r};})();
 
-/* Tela cheia celular */
-setInterval(()=>{document.querySelectorAll('iframe').forEach(f=>{
- f.setAttribute('allowfullscreen','');f.setAttribute('webkitallowfullscreen','');
- f.setAttribute('allow','fullscreen; autoplay; encrypted-media; picture-in-picture');});
- if(document.querySelector('.zo-fs'))return;
- const frame=document.querySelector('iframe.embed-video,iframe');
- if(!frame)return;
- const b=document.createElement('button');b.className='zo-fs';b.textContent='⛶ Tela cheia';
- b.style.cssText='position:fixed;right:14px;bottom:24px;z-index:10001;background:#d4af37;color:#111;border:0;border-radius:999px;padding:14px 20px;font-weight:800;min-height:52px;font-size:16px';
- b.onclick=async()=>{const el=frame.closest('.player-modal,.embed-cinema')||frame;
-  try{if(el.requestFullscreen)await el.requestFullscreen();
-  else if(frame.webkitEnterFullscreen)frame.webkitEnterFullscreen();
-  else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();}catch{}
-  try{await screen.orientation.lock('landscape')}catch{}};
- document.body.appendChild(b);
- setTimeout(()=>{if(!document.querySelector('iframe'))b.remove()},4000);
-},700);
+/* Tela cheia: garante allow/allowfullscreen nos iframes do player RedeFlix.
+   Sem botão flutuante: o app já tem "Tela cheia do player" e "Horizontal" (.rotate-player). */
+(()=>{const ALLOW='autoplay; encrypted-media; fullscreen; picture-in-picture';
+ const ensure=()=>{document.querySelectorAll('iframe.embed-video,iframe[src*="redeflixapi.autos"]').forEach(f=>{
+  if(!f.hasAttribute('allowfullscreen'))f.setAttribute('allowfullscreen','');
+  if(!f.hasAttribute('webkitallowfullscreen'))f.setAttribute('webkitallowfullscreen','');
+  if(!/\bfullscreen\b/.test(f.getAttribute('allow')||''))f.setAttribute('allow',ALLOW);});};
+ setInterval(ensure,700);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensure);else ensure();})();
 
-/* Player abre como antigamente: padrão do bundle, sem forçar provedor */
+/* Player: somente RedeFlix (iframe.embed-video em .embed-screen/.embed-cinema) */
 
 /* PayPal painel */
 setInterval(()=>{if(document.querySelector('.zo-paypal2'))return;

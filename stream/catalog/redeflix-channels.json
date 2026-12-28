@@ -1,0 +1,2745 @@
+{
+  "updatedAt": "2026-12-28T00:18:13.200Z",
+  "source": "live-tv-watchplay-default-v1.js + redeflixapi.autos/list-channels-ids.json",
+  "total": 342,
+  "matched": 155,
+  "unmatched": 187,
+  "items": [
+    {
+      "id": "24h_chaves",
+      "name": "24H Chaves",
+      "category": "24 horas",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/24h_chaves",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h_friends",
+      "name": "24H Friends",
+      "category": "24 horas",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/24h_friends",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h_simpsons",
+      "name": "24H Os Simpsons",
+      "category": "24 horas",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/24h_simpsons",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h_odeiachris",
+      "name": "24H Todo Mundo Odeia o Cris",
+      "category": "24 horas",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/24h_odeiachris",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "bandrj",
+      "name": "Band RJ",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/bandrj",
+      "slug": "band-rj",
+      "match": "id"
+    },
+    {
+      "id": "bandsp",
+      "name": "Band SP",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/bandsp",
+      "slug": "band-sp",
+      "match": "id"
+    },
+    {
+      "id": "cultura",
+      "name": "Cultura",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/cultura",
+      "slug": "tv-cultura",
+      "match": "name"
+    },
+    {
+      "id": "globoam",
+      "name": "Globo AM",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/globoam",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "globoce",
+      "name": "Globo CE",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/globoce",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "globodf",
+      "name": "Globo DF",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/globodf",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "globoes",
+      "name": "Globo ES",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/globoes",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "globogo",
+      "name": "Globo GO",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/globogo",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "globomg",
+      "name": "Globo MG",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/globomg",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "globopb",
+      "name": "Globo PB",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/globopb",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "globope",
+      "name": "Globo PE",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/globope",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "globorj",
+      "name": "Globo RJ",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/globorj",
+      "slug": "globo-rj",
+      "match": "id"
+    },
+    {
+      "id": "globors",
+      "name": "Globo RS",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/globors",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "globosp",
+      "name": "Globo SP",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/globosp",
+      "slug": "globo-sp",
+      "match": "id"
+    },
+    {
+      "id": "recordgo",
+      "name": "Record GO",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/recordgo",
+      "slug": "recordtv-goias",
+      "match": "fuzzy"
+    },
+    {
+      "id": "recordmg",
+      "name": "Record MG",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/recordmg",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "recordrj",
+      "name": "Record RJ",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/recordrj",
+      "slug": "record-rj",
+      "match": "id"
+    },
+    {
+      "id": "recordsp",
+      "name": "Record SP",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/recordsp",
+      "slug": "record-sp",
+      "match": "id"
+    },
+    {
+      "id": "sbtrj",
+      "name": "SBT RJ",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/sbtrj",
+      "slug": "sbt-rj",
+      "match": "id"
+    },
+    {
+      "id": "sbtsp",
+      "name": "SBT SP",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/sbtsp",
+      "slug": "sbt-sp",
+      "match": "id"
+    },
+    {
+      "id": "bandsports",
+      "name": "Band Sports",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/bandsports",
+      "slug": "band-sports",
+      "match": "id"
+    },
+    {
+      "id": "caze1",
+      "name": "CazeTV 1",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/caze1",
+      "slug": "caze-tv",
+      "match": "fuzzy"
+    },
+    {
+      "id": "caze2",
+      "name": "CazeTV 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/caze2",
+      "slug": "caze-tv-2",
+      "match": "name"
+    },
+    {
+      "id": "caze3",
+      "name": "CazeTV 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/caze3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "combate",
+      "name": "Combate",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/combate",
+      "slug": "combate",
+      "match": "exact-slug"
+    },
+    {
+      "id": "espn",
+      "name": "Espn",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/espn",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "espn2",
+      "name": "Espn 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/espn2",
+      "slug": "espn-2",
+      "match": "id"
+    },
+    {
+      "id": "espn3",
+      "name": "Espn 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/espn3",
+      "slug": "espn-3",
+      "match": "id"
+    },
+    {
+      "id": "espn4",
+      "name": "Espn 4",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/espn4",
+      "slug": "espn-4",
+      "match": "id"
+    },
+    {
+      "id": "espn5",
+      "name": "Espn 5",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/espn5",
+      "slug": "espn-5",
+      "match": "id"
+    },
+    {
+      "id": "espn6",
+      "name": "Espn 6",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/espn6",
+      "slug": "espn-6",
+      "match": "id"
+    },
+    {
+      "id": "off",
+      "name": "OFF",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/off",
+      "slug": "canal-off-2",
+      "match": "name"
+    },
+    {
+      "id": "premiere",
+      "name": "Premiere 1",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/premiere",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "premiere2",
+      "name": "Premiere 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/premiere2",
+      "slug": "premiere-2",
+      "match": "id"
+    },
+    {
+      "id": "premiere3",
+      "name": "Premiere 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/premiere3",
+      "slug": "premiere-3",
+      "match": "id"
+    },
+    {
+      "id": "premiere4",
+      "name": "Premiere 4",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/premiere4",
+      "slug": "premiere-4",
+      "match": "id"
+    },
+    {
+      "id": "premiere5",
+      "name": "Premiere 5",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/premiere5",
+      "slug": "premiere-5",
+      "match": "id"
+    },
+    {
+      "id": "premiere6",
+      "name": "Premiere 6",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/premiere6",
+      "slug": "premiere-6",
+      "match": "id"
+    },
+    {
+      "id": "premiere7",
+      "name": "Premiere 7",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/premiere7",
+      "slug": "premiere-7",
+      "match": "id"
+    },
+    {
+      "id": "premiere8",
+      "name": "Premiere 8",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/premiere8",
+      "slug": "premiere-8",
+      "match": "id"
+    },
+    {
+      "id": "pt_abola",
+      "name": "PT - A Bola",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/pt_abola",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "pt_benficatv",
+      "name": "PT - Benfica TV",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/pt_benficatv",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "pt_canal11",
+      "name": "PT - Canal 11",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/pt_canal11",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "pt_eleven1",
+      "name": "PT - Eleven 1",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/pt_eleven1",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "pt_eleven2",
+      "name": "PT - Eleven 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/pt_eleven2",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "pt_eleven3",
+      "name": "PT - Eleven 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/pt_eleven3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "pt_sportv1",
+      "name": "PT - Sporttv 1",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/pt_sportv1",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "pt_sportv2",
+      "name": "PT - Sporttv 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/pt_sportv2",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "pt_sportv3",
+      "name": "PT - Sporttv 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/pt_sportv3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "pt_sportv4",
+      "name": "PT - Sporttv 4",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/pt_sportv4",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "pt_sportv5",
+      "name": "PT - Sporttv 5",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/pt_sportv5",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "pt_sportv6",
+      "name": "PT - Sporttv 6",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/pt_sportv6",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "pt_sportv7",
+      "name": "PT - Sporttv 7",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/pt_sportv7",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "sportv",
+      "name": "Sportv",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/sportv",
+      "slug": "sportv",
+      "match": "exact-slug"
+    },
+    {
+      "id": "sportv2",
+      "name": "Sportv 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/sportv2",
+      "slug": "sportv-2",
+      "match": "id"
+    },
+    {
+      "id": "sportv3",
+      "name": "Sportv 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/sportv3",
+      "slug": "sportv-3",
+      "match": "id"
+    },
+    {
+      "id": "sportv4",
+      "name": "Sportv 4",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/sportv4",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "sportynet",
+      "name": "SportyNet",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/sportynet",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "sportynetplus1",
+      "name": "SportyNet+ 1",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/sportynetplus1",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "sportynetplus2",
+      "name": "SportyNet+ 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/sportynetplus2",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "sportynetplus3",
+      "name": "SportyNet+ 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/sportynetplus3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "ufcfightpass",
+      "name": "UFC Fight Pass",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/ufcfightpass",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "xsports",
+      "name": "XSports",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/xsports",
+      "slug": "xsports",
+      "match": "exact-slug"
+    },
+    {
+      "id": "adultswim",
+      "name": "Adult Swim",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/adultswim",
+      "slug": "adult-swin",
+      "match": "fuzzy"
+    },
+    {
+      "id": "ae",
+      "name": "AE",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/ae",
+      "slug": "aee",
+      "match": "fuzzy"
+    },
+    {
+      "id": "amc",
+      "name": "AMC",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/amc",
+      "slug": "amc",
+      "match": "exact-slug"
+    },
+    {
+      "id": "axn",
+      "name": "AXN",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/axn",
+      "slug": "axn",
+      "match": "exact-slug"
+    },
+    {
+      "id": "cinemax",
+      "name": "Cinemax",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/cinemax",
+      "slug": "cinemax",
+      "match": "exact-slug"
+    },
+    {
+      "id": "hbo",
+      "name": "HBO",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/hbo",
+      "slug": "hbo",
+      "match": "exact-slug"
+    },
+    {
+      "id": "hbo2",
+      "name": "HBO 2",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/hbo2",
+      "slug": "hbo-2",
+      "match": "id"
+    },
+    {
+      "id": "hbofamily",
+      "name": "HBO Family",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/hbofamily",
+      "slug": "hbo-family",
+      "match": "id"
+    },
+    {
+      "id": "hbomundi",
+      "name": "HBO Mundi",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/hbomundi",
+      "slug": "hbo-mundi",
+      "match": "id"
+    },
+    {
+      "id": "hboplus",
+      "name": "HBO Plus",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/hboplus",
+      "slug": "hbo-100062",
+      "match": "name"
+    },
+    {
+      "id": "hbopop",
+      "name": "HBO POP",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/hbopop",
+      "slug": "hbo-pop",
+      "match": "id"
+    },
+    {
+      "id": "hboxtreme",
+      "name": "HBO Xtreme",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/hboxtreme",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "megapix",
+      "name": "Megapix",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/megapix",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "sonychannel",
+      "name": "Sony Channel",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/sonychannel",
+      "slug": "canal-sony",
+      "match": "fuzzy"
+    },
+    {
+      "id": "space",
+      "name": "Space",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/space",
+      "slug": "space",
+      "match": "exact-slug"
+    },
+    {
+      "id": "starchannel",
+      "name": "Star Channel",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/starchannel",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "studiouniversal",
+      "name": "Studio Universal",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/studiouniversal",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "tcm",
+      "name": "TCM",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/tcm",
+      "slug": "tcm",
+      "match": "exact-slug"
+    },
+    {
+      "id": "telecineaction",
+      "name": "Telecine Action",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/telecineaction",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "telecinecult",
+      "name": "Telecine Cult",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/telecinecult",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "telecinefun",
+      "name": "Telecine Fun",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/telecinefun",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "telecinepipoca",
+      "name": "Telecine Pipoca",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/telecinepipoca",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "telecinepremium",
+      "name": "Telecine Premium",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/telecinepremium",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "telecinetouch",
+      "name": "Telecine Touch",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/telecinetouch",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "tnt",
+      "name": "TNT",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/tnt",
+      "slug": "tnt",
+      "match": "exact-slug"
+    },
+    {
+      "id": "tntnovelas",
+      "name": "TNT Novelas",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/tntnovelas",
+      "slug": "tnt-novelas",
+      "match": "id"
+    },
+    {
+      "id": "tntseries",
+      "name": "TNT Series",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/tntseries",
+      "slug": "tnt-series",
+      "match": "id"
+    },
+    {
+      "id": "universaltv",
+      "name": "Universal",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/universaltv",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "warnerchannel",
+      "name": "Warnerchannel",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/warnerchannel",
+      "slug": "warner-tv",
+      "match": "fuzzy"
+    },
+    {
+      "id": "24h_dragonball",
+      "name": "24H Dragon Ball Z",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/24h_dragonball",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h_naruto",
+      "name": "24H Naruto Clássico",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/24h_naruto",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h_picapau",
+      "name": "24H Pica Pau",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/24h_picapau",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "cartoonnetwork",
+      "name": "Cartoon Network",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/cartoonnetwork",
+      "slug": "cartoon-network",
+      "match": "id"
+    },
+    {
+      "id": "cartoonito",
+      "name": "Cartoonito",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/cartoonito",
+      "slug": "cartoonito",
+      "match": "exact-slug"
+    },
+    {
+      "id": "discoverykids",
+      "name": "Discovery Kids",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/discoverykids",
+      "slug": "discovery-kids",
+      "match": "id"
+    },
+    {
+      "id": "gloob",
+      "name": "Gloob",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/gloob",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "bandnews",
+      "name": "Band News",
+      "category": "Notícias",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/bandnews",
+      "slug": "band-news",
+      "match": "id"
+    },
+    {
+      "id": "cnnbrasil",
+      "name": "CNN Brasil",
+      "category": "Notícias",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/cnnbrasil",
+      "slug": "cnn-brasil",
+      "match": "id"
+    },
+    {
+      "id": "globonews",
+      "name": "Globo News",
+      "category": "Notícias",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/globonews",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "aparecida",
+      "name": "Aparecida",
+      "category": "Religiosos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/aparecida",
+      "slug": "tv-aparecida",
+      "match": "name"
+    },
+    {
+      "id": "cancaonova",
+      "name": "Canção Nova",
+      "category": "Religiosos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/cancaonova",
+      "slug": "cancao-nova",
+      "match": "id"
+    },
+    {
+      "id": "redevida",
+      "name": "Rede Vida",
+      "category": "Religiosos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/redevida",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "tvpaieterno",
+      "name": "TV Pai Eterno",
+      "category": "Religiosos",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/tvpaieterno",
+      "slug": "tv-pai-eterno",
+      "match": "id"
+    },
+    {
+      "id": "disneyplus1",
+      "name": "Disney Plus 1",
+      "category": "Streaming",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/disneyplus1",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "disneyplus2",
+      "name": "Disney Plus 2",
+      "category": "Streaming",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/disneyplus2",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "disneyplus3",
+      "name": "Disney Plus 3",
+      "category": "Streaming",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/disneyplus3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "max1",
+      "name": "Max - 1",
+      "category": "Streaming",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/max1",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "max2",
+      "name": "Max - 2",
+      "category": "Streaming",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/max2",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "max3",
+      "name": "Max - 3",
+      "category": "Streaming",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/max3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "paramountplus",
+      "name": "Paramount Plus",
+      "category": "Streaming",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/paramountplus",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "paramountplus2",
+      "name": "Paramount Plus 2",
+      "category": "Streaming",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/paramountplus2",
+      "slug": "paramount-plus-2",
+      "match": "id"
+    },
+    {
+      "id": "primevideo",
+      "name": "Prime Video",
+      "category": "Streaming",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/primevideo",
+      "slug": "primevideo-1",
+      "match": "fuzzy"
+    },
+    {
+      "id": "primevideo2",
+      "name": "Prime Video 2",
+      "category": "Streaming",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/primevideo2",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "primevideo3",
+      "name": "Prime Video 3",
+      "category": "Streaming",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/primevideo3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "primevideo4",
+      "name": "Prime Video 4",
+      "category": "Streaming",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/primevideo4",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "afazenda",
+      "name": "A Fazenda 18 - 1",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/afazenda",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "afazenda2",
+      "name": "A Fazenda 18 - 2",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/afazenda2",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "afazenda3",
+      "name": "A Fazenda 18 - 3",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/afazenda3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "afazenda4",
+      "name": "A Fazenda 18 - 4",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/afazenda4",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "afazenda5",
+      "name": "A Fazenda 18 - 5",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/afazenda5",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "animalplanet",
+      "name": "Animal Planet",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/animalplanet",
+      "slug": "animal-planet",
+      "match": "id"
+    },
+    {
+      "id": "discoverychannel",
+      "name": "Discovery Channel",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/discoverychannel",
+      "slug": "discovery-channel",
+      "match": "id"
+    },
+    {
+      "id": "discoveryhh",
+      "name": "Discovery H&H",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/discoveryhh",
+      "slug": "discovery-h-h",
+      "match": "id"
+    },
+    {
+      "id": "discoveryid",
+      "name": "Discovery ID",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/discoveryid",
+      "slug": "discovery-id",
+      "match": "id"
+    },
+    {
+      "id": "discoveryscience",
+      "name": "Discovery Science",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/discoveryscience",
+      "slug": "discovery-science",
+      "match": "id"
+    },
+    {
+      "id": "discoverytheather",
+      "name": "Discovery Theater",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/discoverytheather",
+      "slug": "discovery-theater",
+      "match": "name"
+    },
+    {
+      "id": "discoveryturbo",
+      "name": "Discovery Turbo",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/discoveryturbo",
+      "slug": "discovery-turbo",
+      "match": "id"
+    },
+    {
+      "id": "discoveryworld",
+      "name": "Discovery World",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/discoveryworld",
+      "slug": "discovery-world",
+      "match": "id"
+    },
+    {
+      "id": "foodnetwork",
+      "name": "Food Network",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/foodnetwork",
+      "slug": "food-network",
+      "match": "id"
+    },
+    {
+      "id": "globonovelas",
+      "name": "Globo Novelas",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/globonovelas",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "gnt",
+      "name": "GNT",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/gnt",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "hgtv",
+      "name": "HGTV",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/hgtv",
+      "slug": "hgtv",
+      "match": "exact-slug"
+    },
+    {
+      "id": "history",
+      "name": "History",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/history",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "history2",
+      "name": "History 2",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/history2",
+      "slug": "history-2",
+      "match": "id"
+    },
+    {
+      "id": "masterchef",
+      "name": "Master chef",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/masterchef",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "mtv",
+      "name": "MTV",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/mtv",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "multishow",
+      "name": "Multishow",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/multishow",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "tlc",
+      "name": "TLC",
+      "category": "Variedades",
+      "oldEmbedUrl": "https://ww0.embedtv.cc/tlc",
+      "slug": "tlc",
+      "match": "exact-slug"
+    },
+    {
+      "id": "nba-league-pass-6",
+      "name": "NBA League Pass 6",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/nba-league-pass-6",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "globo-sp",
+      "name": "Globo SP",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://streambetter.lat/canal/globo-sp",
+      "slug": "globo-sp",
+      "match": "exact-slug"
+    },
+    {
+      "id": "24h-barbie",
+      "name": "24H - Barbie",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-barbie",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "sportynet-3",
+      "name": "SportyNet 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/sportynet-3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "sportynet-2",
+      "name": "SportyNet 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/sportynet-2",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "history-2",
+      "name": "History 2",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/history-2",
+      "slug": "history-2",
+      "match": "exact-slug"
+    },
+    {
+      "id": "hgtv",
+      "name": "HGTV",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hgtv",
+      "slug": "hgtv",
+      "match": "exact-slug"
+    },
+    {
+      "id": "fish-tv",
+      "name": "Fish TV",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/fish-tv",
+      "slug": "fishtv",
+      "match": "id"
+    },
+    {
+      "id": "e",
+      "name": "E!",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/e",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "discovery-turbo",
+      "name": "Discovery Turbo",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/discovery-turbo",
+      "slug": "discovery-turbo",
+      "match": "exact-slug"
+    },
+    {
+      "id": "discovery-theater",
+      "name": "Discovery Theater",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/discovery-theater",
+      "slug": "discovery-theater",
+      "match": "exact-slug"
+    },
+    {
+      "id": "discovery-world",
+      "name": "Discovery World",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/discovery-world",
+      "slug": "discovery-world",
+      "match": "exact-slug"
+    },
+    {
+      "id": "discovery-id",
+      "name": "Discovery ID",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/discovery-id",
+      "slug": "discovery-id",
+      "match": "exact-slug"
+    },
+    {
+      "id": "discovery-home-e-health",
+      "name": "Discovery Home e Health",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/discovery-home-e-health",
+      "slug": "discovery-h-h",
+      "match": "fuzzy"
+    },
+    {
+      "id": "curta",
+      "name": "Curta!",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/curta",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "band-news",
+      "name": "Band News",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/band-news",
+      "slug": "band-news",
+      "match": "exact-slug"
+    },
+    {
+      "id": "comedy-central",
+      "name": "Comedy Central",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/comedy-central",
+      "slug": "comedy-central",
+      "match": "exact-slug"
+    },
+    {
+      "id": "syfy",
+      "name": "Syfy",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/syfy",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "paramount-channel",
+      "name": "Paramount Channel",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/paramount-channel",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "tnt-filmes",
+      "name": "TNT Filmes",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tnt-filmes",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "tnt-sports",
+      "name": "TNT Sports",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tnt-sports",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-south-park",
+      "name": "24H - South Park",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-south-park",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-sobrenatural",
+      "name": "24H - Sobrenatural",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-sobrenatural",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-os-simpsons",
+      "name": "24H - Os Simpsons",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-os-simpsons",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-de-ferias-com-o-ex",
+      "name": "24H - De Férias com o Ex",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-de-ferias-com-o-ex",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-breaking-bad",
+      "name": "24H - Breaking Bad",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-breaking-bad",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-bob-esponja",
+      "name": "24H - Bob Esponja",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-bob-esponja",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-beyblade",
+      "name": "24H - Beyblade",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-beyblade",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-ben-10",
+      "name": "24H - Ben 10",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-ben-10",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-looney-tunes",
+      "name": "24H - Looney Tunes",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-looney-tunes",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-pokemon",
+      "name": "24H - Pokémon",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-pokemon",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "disney-4",
+      "name": "Disney+ 4",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/disney-4",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "amc-series",
+      "name": "AMC Séries",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/amc-series",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "appletv-6",
+      "name": "AppleTV 6",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/appletv-6",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "appletv-5",
+      "name": "AppleTV 5",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/appletv-5",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "appletv-4",
+      "name": "AppleTV 4",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/appletv-4",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "appletv-3",
+      "name": "AppleTV 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/appletv-3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "appletv-2",
+      "name": "AppleTV 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/appletv-2",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "hbo-max-5",
+      "name": "HBO Max 5",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hbo-max-5",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "hbo-max-4",
+      "name": "HBO Max 4",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hbo-max-4",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "hbo-max-3",
+      "name": "HBO Max 3",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hbo-max-3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "hbo-max-2",
+      "name": "HBO Max 2",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hbo-max-2",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "hbo-max",
+      "name": "HBO Max",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hbo-max",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-largados-e-pelados",
+      "name": "24H - Largados e Pelados",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-largados-e-pelados",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-turma-da-monica",
+      "name": "24H - Turma da Mônica",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-turma-da-monica",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-the-big-bang-theory",
+      "name": "24H - The Big Bang Theory",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-the-big-bang-theory",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-a-grande-familia",
+      "name": "24H - A Grande Família",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-a-grande-familia",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-dois-homens-e-meio",
+      "name": "24H - Dois Homens e Meio",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-dois-homens-e-meio",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-eu-a-patroa-e-as-criancas",
+      "name": "24H - Eu, a Patroa e as Crianças",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-eu-a-patroa-e-as-criancas",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "a-fazenda-8",
+      "name": "A Fazenda 8",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/a-fazenda-8",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "a-fazenda-7",
+      "name": "A Fazenda 7",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/a-fazenda-7",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "a-fazenda-6",
+      "name": "A Fazenda 6",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/a-fazenda-6",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "a-fazenda-5",
+      "name": "A Fazenda 5",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/a-fazenda-5",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "a-fazenda-4",
+      "name": "A Fazenda 4",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/a-fazenda-4",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "a-fazenda-3",
+      "name": "A Fazenda 3",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/a-fazenda-3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "a-fazenda-2",
+      "name": "A Fazenda 2",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/a-fazenda-2",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "a-fazenda-1",
+      "name": "A Fazenda 1",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/a-fazenda-1",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "premiere-5",
+      "name": "Premiere 5",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/premiere-5",
+      "slug": "premiere-5",
+      "match": "exact-slug"
+    },
+    {
+      "id": "premiere-8",
+      "name": "Premiere 8",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/premiere-8",
+      "slug": "premiere-8",
+      "match": "exact-slug"
+    },
+    {
+      "id": "premiere-7",
+      "name": "Premiere 7",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/premiere-7",
+      "slug": "premiere-7",
+      "match": "exact-slug"
+    },
+    {
+      "id": "premiere-6",
+      "name": "Premiere 6",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/premiere-6",
+      "slug": "premiere-6",
+      "match": "exact-slug"
+    },
+    {
+      "id": "premiere-4",
+      "name": "Premiere 4",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/premiere-4",
+      "slug": "premiere-4",
+      "match": "exact-slug"
+    },
+    {
+      "id": "premiere-3",
+      "name": "Premiere 3",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/premiere-3",
+      "slug": "premiere-3",
+      "match": "exact-slug"
+    },
+    {
+      "id": "premiere-2",
+      "name": "Premiere 2",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/premiere-2",
+      "slug": "premiere-2",
+      "match": "exact-slug"
+    },
+    {
+      "id": "modo-viagem",
+      "name": "Modo Viagem",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/modo-viagem",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "canal-brasil",
+      "name": "Canal Brasil",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/canal-brasil",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "canal-off",
+      "name": "Canal OFF",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/canal-off",
+      "slug": "canal-off-2",
+      "match": "name"
+    },
+    {
+      "id": "24h-todo-mundo-odeia-o-chris",
+      "name": "24H - Todo mundo odeia o Chris",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-todo-mundo-odeia-o-chris",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-space-today",
+      "name": "24H - Space Today",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-space-today",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-os-jetsons",
+      "name": "24H - Os Jetsons",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-os-jetsons",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-naruto",
+      "name": "24H - Naruto",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-naruto",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-mr-bean",
+      "name": "24H - Mr. Bean",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-mr-bean",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-masterchef-brasil",
+      "name": "24H - Masterchef Brasil",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-masterchef-brasil",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-irmao-do-jorel",
+      "name": "24H - Irmão do Jorel",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-irmao-do-jorel",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-invencivel",
+      "name": "24H - Invencivel",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-invencivel",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-dragon-ball-z",
+      "name": "24H - Dragon Ball Z",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-dragon-ball-z",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-chaves",
+      "name": "24H - Chaves",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-chaves",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "24h-chapolin",
+      "name": "24H - Chapolin",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/24h-chapolin",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "xtreme-tv",
+      "name": "Xtreme TV",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/xtreme-tv",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "xsports",
+      "name": "Xsports",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/xsports",
+      "slug": "xsports",
+      "match": "exact-slug"
+    },
+    {
+      "id": "warner",
+      "name": "Warner",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/warner",
+      "slug": "warner-tv",
+      "match": "name"
+    },
+    {
+      "id": "usa",
+      "name": "USA",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/usa",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "universal-tv",
+      "name": "Universal TV",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/universal-tv",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "universal-reality",
+      "name": "Universal Reality",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/universal-reality",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "ufc-fight-pass",
+      "name": "UFC Fight Pass",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/ufc-fight-pass",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "tv-ra-tim-bum",
+      "name": "TV Rá tim bum",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tv-ra-tim-bum",
+      "slug": "tv-ratimbum",
+      "match": "id"
+    },
+    {
+      "id": "tv-kidmais",
+      "name": "TV KidMais",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tv-kidmais",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "tv-cultura",
+      "name": "TV Cultura",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tv-cultura",
+      "slug": "tv-cultura",
+      "match": "exact-slug"
+    },
+    {
+      "id": "tv-camara",
+      "name": "TV Câmara",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tv-camara",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "tv-brasil",
+      "name": "Tv Brasil",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tv-brasil",
+      "slug": "tv-brasil",
+      "match": "exact-slug"
+    },
+    {
+      "id": "tv-aparecida",
+      "name": "TV Aparecida",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tv-aparecida",
+      "slug": "tv-aparecida",
+      "match": "exact-slug"
+    },
+    {
+      "id": "travel-box",
+      "name": "Travel Box",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/travel-box",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "toon-goggles",
+      "name": "Toon Goggles",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://streambetter.lat/canal/toon-goggles",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "tooncast",
+      "name": "Tooncast",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tooncast",
+      "slug": "tooncast",
+      "match": "exact-slug"
+    },
+    {
+      "id": "tnt-series",
+      "name": "TNT Series",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tnt-series",
+      "slug": "tnt-series",
+      "match": "exact-slug"
+    },
+    {
+      "id": "tnt-novelas",
+      "name": "TNT Novelas",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tnt-novelas",
+      "slug": "tnt-novelas",
+      "match": "exact-slug"
+    },
+    {
+      "id": "tnt",
+      "name": "TNT",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tnt",
+      "slug": "tnt",
+      "match": "exact-slug"
+    },
+    {
+      "id": "tlc",
+      "name": "TLC",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tlc",
+      "slug": "tlc",
+      "match": "exact-slug"
+    },
+    {
+      "id": "telecine-touch",
+      "name": "Telecine Touch",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/telecine-touch",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "telecine-premium",
+      "name": "Telecine Premium",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/telecine-premium",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "telecine-pipoca",
+      "name": "Telecine Pipoca",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/telecine-pipoca",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "telecine-fun",
+      "name": "Telecine Fun",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/telecine-fun",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "telecine-cult",
+      "name": "Telecine Cult",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/telecine-cult",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "telecine-action",
+      "name": "Telecine Action",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/telecine-action",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "tcm",
+      "name": "TCM",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/tcm",
+      "slug": "tcm",
+      "match": "exact-slug"
+    },
+    {
+      "id": "studio-universal",
+      "name": "Studio Universal",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/studio-universal",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "sportynet",
+      "name": "SportyNet",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/sportynet",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "sportv-3",
+      "name": "SporTV 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/sportv-3",
+      "slug": "sportv-3",
+      "match": "exact-slug"
+    },
+    {
+      "id": "sportv-2",
+      "name": "SporTV 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/sportv-2",
+      "slug": "sportv-2",
+      "match": "exact-slug"
+    },
+    {
+      "id": "sportv",
+      "name": "SporTV",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/sportv",
+      "slug": "sportv",
+      "match": "exact-slug"
+    },
+    {
+      "id": "space",
+      "name": "Space",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/space",
+      "slug": "space",
+      "match": "exact-slug"
+    },
+    {
+      "id": "sony-one",
+      "name": "Sony One",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/sony-one",
+      "slug": "sony-one",
+      "match": "exact-slug"
+    },
+    {
+      "id": "sony-movies",
+      "name": "Sony Movies",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/sony-movies",
+      "slug": "sony-movies",
+      "match": "exact-slug"
+    },
+    {
+      "id": "sony",
+      "name": "Sony",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/sony",
+      "slug": "canal-sony",
+      "match": "name"
+    },
+    {
+      "id": "sbt-novelas",
+      "name": "SBT Novelas",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/sbt-novelas",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "sbt-news",
+      "name": "SBT News",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/sbt-news",
+      "slug": "sbt-news",
+      "match": "exact-slug"
+    },
+    {
+      "id": "sbt-kids",
+      "name": "SBT Kids",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://streambetter.lat/canal/sbt-kids",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "sbt",
+      "name": "SBT",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://streambetter.lat/canal/sbt",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "redetv",
+      "name": "RedeTV",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://streambetter.lat/canal/redetv",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "rede-gospel",
+      "name": "Rede Gospel",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://streambetter.lat/canal/rede-gospel",
+      "slug": "rede-gospel",
+      "match": "exact-slug"
+    },
+    {
+      "id": "record-sp",
+      "name": "Record SP",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/record-sp",
+      "slug": "record-sp",
+      "match": "exact-slug"
+    },
+    {
+      "id": "record-news",
+      "name": "Record News",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/record-news",
+      "slug": "record-news",
+      "match": "exact-slug"
+    },
+    {
+      "id": "prime-video",
+      "name": "Prime Video",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/prime-video",
+      "slug": "primevideo-1",
+      "match": "fuzzy"
+    },
+    {
+      "id": "premiere",
+      "name": "Premiere",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/premiere",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "paramount-4",
+      "name": "Paramount+ 4",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/paramount-4",
+      "slug": "paramount-plus-4",
+      "match": "name"
+    },
+    {
+      "id": "paramount-3",
+      "name": "Paramount+ 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/paramount-3",
+      "slug": "paramount-plus-3",
+      "match": "name"
+    },
+    {
+      "id": "paramount-2",
+      "name": "Paramount+ 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/paramount-2",
+      "slug": "paramount-plus-2",
+      "match": "name"
+    },
+    {
+      "id": "paramount",
+      "name": "Paramount+",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/paramount",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "n-sports",
+      "name": "N Sports",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/n-sports",
+      "slug": "nsports",
+      "match": "id"
+    },
+    {
+      "id": "nba-league-pass",
+      "name": "NBA League Pass",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/nba-league-pass",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "music-box",
+      "name": "Music Box",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/music-box",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "multishow",
+      "name": "Multishow",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/multishow",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "mtv",
+      "name": "MTV",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/mtv",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "megapix",
+      "name": "Megapix",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/megapix",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "jovem-pan-news",
+      "name": "Jovem Pan News",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/jovem-pan-news",
+      "slug": "jp-news",
+      "match": "fuzzy"
+    },
+    {
+      "id": "history",
+      "name": "History",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/history",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "hbo-xtreme",
+      "name": "HBO Xtreme",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hbo-xtreme",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "hbo-signature",
+      "name": "HBO Signature",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hbo-signature",
+      "slug": "hbo-signature",
+      "match": "exact-slug"
+    },
+    {
+      "id": "hbo-pop",
+      "name": "HBO Pop",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hbo-pop",
+      "slug": "hbo-pop",
+      "match": "exact-slug"
+    },
+    {
+      "id": "hbo-plus",
+      "name": "HBO Plus",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hbo-plus",
+      "slug": "hbo-100062",
+      "match": "name"
+    },
+    {
+      "id": "hbo-mundi",
+      "name": "HBO Mundi",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hbo-mundi",
+      "slug": "hbo-mundi",
+      "match": "exact-slug"
+    },
+    {
+      "id": "hbo-family",
+      "name": "HBO Family",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hbo-family",
+      "slug": "hbo-family",
+      "match": "exact-slug"
+    },
+    {
+      "id": "hbo-2",
+      "name": "HBO 2",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hbo-2",
+      "slug": "hbo-2",
+      "match": "exact-slug"
+    },
+    {
+      "id": "hbo",
+      "name": "HBO",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/hbo",
+      "slug": "hbo",
+      "match": "exact-slug"
+    },
+    {
+      "id": "gnt",
+      "name": "GNT",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/gnt",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "gloobinho",
+      "name": "Gloobinho",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://streambetter.lat/canal/gloobinho",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "gloob",
+      "name": "Gloob",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://streambetter.lat/canal/gloob",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "globoplay-novelas",
+      "name": "Globoplay Novelas",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/globoplay-novelas",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "globo-rj",
+      "name": "Globo RJ",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/globo-rj",
+      "slug": "globo-rj",
+      "match": "exact-slug"
+    },
+    {
+      "id": "globo-news",
+      "name": "Globo News",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/globo-news",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "getv",
+      "name": "GeTV",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/getv",
+      "slug": "getv",
+      "match": "exact-slug"
+    },
+    {
+      "id": "futura",
+      "name": "Futura",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/futura",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "food-netwoork",
+      "name": "Food Netwoork",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://streambetter.lat/canal/food-netwoork",
+      "slug": "food-network",
+      "match": "fuzzy"
+    },
+    {
+      "id": "cartoonito",
+      "name": "Cartoonito",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://streambetter.lat/canal/cartoonito",
+      "slug": "cartoonito",
+      "match": "exact-slug"
+    },
+    {
+      "id": "canal-uol",
+      "name": "Canal UOL",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/canal-uol",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "bloomberg",
+      "name": "Bloomberg",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/bloomberg",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "bis",
+      "name": "BIS",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/bis",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "band-sports",
+      "name": "Band Sports",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/band-sports",
+      "slug": "band-sports",
+      "match": "exact-slug"
+    },
+    {
+      "id": "band-sp",
+      "name": "Band SP",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://streambetter.lat/canal/band-sp",
+      "slug": "band-sp",
+      "match": "exact-slug"
+    },
+    {
+      "id": "axn",
+      "name": "AXN",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/axn",
+      "slug": "axn",
+      "match": "exact-slug"
+    },
+    {
+      "id": "arte",
+      "name": "Arte",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/arte",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "appletv",
+      "name": "AppleTV",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/appletv",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "animal-planet",
+      "name": "Animal Planet",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/animal-planet",
+      "slug": "animal-planet",
+      "match": "exact-slug"
+    },
+    {
+      "id": "amc",
+      "name": "AMC",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/amc",
+      "slug": "amc",
+      "match": "exact-slug"
+    },
+    {
+      "id": "agro-mais",
+      "name": "Agro Mais",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/agro-mais",
+      "slug": "agro-mais",
+      "match": "exact-slug"
+    },
+    {
+      "id": "agro-canal",
+      "name": "Agro Canal",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/agro-canal",
+      "slug": "agro-canal",
+      "match": "exact-slug"
+    },
+    {
+      "id": "a-e",
+      "name": "A&E",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/a-e",
+      "slug": "aee",
+      "match": "fuzzy"
+    },
+    {
+      "id": "adult-swim",
+      "name": "Adult Swim",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/adult-swim",
+      "slug": "adult-swin",
+      "match": "fuzzy"
+    },
+    {
+      "id": "fashiontv",
+      "name": "FashionTV",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/fashiontv",
+      "slug": "fashion-tv",
+      "match": "id"
+    },
+    {
+      "id": "espn-6",
+      "name": "ESPN 6",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/espn-6",
+      "slug": "espn-6",
+      "match": "exact-slug"
+    },
+    {
+      "id": "espn-5",
+      "name": "ESPN 5",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/espn-5",
+      "slug": "espn-5",
+      "match": "exact-slug"
+    },
+    {
+      "id": "espn-4",
+      "name": "ESPN 4",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/espn-4",
+      "slug": "espn-4",
+      "match": "exact-slug"
+    },
+    {
+      "id": "espn-3",
+      "name": "ESPN 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/espn-3",
+      "slug": "espn-3",
+      "match": "exact-slug"
+    },
+    {
+      "id": "espn-2",
+      "name": "ESPN 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/espn-2",
+      "slug": "espn-2",
+      "match": "exact-slug"
+    },
+    {
+      "id": "espn",
+      "name": "ESPN",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/espn",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "dreamworks",
+      "name": "Dreamworks",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://streambetter.lat/canal/dreamworks",
+      "slug": "dreamworks",
+      "match": "exact-slug"
+    },
+    {
+      "id": "disney-3",
+      "name": "Disney+ 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/disney-3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "disney-2",
+      "name": "Disney+ 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/disney-2",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "disney",
+      "name": "Disney+",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/disney",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "discovery-science",
+      "name": "Discovery Science",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/discovery-science",
+      "slug": "discovery-science",
+      "match": "exact-slug"
+    },
+    {
+      "id": "discovery-kids",
+      "name": "Discovery Kids",
+      "category": "Infantil",
+      "oldEmbedUrl": "https://streambetter.lat/canal/discovery-kids",
+      "slug": "discovery-kids",
+      "match": "exact-slug"
+    },
+    {
+      "id": "discovery-channel",
+      "name": "Discovery Channel",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/discovery-channel",
+      "slug": "discovery-channel",
+      "match": "exact-slug"
+    },
+    {
+      "id": "dazn-3",
+      "name": "Dazn 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/dazn-3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "dazn-2",
+      "name": "Dazn 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/dazn-2",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "dazn",
+      "name": "Dazn",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/dazn",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "cultura-brasil",
+      "name": "Cultura Brasil",
+      "category": "Canais Abertos",
+      "oldEmbedUrl": "https://streambetter.lat/canal/cultura-brasil",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "combate",
+      "name": "Combate",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/combate",
+      "slug": "combate",
+      "match": "exact-slug"
+    },
+    {
+      "id": "cnn-brasil",
+      "name": "CNN Brasil",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/cnn-brasil",
+      "slug": "cnn-brasil",
+      "match": "exact-slug"
+    },
+    {
+      "id": "cinemax",
+      "name": "Cinemax",
+      "category": "Filmes e Séries",
+      "oldEmbedUrl": "https://streambetter.lat/canal/cinemax",
+      "slug": "cinemax",
+      "match": "exact-slug"
+    },
+    {
+      "id": "caze-tv-5",
+      "name": "Cazé TV 5",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/caze-tv-5",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "caze-tv-4",
+      "name": "Cazé TV 4",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/caze-tv-4",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "caze-tv-3",
+      "name": "Cazé TV 3",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/caze-tv-3",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "caze-tv-2",
+      "name": "Cazé TV 2",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/caze-tv-2",
+      "slug": "caze-tv-2",
+      "match": "exact-slug"
+    },
+    {
+      "id": "caze-tv",
+      "name": "Cazé TV",
+      "category": "Esportes",
+      "oldEmbedUrl": "https://streambetter.lat/canal/caze-tv",
+      "slug": "caze-tv",
+      "match": "exact-slug"
+    },
+    {
+      "id": "cartoon-network",
+      "name": "Cartoon Network",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/cartoon-network",
+      "slug": "cartoon-network",
+      "match": "exact-slug"
+    },
+    {
+      "id": "anime-tv",
+      "name": "Anime TV",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/anime-tv",
+      "slug": null,
+      "match": "none"
+    },
+    {
+      "id": "otaku-sign",
+      "name": "Otaku Sign",
+      "category": "Outros",
+      "oldEmbedUrl": "https://streambetter.lat/canal/otaku-sign",
+      "slug": null,
+      "match": "none"
+    }
+  ]
+}
