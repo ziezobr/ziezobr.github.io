@@ -1,77 +1,153 @@
 import{a as e,c as t,i as n,l as r,n as i,o as a,r as o,s,u as c}from"./index-redeflix-v1.js";
 var l=s(`maximize`,[[`path`,{d:`M8 3H5a2 2 0 0 0-2 2v3`,key:`1dcmit`}],[`path`,{d:`M21 8V5a2 2 0 0 0-2-2h-3`,key:`1e4gt3`}],[`path`,{d:`M3 16v3a2 2 0 0 0 2 2h3`,key:`wsl5sc`}],[`path`,{d:`M16 21h3a2 2 0 0 0 2-2v-3`,key:`18trek`}]]),ee=s(`minimize`,[[`path`,{d:`M8 3v3a2 2 0 0 1-2 2H3`,key:`hohbtr`}],[`path`,{d:`M21 8h-3a2 2 0 0 1-2-2V3`,key:`5jw1f3`}],[`path`,{d:`M3 16h3a2 2 0 0 1 2 2v3`,key:`198tvr`}],[`path`,{d:`M16 21v-3a2 2 0 0 1 2-2h3`,key:`ph8mxp`}]]),u=s(`refresh-cw`,[[`path`,{d:`M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8`,key:`v9h5vc`}],[`path`,{d:`M21 3v5h-5`,key:`1q7to0`}],[`path`,{d:`M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16`,key:`3uifl3`}],[`path`,{d:`M8 16H3v5`,key:`1cv678`}]]);
 var h=c(r(),1);
-var API_URL=`https://redeflixapi.autos/list-channels-ids.json`;
-var CATS=[`Abertos`,`Esportes`,`Filmes e séries`,`Infantil`,`Notícias`,`Documentários`,`Variedades`,`Adultos`,`Outros`];
+var HLS_SRC=`/stream/assets/hls-live-v1.min.js`;
+var CATS=[`Abertos`,`Esportes`,`Filmes e séries`,`Infantil`,`Notícias`,`Variedades`,`Outros`];
+var CH=[["RecordTV São Paulo", "Abertos", "https://cdn-6.nxplay.com.br/RECORD_SP/index.m3u8"],["SBT Nacional", "Abertos", "https://cdn.live.br1.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/chunklist.m3u8"],["SBT Interior", "Abertos", "https://cdn.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/playlist.m3u8"],["SBT News", "Notícias", "https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8"],["RedeTV! Mais", "Abertos", "https://cdn.live.br1.jmvstream.com/webtv/AVJ-15235/playlist/playlist.m3u8"],["RedeTV! Paraná", "Abertos", "https://tv01.zas.media:1936/redetvparana/redetvparana/playlist.m3u8"],["Cartoon Network", "Infantil", "https://cdn-1.netplaygo.com.br/CARTOON_NETWORK/playlist.m3u8"],["Cartoonito", "Infantil", "https://cdn-1.netplaygo.com.br/CARTOONITO/playlist.m3u8"],["Discovery Kids", "Infantil", "https://cdn-1.netplaygo.com.br/DISCOVERY_KIDS/playlist.m3u8"],["DreamWorks", "Infantil", "https://cdn-6.nxplay.com.br/DREAMWORKS/index.m3u8"],["NickOnline HD", "Infantil", "https://x1co.com.br/hls/stream.m3u8"],["Tooncast", "Infantil", "https://srv2.zcast.com.br/guilherme3439/guilherme3439/playlist.m3u8"],["Comedy Central", "Variedades", "https://stmv2.srvif.com/gafeab/gafeab/playlist.m3u8"],["Food Network", "Variedades", "https://cdn-6.nxplay.com.br/FOOD_NETWORK/index.m3u8"],["FIFA+", "Esportes", "https://e3be9ac5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfRklGQVBsdXNQb3J0dWd1ZXNlX0hMUw/playlist.m3u8"],["FightBox HD", "Esportes", "https://nosignal1.antenaplay.ro/hls/fightbox-hd/index.m3u8"],["J3 News", "Notícias", "https://video01.brascast.com/d92ebb4f/d92ebb4f/playlist.m3u8"],["O Dia TV", "Notícias", "https://6836041ea1117.streamlock.net/tvodia/tvodia/playlist.m3u8"],["Loading", "Variedades", "https://stmv1.srvif.com/loadingtv/loadingtv/playlist.m3u8"],["Rede Brasil", "Abertos", "https://redebrasil.nuvemplay.live/hls/stream.m3u8"],["Rede Meio Norte", "Abertos", "https://maystreaming.cloudecast.com/redemeio/index.m3u8"],["Rede Minas", "Abertos", "https://8hzcavccys.zoeweb.tv/redeminas/ngrp:redeminas_all/playlist.m3u8"],["TV A Crítica", "Abertos", "https://cdn.live.br1.jmvstream.com/w/LVW-20715/LVW20715_50E3x2MCm2/playlist.m3u8"],["RBATV", "Abertos", "https://cdn.live.br1.jmvstream.com/w/LVW-15748/LVW15748_Yed7yzLuRC/playlist.m3u8"],["Aratu On", "Abertos", "https://cdn.live.br1.jmvstream.com/w/LVW-9359/LVW9359_XSyReL0QVf/playlist.m3u8"],["TV Câmara", "Abertos", "https://stream3.camara.gov.br/tv1/manifest.m3u8"],["Cultura Fast", "Variedades", "https://fpa-gateway.tvcultura.com.br:8181/memfs/606caef0-a290-413d-9f1f-8fcdb3a73831.m3u8"],["Amazon Sat", "Variedades", "https://amazonsat.brasilstream.com.br/hls/amazonsat/index.m3u8"],["Araruna TV", "Abertos", "https://video05.logicahost.com.br/ararunatv/ararunatv/playlist.m3u8"],["Canal 25 Jundiaí", "Abertos", "https://stream01.msolutionbrasil.com.br/hls/canal25/live.m3u8"],["Canal 38", "Abertos", "https://cdn.jmvstream.com/w/LVW-8503/LVW8503_d0V5oduFlK/playlist.m3u8"],["Catve Master TV", "Abertos", "https://5b33b873179a2.streamlock.net:1443/mastertv/livestream/playlist.m3u8"],["Catve2", "Abertos", "https://5b33b873179a2.streamlock.net:1443/catve2/catve2/playlist.m3u8"],["Chroma TV", "Abertos", "https://5c483b9d1019c.streamlock.net/8054/8054/playlist.m3u8"],["ConecTV Brasil", "Abertos", "https://stream01.msolutionbrasil.com.br/hls/conectv/live.m3u8"],["Conecta Mais TV", "Abertos", "https://adylnet.streampool.net/10324/live/hls/Conecta/index.m3u8"],["Conexão TV", "Abertos", "https://5ffab78b24f94.streamlock.net/conexaotv/conexaotv/playlist.m3u8"],["Demais TV", "Abertos", "https://stmv1.samcast.com.br/demaistv6503/demaistv6503/playlist.m3u8"],["EUTV", "Abertos", "https://srt01.logicahost.com.br/kc_eutv/index.m3u8"],["ElyTV", "Abertos", "https://stmv1.srvsite.com/ely/ely/playlist.m3u8"],["Fala Litoral", "Abertos", "https://5c483b9d1019c.streamlock.net/falalitoraltv/falalitoraltv/playlist.m3u8"],["Fonte TV", "Abertos", "https://59fb88a1b1108.streamlock.net/fonte/_definst_/fontetv/chunklist_w1224511652.m3u8"],["ISTV", "Abertos", "https://stmv1.srvstm.com/sistema7933/sistema7933/playlist.m3u8"],["NTV", "Abertos", "https://cdn.livespanel.com/nossatv/nossatv/playlist.m3u8"],["Rede Gospel", "Abertos", "https://cdn.live.br1.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8"],["Rede NGT", "Abertos", "https://isaocorp.cloudecast.com/ngt/index.m3u8"],["Rede SBC", "Abertos", "https://video01.brascast.com/rede1250/rede1250/playlist.m3u8"],["Rede SPTV", "Abertos", "https://video01.logicahost.com.br/websptv/websptv/playlist.m3u8"],["SBT Nova Mutum", "Abertos", "https://video09.logicahost.com.br/sbtmutum/sbtmutum/playlist.m3u8"],["SIC TV", "Abertos", "https://parecisfmlive.brasilstream.com.br/hls/parecisfmlive/index.m3u8"],["SOU TV", "Abertos", "https://video10.logicahost.com.br/soutv/soutv/playlist.m3u8"],["TCM 10 HD", "Abertos", "https://live.tcm10.com.br/tcm10hd/stream.m3u8"],["TELE 6", "Abertos", "https://183.giatvcdn.com/ssh101/ssh101/tele6/playlist.m3u8"],["TV Aldeia", "Abertos", "https://stmv1.samcast.com.br/giovane7843/giovane7843/playlist.m3u8"],["TV Aliança Catarinense", "Abertos", "https://video01.logicahost.com.br/tvalianca/tvalianca/playlist.m3u8"],["TV Alternativa", "Abertos", "https://stmv5.samcast.com.br/wagner7919/wagner7919/playlist.m3u8"],["TV Brusque", "Abertos", "https://5ad482a77183d.streamlock.net/rodrigotvbrusque.com.br/5d880199c902eb4a1e8df00d/playlist.m3u8"],["TV Caravelas", "Abertos", "https://video09.logicahost.com.br/tvcaravelas/tvcaravelas/playlist.m3u8"],["TV Clube", "Abertos", "https://5c483b9d1019c.streamlock.net/8186/8186/playlist.m3u8"],["TV Comunitária", "Abertos", "https://5b7f3c45ab7c2.streamlock.net/8008/smil:8008.smil/playlist.m3u8?DVR="],["TV Curuçá", "Abertos", "https://stmv1.srvif.com/tvcurucasp/tvcurucasp/playlist.m3u8"],["TV Difusão", "Abertos", "https://tvdsoultv.acessaradios.com.br/tvdsoultv/tvdsoultv.stream/playlist.m3u8"],["TV Itape", "Abertos", "https://stream01.msolutionbrasil.com.br/hls/tvitape/live.m3u8"],["TV Mais Maricá", "Abertos", "https://5cf4a2c2512a2.streamlock.net/tvmaismarica/tvmaismarica/playlist.m3u8"],["TV Marajoara", "Abertos", "https://tv02.zas.media:1936/tvmarajoara/tvmarajoara/playlist.m3u8"],["TV Mega Brejo", "Abertos", "https://video11.logicahost.com.br/megabrejo/megabrejo/playlist.m3u8"],["TV Metrópole", "Abertos", "https://cdn-fundacao-2110.ciclano.io:1443/fundacao-2110/fundacao-2110/playlist.m3u8"],["TV Padre Cícero", "Abertos", "https://video01.logicahost.com.br/tvpadrecicero/tvpadrecicero/playlist.m3u8"],["TV Passo Fundo", "Abertos", "https://5a57bda70564a.streamlock.net/tvpasso/tvpasso.sdp/playlist.m3u8"],["TV Petrópolis", "Abertos", "https://video02.logicahost.com.br/tvpetropolis/tvpetropolis/playlist.m3u8"],["TV São Raimundo", "Abertos", "https://stmv1.voxtvhd.com.br/9030/9030/playlist.m3u8"],["TV UFOP", "Abertos", "https://app.tvufop.com.br/hls/tvufop.m3u8"],["TV Vila Real", "Abertos", "https://cdn.jmvstream.com/w/LVW-10841/LVW10841_mT77z9o2cP/playlist.m3u8"],["TVCOM Maceió", "Abertos", "https://srv5.zcast.com.br/tvcommaceio/tvcommaceio/playlist.m3u8"],["TVE RS", "Abertos", "https://streaming.procergs.com.br:8443/tve/stve/playlist.m3u8"],["TVNBN", "Abertos", "https://cdn.jmvstream.com/w/LVW-8410/LVW8410_uiZOVm6vz1/playlist.m3u8"],["UMA TV", "Abertos", "https://umatv.nuvemplay.live/hls/stream.m3u8"],["Unisul TV", "Abertos", "https://sitetv.brasilstream.com.br/hls/sitetv/index.m3u8?token="],["1001 Noites", "Filmes e séries", "https://cpbr.appflux.com.br:2000/hls/1001noites/1001noites.m3u8"],["Gospel Movie TV", "Filmes e séries", "https://stmv1.srvif.com/gospelf/gospelf/playlist.m3u8"],["MyTime Movie Network", "Filmes e séries", "https://appletree-mytime-samsungbrazil.amagi.tv/playlist.m3u8"],["TV Series", "Filmes e séries", "https://stmv1.srvif.com/tvserie/tvserie/playlist.m3u8"],["Gospel Cartoon", "Infantil", "https://stmv1.srvif.com/gospelcartoon/gospelcartoon/playlist.m3u8"],["Kuriakos Kids", "Infantil", "https://w2.manasat.com/kkids/smil:kkids.smil/playlist.m3u8"],["Canal Metropolitano de Notícias", "Notícias", "https://stmv5.samcast.com.br/claudio8701/claudio8701/playlist.m3u8"],["TVideoNews", "Notícias", "https://video01.logicahost.com.br/tvideonews/tvideonews/playlist.m3u8"],["+MaisUm", "Variedades", "https://stream.ichibansys.com:3230/hybrid/play.m3u8"],["Adesso TV", "Variedades", "https://cdn.jmvstream.com/w/LVW-9715/LVW9715_12B26T62tm/playlist.m3u8"],["Blits TV", "Variedades", "https://stmv1.transmissaodigital.com/blitstv/blitstv/playlist.m3u8"],["Classique TV", "Variedades", "https://stmv1.srvif.com/classique/classique/playlist.m3u8"],["KpopTV Play", "Variedades", "https://live.kpoptv.top/cdn/index.m3u8"],["Lamore Rock Show", "Variedades", "https://a.cdni.live/rodrigo2364/rodrigo2364/playlist.m3u8"],["Petlovers TV", "Variedades", "https://video04.logicahost.com.br/petloverstv/petloverstv/playlist.m3u8"],["Plena TV", "Variedades", "https://cdn.jmvstream.com/w/LVW-9591/LVW9591_PmXtgATnaS/playlist.m3u8"],["Plenitude TV", "Variedades", "https://strv.painelvox.top/plenitude/plenitude/playlist.m3u8"],["STZ TV", "Variedades", "https://cdn.live.br1.jmvstream.com/webtv/AVJ-12952/playlist/playlist.m3u8"],["TV Latina Sat", "Variedades", "https://www.latinasat.com.br/hls/live/stream/index.m3u8"],["TV Life America", "Variedades", "https://streaming.cloudecast.com/hls/tvlifeamerica/index.m3u8"],["TV+Pet", "Variedades", "https://stmv5.samcast.com.br/tvmaispet6354/tvmaispet6354/playlist.m3u8"],["Trace Brazuca", "Variedades", "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01131-tracetv-tracebrazuca-samsungbr/playlist.m3u8"],["VEJA+ TV", "Variedades", "https://gpa-vja.otteravision.com/gpa/vja/vja.m3u8"],["Despertar TV", "Outros", "https://br.conectmy.com.br/DespertarTV/index.m3u8"],["TV Maanaim", "Outros", "https://cpbr.appflux.com.br:2000/hls/maranatalive1/maranatalive1.m3u8"],["TV Maná Brasil", "Outros", "https://w1.manasat.com/tvmana-brasil/smil:tvmana-brasil.smil/playlist.m3u8"],["TV Terceiro Anjo", "Outros", "https://streamer1.streamhost.org/salive/GMI3anjoh/playlist.m3u8"],["TV Universal", "Outros", "https://644398c.ha.azioncdn.net/primary/tvuniversal_480p.sdp/playlist.m3u8"]];
+var ALL=CH.map(function(row,idx){
+  var name=String(row[0]),group=String(row[1]),url=String(row[2]);
+  return {id:String(idx),name:name,group:group,category:group,url:url,init:initials(name)};
+});
 function Q(v){return String(v==null?``:v).normalize(`NFD`).replace(/[\u0300-\u036f]/g,``).toLowerCase()}
-function catGroup(category,name){
-  var raw=Q(category), nm=Q(name);
-  if(/^(esportes|espn|premiere)$/.test(raw)) return `Esportes`;
-  if(/^(combate|estadio tnt sport|espn|sportv|band sports|caze tv|canal goat|desimpedidos|fishtv|getv|nsports|xsports|premiere )/.test(nm)) return `Esportes`;
-  if(raw===`abertos`||raw===`sbt`||raw===`globo`||raw===`record`||raw===`band`) return `Abertos`;
-  if(raw===`filmes e series`||raw===`filmes`||raw===`hbo`||raw===`paramount+`) return `Filmes e séries`;
-  if(raw===`kids`||raw===`infantil`) return `Infantil`;
-  if(raw===`noticias`) return `Notícias`;
-  if(raw===`discovery`||raw===`documentarios`) return `Documentários`;
-  if(raw===`adultos`) return `Adultos`;
-  if(raw===`variedades`||raw===`entretenimento`||raw===`gastronomia`||raw===`estilo de vida`||raw===`canais`) return `Variedades`;
-  return `Outros`;
+function initials(name){
+  var w=String(name).replace(/[^A-Za-z0-9À-ÿ]+/g,` `).trim().split(/\s+/).filter(Boolean);
+  if(!w.length) return `TV`;
+  if(w.length===1) return w[0].slice(0,3).toUpperCase();
+  return (w[0].charAt(0)+w[1].charAt(0)).toUpperCase();
 }
-function isTestChannel(slug,name){return /^test/i.test(slug)&&/^test/i.test(name)}
-function makeChan(slug,name,category,logo){
-  var ch={id:String(slug),name:String(name),category:String(category||`Outros`),logo:String(logo||``),embedUrl:`https://redeflixapi.autos/canal/`+slug};
-  ch.group=catGroup(ch.category,ch.name);
-  return ch;
+(function(){
+  if(document.getElementById(`live-hls-css`)) return;
+  var st=document.createElement(`style`); st.id=`live-hls-css`;
+  st.textContent=`.live-tv .live-screen video.live-video{position:absolute;top:0;left:0;width:100%;height:100%;background:#000;object-fit:contain;outline:none}`+
+    `.live-tv .live-logo b{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:44px;padding:0 10px;border-radius:10px;background:linear-gradient(145deg,#2b2416,#16130d);border:1px solid #dabe8355;color:#dabe83;font-size:17px;font-weight:700;letter-spacing:.4px;line-height:1}`+
+    `.live-tv .live-screen .live-hls-msg{position:absolute;left:0;right:0;bottom:15%;margin:0 auto;width:max-content;max-width:88%;padding:8px 14px;border-radius:999px;background:#000000b8;color:#f1ece0;font-size:12px;text-align:center;pointer-events:none;z-index:4;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.4}`+
+    `.live-tv .live-screen .live-hls-msg button{pointer-events:auto;cursor:pointer;background:#dabe83;color:#17130a;border:0;border-radius:999px;padding:7px 15px;font-weight:700;font-size:12px}`+
+    `.live-tv .live-screen .live-hls-msg.is-error{background:#3a1414e6;color:#ffe1e1}`+
+    `.live-tv .live-screen .live-hls-dot{width:8px;height:8px;border-radius:50%;background:#dabe83;flex:none;animation:liveHlsPulse 1s ease-in-out infinite}`+
+    `@keyframes liveHlsPulse{0%,100%{opacity:.25}50%{opacity:1}}`;
+  (document.head||document.documentElement).appendChild(st);
+})();
+var hlsP=null;
+function loadHls(){
+  if(window.Hls) return Promise.resolve(window.Hls);
+  if(hlsP) return hlsP;
+  hlsP=new Promise(function(res,rej){
+    var sc=document.createElement(`script`);
+    sc.src=HLS_SRC; sc.async=true;
+    sc.onload=function(){ if(window.Hls) res(window.Hls); else { hlsP=null; rej(new Error(`hls`)); } };
+    sc.onerror=function(){ hlsP=null; rej(new Error(`hls-net`)); };
+    document.head.appendChild(sc);
+  });
+  return hlsP;
 }
-function mapApi(list){
-  var out=[],seen={};
-  for(var k=0;k<(list||[]).length;k++){
-    var item=list[k]; if(!item||!item.name) continue;
-    var name=String(item.name).trim(), embed=String(item.embed||``).trim(), slug=String(item.slug||``).trim();
-    if(!slug){var m=embed.match(/\/canal\/([^\/?#]+)/); slug=m?m[1]:``}
-    if(!slug||seen[slug]||isTestChannel(slug,name)) continue;
-    seen[slug]=1;
-    var ch=makeChan(slug,name,String(item.category||`Outros`).trim(),String(item.logo||``).trim());
-    if(embed) ch.embedUrl=embed;
-    out.push(ch);
-  }
-  return out;
-}
-var SNAP=[["adult-swin","ADULT SWIN","Variedades","https://redeflixapi.autos/assets/channel-logos/live/adult-swin-8af5dcb9.webp"],["aee","AeE","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/aee-edd3c748.webp"],["agro-canal","Agro Canal","Abertos","https://redeflixapi.autos/assets/channel-logos/live/agro-canal-d9b0031d.webp"],["agro-mais","AGRO MAIS","Variedades","https://redeflixapi.autos/assets/channel-logos/live/agro-mais-87f8ce65.webp"],["amc","AMC","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/amc-8e4f59bd.webp"],["animal-planet","Animal planet","Documentarios","https://redeflixapi.autos/assets/channel-logos/live/animal-planet-2c20df9d.webp"],["arte1","ARTE1","Variedades","https://redeflixapi.autos/assets/channel-logos/live/arte1-82df2945.webp"],["axn","AXN","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/axn-7b53f492.webp"],["band-rj","BAND (RJ)","Band","https://redeflixapi.autos/assets/channel-logos/live/band-rj-8d7186a5.webp"],["band-sp","Band (SP)","Band","https://redeflixapi.autos/assets/channel-logos/live/band-sp-197d4074.webp"],["band-news","Band News","Notícias","https://redeflixapi.autos/assets/channel-logos/live/band-news-e73f64d7.webp"],["band-sports","Band Sports","Esportes","https://redeflixapi.autos/assets/channel-logos/live/band-sports-9696e311.webp"],["canal-do-boi","Canal do Boi","Abertos","https://redeflixapi.autos/assets/channel-logos/live/canal-do-boi-816742e8.webp"],["canal-goat","Canal Goat","Esportes","https://redeflixapi.autos/assets/channel-logos/live/canal-goat-4c8c7695.webp"],["canal-off-2","Canal OFF","Canais","https://redeflixapi.autos/assets/channel-logos/live/canal-off-2-a1613073.webp"],["canal-sony","CANAL SONY","Variedades","https://redeflixapi.autos/assets/channel-logos/live/canal-sony-87c4d4fb.webp"],["cancao-nova","Canção Nova","Abertos","https://redeflixapi.autos/assets/channel-logos/live/cancao-nova-4bccea97.webp"],["cartoon-network","Cartoon Network","KIDS","https://redeflixapi.autos/assets/channel-logos/live/cartoon-network-1f64b545.webp"],["cartoonito","Cartoonito","KIDS","https://redeflixapi.autos/assets/channel-logos/live/cartoonito-3d102dcd.webp"],["caze-tv-2","Caze TV 2","Esportes","https://redeflixapi.autos/assets/channel-logos/live/caze-tv-2-70c29260.webp"],["caze-tv","Cazé TV","ESPN","https://redeflixapi.autos/assets/channel-logos/live/caze-tv-70c29260.webp"],["chef-tv","Chef TV","Abertos","https://redeflixapi.autos/assets/channel-logos/live/chef-tv-2b2257c5.webp"],["cinemax","Cinemax","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/cinemax-a1af8c2c.webp"],["clubinho","Clubinho","KIDS","https://redeflixapi.autos/assets/channel-logos/live/clubinho-f11cf802.webp"],["cnbc","CNBC","Notícias","https://redeflixapi.autos/assets/channel-logos/live/cnbc-9cf90e4c.webp"],["cnn-brasil","CNN Brasil","Notícias","https://redeflixapi.autos/assets/channel-logos/live/cnn-brasil-5873e4e0.webp"],["combate","COMBATE","Variedades","https://redeflixapi.autos/assets/channel-logos/live/combate-a3e64010.webp"],["comedy-central","Comedy Central","Entretenimento","https://redeflixapi.autos/assets/channel-logos/live/comedy-central-c83f370a.webp"],["desimpedidos","Desimpedidos","Esportes","https://redeflixapi.autos/assets/channel-logos/live/desimpedidos-c2838a1f.webp"],["discovery-channel","Discovery Channel","Discovery","https://redeflixapi.autos/assets/channel-logos/live/discovery-channel-8bfceda6.webp"],["discovery-h-h","Discovery H&H","Discovery","https://redeflixapi.autos/assets/channel-logos/live/discovery-h-h-06489a72.webp"],["discovery-id","Discovery ID","Discovery","https://redeflixapi.autos/assets/channel-logos/live/discovery-id-f5bd83a9.webp"],["discovery-kids","Discovery Kids","KIDS","https://redeflixapi.autos/assets/channel-logos/live/discovery-kids-534b1156.webp"],["discovery-science","Discovery Science","Discovery","https://redeflixapi.autos/assets/channel-logos/live/discovery-science-f1f6ea41.webp"],["discovery-theater","DISCOVERY THEATER","Variedades","https://redeflixapi.autos/assets/channel-logos/live/discovery-theater-1b6e21f8.webp"],["discovery-turbo","Discovery Turbo","Discovery","https://redeflixapi.autos/assets/channel-logos/live/discovery-turbo-6f1fa445.webp"],["discovery-world","Discovery World","Discovery","https://redeflixapi.autos/assets/channel-logos/live/discovery-world-85078709.webp"],["dreamworks","DreamWorks","KIDS","https://redeflixapi.autos/assets/channel-logos/live/dreamworks-fc2f6db4.webp"],["dum-dum","DUM DUM","KIDS","https://redeflixapi.autos/assets/channel-logos/live/dum-dum-cf1de338.webp"],["espn-1","ESPN 1","ESPN","https://redeflixapi.autos/assets/channel-logos/live/espn-1-7cdf1987.webp"],["espn-2","ESPN 2","ESPN","https://redeflixapi.autos/assets/channel-logos/live/espn-2-ac810758.webp"],["espn-3","ESPN 3","ESPN","https://redeflixapi.autos/assets/channel-logos/live/espn-3-80a4780a.webp"],["espn-4","ESPN 4","ESPN","https://redeflixapi.autos/assets/channel-logos/live/espn-4-e9e64412.webp"],["espn-5","ESPN 5","ESPN","https://redeflixapi.autos/assets/channel-logos/live/espn-5-20ee9936.webp"],["espn-6","ESPN 6","ESPN","https://redeflixapi.autos/assets/channel-logos/live/espn-6-1e6b3ae2.webp"],["estadio-tnt-sport-02-ppv","ESTADIO TNT SPORT 02 PPV","Variedades","https://redeflixapi.autos/assets/channel-logos/live/estadio-tnt-sport-02-ppv-b1078362.webp"],["euronews","EuroNews","Notícias","https://redeflixapi.autos/assets/channel-logos/live/euronews-6ec0323b.webp"],["fashion-tv","Fashion TV","Estilo de Vida","https://redeflixapi.autos/assets/channel-logos/live/fashion-tv-24a06d49.webp"],["film-arts","Film&Arts","Entretenimento","https://redeflixapi.autos/assets/channel-logos/live/film-arts-d4076ffb.webp"],["fishtv","FishTV","Esportes","https://redeflixapi.autos/assets/channel-logos/live/fishtv-f5ba5bcd.webp"],["food-network","Food network","Gastronomia","https://redeflixapi.autos/assets/channel-logos/live/food-network-79f8738a.webp"],["getv","GeTV","Esportes","https://redeflixapi.autos/assets/channel-logos/live/getv-99fe33dd.webp"],["globo-rj","Globo (RJ)","GLOBO","https://redeflixapi.autos/assets/channel-logos/live/globo-rj-46faaac7.webp"],["globo-sp","Globo (SP)","GLOBO","https://redeflixapi.autos/assets/channel-logos/live/globo-sp-46faaac7.webp"],["hallo-anime","Hallo Anime","KIDS","https://redeflixapi.autos/assets/channel-logos/live/hallo-anime-9dcced16.webp"],["hallo-classic","Hallo Classic","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/hallo-classic-741dbc77.webp"],["hallo-doc","Hallo Doc","Documentarios","https://redeflixapi.autos/assets/channel-logos/live/hallo-doc-29f65bdf.webp"],["hallo-movies","Hallo Movies","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/hallo-movies-9563f3ea.webp"],["hallo-series","Hallo Series","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/hallo-series-016613f9.webp"],["hbo","HBO","HBO","https://redeflixapi.autos/assets/channel-logos/live/hbo-b43b2632.webp"],["hbo-2","HBO 2","HBO","https://redeflixapi.autos/assets/channel-logos/live/hbo-2-69d0e1ca.webp"],["hbo-family","HBO Family","HBO","https://redeflixapi.autos/assets/channel-logos/live/hbo-family-ee89b517.webp"],["hbo-mundi","HBO Mundi","HBO","https://redeflixapi.autos/assets/channel-logos/live/hbo-mundi-9579ed43.webp"],["hbo-pop","HBO Pop","HBO","https://redeflixapi.autos/assets/channel-logos/live/hbo-pop-301d2e39.webp"],["hbo-signature","HBO Signature","HBO","https://redeflixapi.autos/assets/channel-logos/live/hbo-signature-a354b39c.webp"],["hbo-100062","HBO+","HBO","https://redeflixapi.autos/assets/channel-logos/live/hbo-100062-37326e43.webp"],["hgtv","HGTV","Variedades","https://redeflixapi.autos/assets/channel-logos/live/hgtv-6db81836.webp"],["history-1","History 1","Entretenimento","https://redeflixapi.autos/assets/channel-logos/live/history-1-b710bc36.webp"],["history-2","History 2","Entretenimento","https://redeflixapi.autos/assets/channel-logos/live/history-2-e9edf5d6.webp"],["hto-filmes","HTO Filmes","Filmes","https://redeflixapi.autos/assets/channel-logos/live/hto-filmes-4c6f4b00.webp"],["hto-gang","HTO GANG","Adultos","https://redeflixapi.autos/assets/channel-logos/live/hto-gang-a6acc022.webp"],["hto-kids","HTO Kids","KIDS","https://redeflixapi.autos/assets/channel-logos/live/hto-kids-d15d5359.webp"],["hto-milf","HTO MILF","Adultos","https://redeflixapi.autos/assets/channel-logos/live/hto-milf-d606635f.webp"],["hto-nitro","HTO Nitro","Entretenimento","https://redeflixapi.autos/assets/channel-logos/live/hto-nitro-c26628b1.webp"],["jp-news","JP News","Notícias","https://redeflixapi.autos/assets/channel-logos/live/jp-news-4424a4ad.webp"],["kuriakos-cine","Kuriakos Cine","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/kuriakos-cine-32923d05.webp"],["kuriakos-kids","Kuriakos Kids","KIDS","https://redeflixapi.autos/assets/channel-logos/live/kuriakos-kids-744b44ce.webp"],["kuriakos-tv","Kuriakos TV","Abertos","https://redeflixapi.autos/assets/channel-logos/live/kuriakos-tv-d26b6d02.webp"],["leo-e-lully-tv","Leo & Lully TV","KIDS","https://redeflixapi.autos/assets/channel-logos/live/leo-e-lully-tv-1fbd6548.webp"],["lifetime","Lifetime","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/lifetime-2d4cd77d.webp"],["nsports","NSports","Esportes","https://redeflixapi.autos/assets/channel-logos/live/nsports-26000d9c.webp"],["paramount-plus-1","Paramount+ 1","Paramount+","https://redeflixapi.autos/assets/channel-logos/live/paramount-plus-1-v1.webp"],["paramount-plus-2","Paramount+ 2","Paramount+","https://redeflixapi.autos/assets/channel-logos/live/paramount-plus-2-v1.webp"],["paramount-plus-3","Paramount+ 3","Paramount+","https://redeflixapi.autos/assets/channel-logos/live/paramount-plus-3-v1.webp"],["paramount-plus-4","Paramount+ 4","Paramount+","https://redeflixapi.autos/assets/channel-logos/live/paramount-plus-4-v1.webp"],["premiere-2","Premiere 2","Premiere","https://redeflixapi.autos/assets/channel-logos/live/premiere-2-f0b216a2.webp"],["premiere-3","Premiere 3","Premiere","https://redeflixapi.autos/assets/channel-logos/live/premiere-3-fc2f6426.webp"],["premiere-4","Premiere 4","Premiere","https://redeflixapi.autos/assets/channel-logos/live/premiere-4-088d4920.webp"],["premiere-5","Premiere 5","Premiere","https://redeflixapi.autos/assets/channel-logos/live/premiere-5-e94f102b.webp"],["premiere-6","PREMIERE 6","Variedades","https://redeflixapi.autos/assets/channel-logos/live/premiere-6-6d8e9f22.webp"],["premiere-7","PREMIERE 7","Variedades","https://redeflixapi.autos/assets/channel-logos/live/premiere-7-fece052d.webp"],["premiere-8","PREMIERE 8","Variedades","https://redeflixapi.autos/assets/channel-logos/live/premiere-8-5f991825.webp"],["premiere-1","Premiere Clubes","Premiere","https://redeflixapi.autos/assets/channel-logos/live/premiere-1-3d30b974.webp"],["primevideo-1","PRIME VIDEO 01","Filmes e Séries","https://redeflixapi.autos/assets/channel-logos/live/primevideo-1-94200a30.webp"],["record-rj","RECORD (RJ)","RECORD","https://redeflixapi.autos/assets/channel-logos/live/record-rj-c2c192f3.webp"],["record-sp","RECORD (SP)","RECORD","https://redeflixapi.autos/assets/channel-logos/live/record-sp-c2c192f3.webp"],["record-news","Record News","Notícias","https://redeflixapi.autos/assets/channel-logos/live/record-news-16fa8432.webp"],["recordtv-goias","RecordTV (Goiás","Record","https://redeflixapi.autos/assets/channel-logos/live/recordtv-goias-b98bc12f.webp"],["rede-brasil","Rede Brasil","Abertos","https://redeflixapi.autos/assets/channel-logos/live/rede-brasil-bb3033f0.webp"],["rede-gospel","Rede Gospel","Abertos","https://redeflixapi.autos/assets/channel-logos/live/rede-gospel-63787f2d.webp"],["rede-super","Rede Super","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/rede-super-21b9bdc1.webp"],["redetv-parana","RedeTV Paraná","Abertos","https://redeflixapi.autos/assets/channel-logos/live/redetv-parana-1e609abd.webp"],["redetv-plus","RedeTV+","Abertos","https://redeflixapi.autos/assets/channel-logos/live/redetv-plus-1e609abd.webp"],["sabor-arte","Sabor & Arte","Gastronomia","https://redeflixapi.autos/assets/channel-logos/live/sabor-arte-f675b6af.webp"],["sbt-rj","SBT (RJ)","SBT","https://redeflixapi.autos/assets/channel-logos/live/sbt-rj-e128c172.webp"],["sbt-sp","SBT (SP)","SBT","https://redeflixapi.autos/assets/channel-logos/live/sbt-sp-e128c172.webp"],["sbt-tv-aratu","SBT (TV Aratu)","SBT","https://redeflixapi.autos/assets/channel-logos/live/sbt-tv-aratu-49117a24.webp"],["sbt-interior","SBT Interior","SBT","https://redeflixapi.autos/assets/channel-logos/live/sbt-interior-7d83a3a5.webp"],["sbt-news","SBT News","Notícias","https://redeflixapi.autos/assets/channel-logos/live/sbt-news-8ca3b146.webp"],["sex-prive","Sex Privê","Adultos","https://redeflixapi.autos/assets/channel-logos/live/sex-prive-8dceae0c.webp"],["sexplay","SexPlay","Adultos","https://redeflixapi.autos/assets/channel-logos/live/sexplay-4f6696a1.webp"],["sony-movies","Sony Movies","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/sony-movies-8c70c348.webp"],["sony-one","Sony One","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/sony-one-af4f4f34.webp"],["space","Space","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/space-5f9eeba5.webp"],["sportv","SPORTV","Variedades","https://redeflixapi.autos/assets/channel-logos/live/sportv-b575c27c.webp"],["sportv-2","SPORTV 2","Variedades","https://redeflixapi.autos/assets/channel-logos/live/sportv-2-5fc2c645.webp"],["sportv-3","SPORTV 3","Variedades","https://redeflixapi.autos/assets/channel-logos/live/sportv-3-71b98b21.webp"],["tcm","TCM","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/tcm-ac7930e0.webp"],["terra-viva","Terra Viva","Abertos","https://redeflixapi.autos/assets/channel-logos/live/terra-viva-ddc32b30.webp"],["teste","teste","Canais","https://redeflixapi.autos/assets/channel-logos/live/teste-6ae12e56.webp"],["testestes","testestes","Canais","https://redeflixapi.autos/assets/channel-logos/live/testestes-6ae12e56.webp"],["tlc","TLC","Entretenimento","https://redeflixapi.autos/assets/channel-logos/live/tlc-7084db4c.webp"],["tnt","TNT","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/tnt-94013107.webp"],["tnt-novelas","TNT Novelas","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/tnt-novelas-5cad5acc.webp"],["tnt-series","TNT Series","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/tnt-series-4043fc1a.webp"],["tooncast","Tooncast","KIDS","https://redeflixapi.autos/assets/channel-logos/live/tooncast-008a647f.webp"],["tv-aparecida","TV Aparecida","Abertos","https://redeflixapi.autos/assets/channel-logos/live/tv-aparecida-ada54cd7.webp"],["tv-brasil","TV Brasil","Abertos","https://redeflixapi.autos/assets/channel-logos/live/tv-brasil-08885f99.webp"],["tv-cultura","TV Cultura","Variedades","https://redeflixapi.autos/assets/channel-logos/live/tv-cultura-0f53e8b7.webp"],["tv-evangelizar","TV Evangelizar","Abertos","https://redeflixapi.autos/assets/channel-logos/live/tv-evangelizar-a2f14582.webp"],["tv-gazeta","TV Gazeta","Abertos","https://redeflixapi.autos/assets/channel-logos/live/tv-gazeta-7acdca90.webp"],["tv-justica","TV Justiça","Abertos","https://redeflixapi.autos/assets/channel-logos/live/tv-justica-0827d1c8.webp"],["tv-novo-tempo","TV NOVO TEMPO","Variedades","https://redeflixapi.autos/assets/channel-logos/live/tv-novo-tempo-4d5626b9.webp"],["tv-pai-eterno","TV Pai Eterno","Abertos","https://redeflixapi.autos/assets/channel-logos/live/tv-pai-eterno-b052402b.webp"],["tv-ratimbum","TV Ratimbum","KIDS","https://redeflixapi.autos/assets/channel-logos/live/tv-ratimbum-662a11d2.webp"],["warner-tv","Warner TV","Filmes e Series","https://redeflixapi.autos/assets/channel-logos/live/warner-tv-a7b48ae8.webp"],["xsports","Xsports","Esportes","https://redeflixapi.autos/assets/channel-logos/live/xsports-11a5b8a2.webp"]];
-var g=(function(){var out=[];for(var k=0;k<SNAP.length;k++){var r0=SNAP[k];if(isTestChannel(r0[0],r0[1]))continue;out.push(makeChan(r0[0],r0[1],r0[2],r0[3]))}return out})();
 function y({kids:t}){
-  var allState=h.useState(g),all=allState[0],setAll=allState[1];
   var qState=h.useState(``),qText=qState[0],setQ=qState[1];
   var pillState=h.useState(`Todos`),pill=pillState[0],setPill=pillState[1];
   var selState=h.useState(null),sel=selState[0],setSel=selState[1];
   var tickState=h.useState(0),tick=tickState[0],setTick=tickState[1];
-  var loadedState=h.useState(false),loaded=loadedState[0],setLoaded=loadedState[1];
-  var errState=h.useState(false),loadErr=errState[0],setLoadErr=errState[1];
-  var slowState=h.useState(false),slow=slowState[0],setSlow=slowState[1];
+  var phState=h.useState({k:`idle`,n:0}),ph=phState[0],setPh=phState[1];
+  var phRef=h.useRef(ph); phRef.current=ph;
   var onlineState=h.useState(()=>navigator.onLine),online=onlineState[0],setOnline=onlineState[1];
-  var popState=h.useState(false),allowPop=popState[0],setAllowPop=popState[1];
   var isTv=(()=>{var saved=null;try{saved=localStorage.getItem(`ziezo-tv-v2`)}catch{}return i(navigator.userAgent,location.search,saved)})();
-  var playerRef=h.useRef(null),screenRef=h.useRef(null),iframeRef=h.useRef(null);
-  var focusVideo=()=>{var el=iframeRef.current;if(el)el.focus()};
+  var playerRef=h.useRef(null),screenRef=h.useRef(null),videoRef=h.useRef(null);
   var fsState=h.useState(false),isFs=fsState[0],setFs=fsState[1];
   var fsMsgState=h.useState(``),fsMsg=fsMsgState[0],setFsMsg=fsMsgState[1];
   h.useEffect(()=>{var fn=()=>setFs(document.fullscreenElement===screenRef.current);document.addEventListener(`fullscreenchange`,fn);return()=>document.removeEventListener(`fullscreenchange`,fn)},[]);
   h.useEffect(()=>(document.body.classList.toggle(`player-fullscreen`,isFs),()=>document.body.classList.remove(`player-fullscreen`)),[isFs]);
   h.useEffect(()=>{var on=()=>setOnline(true),off=()=>setOnline(false);window.addEventListener(`online`,on);window.addEventListener(`offline`,off);return()=>{window.removeEventListener(`online`,on);window.removeEventListener(`offline`,off)}},[]);
-  h.useEffect(()=>{var alive=true,ctrl=typeof AbortController===`function`?new AbortController():null;try{fetch(API_URL,{cache:`no-store`,signal:ctrl?ctrl.signal:undefined}).then(res=>res&&res.ok?res.json():null).then(data=>{if(!alive||!data||!Array.isArray(data.channels))return;var list=mapApi(data.channels);if(list.length>=10)setAll(list)}).catch(()=>{})}catch(_){}return()=>{alive=false;if(ctrl)try{ctrl.abort()}catch(_){}}},[]);
-  var goFs=async()=>{setFsMsg(``);try{var el=screenRef.current;if(!el)return;if(document.fullscreenElement){await document.exitFullscreen()}else if(el.requestFullscreen){await el.requestFullscreen()}else setFsMsg(`Use o botão de tela cheia dentro do player neste navegador.`)}catch(_){setFsMsg(`Não foi possível abrir a tela cheia. Tente o botão dentro do player.`)}};
+  h.useEffect(()=>{setSel(null);setPh({k:`idle`,n:0});setPill(`Todos`)},[t]);
+  var goFs=async()=>{setFsMsg(``);try{var el=screenRef.current;if(!el)return;if(document.fullscreenElement){await document.exitFullscreen()}else if(el.requestFullscreen){await el.requestFullscreen()}else setFsMsg(`Use o botão de tela cheia do vídeo neste navegador.`)}catch(_){setFsMsg(`Não foi possível abrir a tela cheia. Use o botão do vídeo.`)}};
   var goLandscape=async()=>{setFsMsg(``);try{var android=window.ZiezoAndroid;if(android&&android.landscape){android.landscape();if(!document.fullscreenElement&&screenRef.current&&screenRef.current.requestFullscreen)await screenRef.current.requestFullscreen();return}if(!document.fullscreenElement&&screenRef.current&&screenRef.current.requestFullscreen)await screenRef.current.requestFullscreen();var ori=window.screen.orientation;if(ori&&ori.lock)await ori.lock(`landscape`);else setFsMsg(`Gire o celular e ative a rotação automática.`)}catch(_){setFsMsg(`Ative a rotação automática e tente novamente.`)}};
-  h.useEffect(()=>{setSel(null);setPill(`Todos`);setAllowPop(false)},[t]);
-  h.useEffect(()=>{setLoaded(false);setLoadErr(false);setSlow(false);if(!sel)return;var id=setTimeout(()=>setSlow(true),2e4);return()=>clearTimeout(id)},[sel,tick]);
-  h.useEffect(()=>{if(!sel)return;var id=setInterval(()=>{try{var fr=iframeRef.current;if(fr&&fr.contentWindow)fr.contentWindow.postMessage({rfAdBudget:`state`,used:true},`*`)}catch(_){}},25);return()=>clearInterval(id)},[sel,tick]);
-  var pool=t?all.filter(ch=>ch.group===`Infantil`):all;
+  h.useEffect(function(){
+    if(!sel) return;
+    var video=videoRef.current; if(!video) return;
+    var dead=false,hls=null,timer=null,attempt=0,native=false;
+    var MAX=6;
+    var setK=function(k,n){ if(!dead) setPh({k:k,n:n||0}); };
+    var killHls=function(){ if(hls){ try{hls.destroy()}catch(_){} hls=null; } };
+    var killTimer=function(){ if(timer){ clearTimeout(timer); timer=null; } };
+    var tryPlay=function(){
+      if(dead) return;
+      var p=null;
+      try{ p=video.play(); }catch(_){ setK(`blocked`,0); return; }
+      if(p&&typeof p.catch===`function`) p.catch(function(){ if(!dead) setK(`blocked`,0); });
+    };
+    var retry=function(){
+      if(dead) return;
+      killTimer(); killHls(); native=false;
+      attempt++;
+      if(attempt>MAX){ setK(`error`,attempt); return; }
+      setK(`retry`,attempt);
+      timer=setTimeout(function(){ try{video.pause()}catch(_){}; start(); }, Math.min(8000, 1500*attempt));
+    };
+    var onPlaying=function(){ if(dead) return; attempt=0; setK(`playing`,0); };
+    var onWaiting=function(){ if(dead||attempt>0) return; if(phRef.current&&phRef.current.k===`playing`) setK(`loading`,0); };
+    var onNativeErr=function(){ if(!dead&&native) retry(); };
+    var start=function(){
+      if(dead) return;
+      killTimer(); killHls();
+      setK(attempt?`retry`:`loading`,attempt);
+      loadHls().then(function(Hls){
+        if(dead) return;
+        if(Hls&&Hls.isSupported()){
+          hls=new Hls({
+            enableWorker:true,
+            lowLatencyMode:false,
+            backBufferLength:30,
+            maxBufferLength:24,
+            maxMaxBufferLength:60,
+            liveSyncDurationCount:3,
+            manifestLoadingTimeOut:12000,
+            manifestLoadingMaxRetry:1,
+            levelLoadingTimeOut:12000,
+            fragLoadingTimeOut:20000,
+            startFragPrefetch:false
+          });
+          hls.on(Hls.Events.MANIFEST_PARSED,function(){ if(!dead) tryPlay(); });
+          hls.on(Hls.Events.ERROR,function(ev,data){
+            if(dead||!data||!data.fatal) return;
+            if(data.type===Hls.ErrorTypes.MEDIA_ERROR&&attempt<2){ try{hls.recoverMediaError()}catch(_){}; return; }
+            retry();
+          });
+          hls.attachMedia(video);
+          hls.loadSource(sel.url);
+        } else if(video.canPlayType(`application/vnd.apple.mpegurl`)){
+          native=true;
+          video.src=sel.url;
+          try{video.load()}catch(_){}
+          tryPlay();
+        } else {
+          setK(`error`,0);
+        }
+      }).catch(function(){ retry(); });
+    };
+    video.addEventListener(`playing`,onPlaying);
+    video.addEventListener(`waiting`,onWaiting);
+    video.addEventListener(`error`,onNativeErr);
+    start();
+    return function(){
+      dead=true; killTimer(); killHls();
+      video.removeEventListener(`playing`,onPlaying);
+      video.removeEventListener(`waiting`,onWaiting);
+      video.removeEventListener(`error`,onNativeErr);
+      try{video.pause()}catch(_){}
+      try{video.removeAttribute(`src`);video.load()}catch(_){}
+    };
+  },[sel,tick]);
+  var pool=t?ALL.filter(ch=>ch.group===`Infantil`):ALL;
   var pills=[`Todos`].concat(CATS).filter(cat=>cat===`Todos`||pool.some(ch=>ch.group===cat));
   var active=pills.indexOf(pill)>=0?pill:`Todos`;
   var qn=Q(qText.trim());
-  var shown=pool.filter(ch=>(active===`Todos`||ch.group===active)&&(!qn||Q(ch.name).includes(qn)||Q(ch.category).includes(qn)||Q(ch.group).includes(qn)));
-  var openChannel=ch=>{setAllowPop(false);setSel(ch);setTick(0);requestAnimationFrame(()=>{if(playerRef.current)playerRef.current.scrollIntoView({block:`start`,behavior:`smooth`})})};
+  var shown=pool.filter(ch=>(active===`Todos`||ch.group===active)&&(!qn||Q(ch.name).includes(qn)||Q(ch.group).includes(qn)));
+  var openChannel=ch=>{
+    setPh({k:`loading`,n:0});
+    setSel(ch);
+    setTick(0);
+    requestAnimationFrame(()=>{if(playerRef.current)playerRef.current.scrollIntoView({block:`start`,behavior:`smooth`})});
+  };
+  var tapPlay=()=>{var v=videoRef.current;if(!v)return;setPh({k:`loading`,n:0});try{var p=v.play();if(p&&typeof p.catch===`function`)p.catch(function(){setPh({k:`blocked`,n:0})})}catch(_){setPh({k:`blocked`,n:0})}};
   var kids2=shown.map(ch=>h.createElement(`button`,{key:ch.id,className:`live-channel `+(sel&&sel.id===ch.id?`selected`:``),onClick:()=>openChannel(ch),'aria-pressed':!!(sel&&sel.id===ch.id)},
-    h.createElement(`div`,{className:`live-logo`},ch.logo?h.createElement(`img`,{src:ch.logo,alt:``,loading:`lazy`,decoding:`async`,onError:ev=>{ev.currentTarget.style.display=`none`}}):h.createElement(o,{})),
+    h.createElement(`div`,{className:`live-logo`},h.createElement(`b`,null,ch.init)),
     h.createElement(`strong`,null,ch.name),
     h.createElement(`span`,null,ch.category),
     h.createElement(`span`,{className:`live-watch`},h.createElement(a,{size:14}),`Assistir`)));
@@ -84,30 +160,22 @@ function y({kids:t}){
       h.createElement(`div`,{className:`section-head`},
         h.createElement(`div`,null,h.createElement(`span`,{className:`live-badge`},`AO VIVO`),h.createElement(`h2`,null,sel.name)),
         h.createElement(`div`,{className:`live-player-actions`},
-          h.createElement(`button`,{className:`secondary`,onClick:()=>setTick(v=>v+1),'aria-label':`Recarregar canal`},h.createElement(u,{size:16}),h.createElement(`span`,null,`Recarregar`)),
+          h.createElement(`button`,{className:`secondary`,onClick:()=>{setPh({k:`loading`,n:0});setTick(v=>v+1)},'aria-label':`Recarregar canal`},h.createElement(u,{size:16}),h.createElement(`span`,null,`Recarregar`)),
           h.createElement(`button`,{className:`secondary`,onClick:()=>void goLandscape(),'aria-label':`Assistir na horizontal`},h.createElement(e,{size:16}),h.createElement(`span`,null,`Horizontal`)),
-          h.createElement(`button`,{className:`secondary close-live-player`,onClick:()=>setSel(null)},`Fechar`))),
-      h.createElement(`div`,{className:`tv-player-help live-playback-help`},
-        h.createElement(`p`,null,`Toque em Assistir dentro do player. Se ele não iniciar, permita pop-ups ou abra no navegador.`),
-        h.createElement(`a`,{href:sel.embedUrl,target:`_blank`,rel:`noopener noreferrer`},`Abrir no navegador`),
-        h.createElement(`button`,{className:`secondary`,onClick:focusVideo},`Controlar vídeo`),
-        h.createElement(`button`,{className:`secondary`,'aria-pressed':allowPop,onClick:()=>{setAllowPop(v=>!v);setTick(v=>v+1)}},allowPop?`Voltar ao modo protegido`:`Permitir pop-ups sem sair do Ziezo`),
-        allowPop&&h.createElement(`small`,{role:`status`},`Pop-ups permitidos em outra aba. Saída da página do Ziezo e downloads continuam bloqueados.`)),
-      slow&&h.createElement(`div`,{className:`embed-feedback`,role:`status`},h.createElement(`p`,null,`Se o vídeo continuar carregando, tente Recarregar. O carregamento da página não confirma a transmissão.`)),
+          h.createElement(`button`,{className:`secondary close-live-player`,onClick:()=>{setSel(null);setPh({k:`idle`,n:0})}},`Fechar`))),
       h.createElement(`div`,{className:`live-screen`,ref:screenRef},
         h.createElement(`button`,{className:`live-fullscreen`,onClick:()=>void goFs(),'aria-label':isFs?`Sair da tela cheia`:`Abrir tela cheia`},isFs?h.createElement(ee,{size:18}):h.createElement(l,{size:18}),h.createElement(`span`,null,isFs?`Sair`:`Tela cheia`)),
-        !loaded&&!loadErr&&!slow&&h.createElement(`p`,{role:`status`},online?slow?`A página do player está demorando para responder.`:`Abrindo a página do player externo…`:`Sem conexão com a internet.`),
-        loadErr&&h.createElement(`p`,{role:`alert`},`Não foi possível carregar a página deste canal.`),
-        h.createElement(`iframe`,{loading:`eager`,ref:iframeRef,src:`${sel.embedUrl}`,title:`${sel.name} ao vivo`,allow:`autoplay; encrypted-media; fullscreen; picture-in-picture`,allowFullScreen:true,referrerPolicy:`strict-origin-when-cross-origin`,onLoad:()=>setLoaded(true),onError:()=>{setLoadErr(true);setLoaded(false)}},`${sel.id}-${tick}`)),
+        h.createElement(`video`,{ref:videoRef,className:`live-video`,controls:true,playsInline:true,autoPlay:true,preload:`auto`,title:`${sel.name} ao vivo`},`Seu navegador não suporta vídeo ao vivo.`),
+        ph&&ph.k===`blocked`&&h.createElement(`div`,{className:`live-hls-msg`},h.createElement(`button`,{type:`button`,onClick:tapPlay},`▶ Toque para assistir`)),
+        (ph&&(ph.k===`loading`||ph.k===`retry`))&&h.createElement(`div`,{className:`live-hls-msg`,role:`status`},h.createElement(`span`,{className:`live-hls-dot`}),ph.k===`retry`?`Reconectando ao sinal… (${ph.n}/6)`:`Conectando ao canal…`),
+        ph&&ph.k===`error`&&h.createElement(`div`,{className:`live-hls-msg is-error`,role:`alert`},`Não foi possível carregar este canal agora.`,h.createElement(`button`,{type:`button`,onClick:()=>{setPh({k:`loading`,n:0});setTick(v=>v+1)}},`Tentar de novo`))),
       h.createElement(`small`,null,
-        slow&&!loaded&&!loadErr&&h.createElement(`span`,{role:`status`},`O player está demorando. Tente Recarregar ou Abrir no navegador. `),
         fsMsg&&h.createElement(`span`,{role:`alert`},fsMsg,` `),
-        loaded?`Página externa carregada; use os controles dentro do player. `:` `,
-        `A disponibilidade do canal, o áudio e os anúncios pertencem ao RedeFlix. `,
+        `Transmissão ao vivo direto no player; use os controles do vídeo para pausar, mudar o volume ou abrir em tela cheia. `,
         !online&&h.createElement(`span`,{role:`alert`},`O aparelho está sem conexão.`))),
     h.createElement(`div`,{className:`search-field`},h.createElement(n,{}),h.createElement(`input`,{value:qText,onChange:ev=>setQ(ev.target.value),placeholder:`Buscar canal…`,'aria-label':`Buscar canal ao vivo`})),
     h.createElement(`div`,{className:`live-categories live-filters-minimal`,'aria-label':`Categorias de canais`},pills.map(cat=>h.createElement(`button`,{key:cat,className:active===cat?`is-active`:``,'aria-pressed':active===cat,onClick:()=>setPill(cat)},cat))),
-    h.createElement(`p`,{className:`live-count`},shown.length,` `,shown.length===1?`canal disponível`:`canais disponíveis`,` no catálogo RedeFlix`),
+    h.createElement(`p`,{className:`live-count`},shown.length,` `,shown.length===1?`canal disponível`:`canais disponíveis`),
     h.createElement(`div`,{className:`live-grid`},kids2),
     !shown.length&&h.createElement(`p`,{role:`status`},`Nenhum canal encontrado. Tente outro nome ou categoria.`));
 }
