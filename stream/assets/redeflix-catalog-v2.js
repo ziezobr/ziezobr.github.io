@@ -1,5 +1,5 @@
 /*!
- * redeflix-catalog-v1.js — "ZiezoRedeFlixCatalog"
+ * redeflix-catalog-v2.js — "ZiezoRedeFlixCatalog"
  * ---------------------------------------------------------------------------
  * Dependency-free progressive enhancer that reskins the ZIEZO Stream SPA with
  * the RedeFlix catalog layout. Load it as a classic deferred script AFTER the
@@ -11,14 +11,17 @@
  * siblings of React-managed content. Everything is idempotent and guarded by
  * data attributes, so re-renders are healed on the next MutationObserver pass.
  *
- * DOM CONTRACT (hooks for redeflix-theme-v1.css)
+ * DOM CONTRACT (hooks for redeflix-theme-v2.css)
  *   body.rf-mode                         added once catalog cards/sections exist
  *   body[data-rf-view]                   home|movies|series|search|list|live|downloads|browse|loading|other
- *   body > header#rf-topbar.rf-topbar    topbar (.rf-topbar-inner.rf-container, .rf-brand,
- *                                        .rf-nav > .rf-nav-link[data-rf-nav].active[aria-current],
- *                                        .rf-actions > .rf-btn.rf-btn-ghost.rf-btn-login / .rf-btn.rf-btn-primary.rf-btn-plan)
- *   body > div#rf-subbar.rf-subbar       .rf-tabs > .rf-tab[data-rf-tab].active[aria-pressed],
- *                                        form.rf-search > .rf-search-input + .rf-search-btn
+ *   body > header#rf-topbar.rf-topbar    single bar: .rf-topbar-inner.rf-container
+ *                                        > button.rf-brand[data-rf-nav=home] > span.rf-brand-mark > img
+ *                                                                           + span.rf-brand-text > span.rf-brand-sub
+ *                                        > .rf-nav > .rf-nav-link[data-rf-nav].active[aria-current]
+ *                                        > form.rf-search > .rf-search-icon + input.rf-search-input + button.rf-search-btn
+ *                                        > .rf-actions > button.rf-btn.rf-btn-ghost.rf-btn-search
+ *                                                      + button.rf-btn.rf-btn-ghost.rf-btn-login
+ *                                                      + button.rf-btn.rf-btn-primary.rf-btn-plan
  *   main > section#rf-dashboard.rf-dashboard   (only while view === home)
  *       .rf-pagehead > .rf-pagehead-title / .rf-pagehead-subtitle / .rf-pagehead-meta
  *       .rf-stats > article.rf-stat[data-rf-stat=movies|series|doramas|total]
@@ -37,8 +40,8 @@
  *
  * Injected <style id="rf-catalog-safety-style"> (last in <head>): modal z-index
  * above the fixed chrome + a @media-only fallback that wraps the injected
- * topbar/subbar on narrow viewports using the theme's --rf-topbar-h /
- * --rf-subbar-h tokens. Desktop layout stays 100% owned by redeflix-theme-v1.css.
+ * topbar on narrow viewports using the theme's --rf-topbar-h token. Desktop
+ * layout stays 100% owned by redeflix-theme-v2.css.
  * ---------------------------------------------------------------------------
  */
 (function () {
@@ -47,7 +50,7 @@
   var existing = window.ZiezoRedeFlixCatalog;
   if (existing && typeof existing.destroy === 'function' && !existing.destroyed) return;
 
-  var VERSION = '1.0.0';
+  var VERSION = '2.0.0';
   var BODY_CLASS = 'rf-mode';
   var STYLE_ID = 'rf-catalog-safety-style';
   var BOOT_GRACE_MS = 6000;      // if the catalog never renders, enhance the shell anyway
@@ -89,14 +92,6 @@
     { id: 'list', label: 'Minha Lista', icon: 'heart' }
   ];
 
-  var TAB_ITEMS = [
-    { id: 'home', label: 'Dashboard', icon: 'gauge' },
-    { id: 'movies', label: 'Filmes', icon: 'film' },
-    { id: 'series', label: 'Séries', icon: 'tv' },
-    { id: 'anime', label: 'Animes', icon: 'spark' },
-    { id: 'dorama', label: 'Doramas', icon: 'heart' }
-  ];
-
   var STAT_DEFS = [
     { key: 'movies', icon: 'film', tone: 'red', label: 'Filmes disponíveis' },
     { key: 'series', icon: 'tv', tone: 'blue', label: 'Séries & Animes' },
@@ -129,8 +124,9 @@
   };
 
   var refs = {
-    topbar: null, subbar: null, dashboard: null, nav: null, account: null, support: null,
-    searchForm: null, searchInput: null, navLinks: {}, tabs: {}, stats: {}
+    topbar: null, dashboard: null, nav: null, account: null, support: null,
+    searchForm: null, searchInput: null, searchBtn: null, brand: null,
+    navLinks: {}, stats: {}
   };
 
   /* ---------------------------------------------------------------- helpers */
@@ -366,7 +362,7 @@
     var target = main.querySelector('.rf-section[data-rf-section], [data-rf-section]');
     if (!target || !target.scrollIntoView) { scrollTop(); return; }
     var offset = 0;
-    var bars = [refs.topbar, refs.subbar];
+    var bars = [refs.topbar];
     for (var i = 0; i < bars.length; i++) {
       if (bars[i] && bars[i].getBoundingClientRect) {
         var r = bars[i].getBoundingClientRect();
@@ -378,14 +374,21 @@
     catch (e) { try { window.scrollTo(0, y); } catch (e2) {} }
   }
 
-  function goSearch(query) {
+  function goSearch(query, focus) {
     var q = query == null ? '' : String(query);
     openSearchView(function (input) {
       if (!input) return;
       setReactInput(input, q);
+      if (focus) { try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} } }
       scrollTop();
       scheduleSync(120);
     });
+  }
+
+  // Compact search trigger (shown when the inline field is collapsed on narrow screens).
+  function onSearchToggle() {
+    var q = refs.searchInput ? String(refs.searchInput.value || '').trim() : '';
+    goSearch(q, true);
   }
 
   // cat: 'all' | 'movie' | 'tv' | 'anime' | 'dorama'
@@ -428,14 +431,6 @@
     if (id === 'live' || id === 'list') {
       if (clickNav(id)) { scrollTop(); scheduleSync(200); }
     }
-  }
-
-  function onTab(id) {
-    if (id === 'home') { goHome(); return; }
-    if (id === 'movies') { goCategory('movie'); return; }
-    if (id === 'series') { goCategory('tv'); return; }
-    if (id === 'anime') { goCategory('anime'); return; }
-    if (id === 'dorama') { goCategory('dorama'); return; }
   }
 
   function onAccount() {
@@ -483,12 +478,34 @@
 
   /* ------------------------------------------------------- chrome builders */
 
+  function buildSearchForm() {
+    var form = make('form', 'rf-search search-form', { role: 'search', 'aria-label': 'Buscar no catálogo', 'data-rf-search-form': '1' });
+    var ico = make('span', 'rf-search-icon', { 'aria-hidden': 'true' });
+    ico.innerHTML = iconHtml('search', 16);
+    var input = make('input', 'rf-search-input', {
+      type: 'search', name: 'q', placeholder: 'Buscar filmes, séries...',
+      'aria-label': 'Buscar filmes, séries, animes e doramas no catálogo',
+      autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'search'
+    });
+    var submit = make('button', 'rf-search-btn', { type: 'submit', 'aria-label': 'Buscar' });
+    submit.innerHTML = iconHtml('search', 15);
+    form.appendChild(ico);
+    form.appendChild(input);
+    form.appendChild(submit);
+    form.addEventListener('submit', onSearchSubmit);
+    refs.searchForm = form;
+    refs.searchInput = input;
+    return form;
+  }
+
+  // One single bar: original ZIEZO logo + nav + search + account/support actions.
   function buildTopbar() {
     var header = make('header', 'rf-topbar topbar', { id: 'rf-topbar', 'data-rf-chrome': 'topbar', role: 'banner' });
     var inner = make('div', 'rf-topbar-inner rf-container topbar-inner');
 
     var brand = make('button', 'rf-brand rf-logo', { type: 'button', 'data-rf-nav': 'home', 'aria-label': 'ZIEZO Stream — ir para o início' });
-    brand.innerHTML = iconHtml('bolt', 22) + '<span class="rf-brand-text">ZIEZO<span class="rf-brand-sub">stream</span></span>';
+    brand.innerHTML = '<span class="rf-brand-mark" aria-hidden="true"><img src="/stream/ziezo-logo.png" alt="" draggable="false"></span>' +
+      '<span class="rf-brand-text">ZIEZO<span class="rf-brand-sub">STREAM</span></span>';
     brand.addEventListener('click', function () { onNav('home'); });
 
     var nav = make('nav', 'rf-nav nav-links', { 'aria-label': 'Navegação principal do catálogo' });
@@ -503,67 +520,35 @@
       })(NAV_ITEMS[i]);
     }
 
+    var search = buildSearchForm();
+
     var actions = make('div', 'rf-actions topbar-actions');
+    var searchBtn = make('button', 'rf-btn rf-btn-ghost rf-btn-search', { type: 'button', 'data-rf-action': 'search', 'aria-label': 'Buscar no catálogo' });
+    searchBtn.innerHTML = iconHtml('search', 16);
+    searchBtn.addEventListener('click', onSearchToggle);
     var account = make('button', 'rf-btn rf-btn-ghost rf-btn-login btn-login', { type: 'button', 'data-rf-action': 'account', 'aria-label': 'Entrar na sua conta Ziezo' });
     account.innerHTML = iconHtml('user', 16) + '<span class="rf-btn-label">Entrar</span>';
     account.addEventListener('click', onAccount);
     var support = make('button', 'rf-btn rf-btn-primary rf-btn-plan btn-plan', { type: 'button', 'data-rf-action': 'support', 'aria-label': 'Apoiar o ZIEZO Stream via Pix' });
     support.innerHTML = iconHtml('heart', 16) + '<span class="rf-btn-label">Apoiar</span>';
     support.addEventListener('click', onSupport);
+    actions.appendChild(searchBtn);
     actions.appendChild(account);
     actions.appendChild(support);
 
     inner.appendChild(brand);
     inner.appendChild(nav);
+    inner.appendChild(search);
     inner.appendChild(actions);
     header.appendChild(inner);
 
     refs.topbar = header;
+    refs.brand = brand;
     refs.nav = nav;
     refs.account = account;
     refs.support = support;
+    refs.searchBtn = searchBtn;
     return header;
-  }
-
-  function buildSubbar() {
-    var bar = make('div', 'rf-subbar catalog-subbar', { id: 'rf-subbar', 'data-rf-chrome': 'subbar' });
-    var inner = make('div', 'rf-subbar-inner rf-container subbar-layout');
-
-    var tabs = make('div', 'rf-tabs category-tabs', { role: 'group', 'aria-label': 'Categorias do catálogo' });
-    refs.tabs = {};
-    for (var i = 0; i < TAB_ITEMS.length; i++) {
-      (function (item) {
-        var b = make('button', 'rf-tab cat-tab', { type: 'button', 'data-rf-tab': item.id, 'aria-pressed': 'false' });
-        b.innerHTML = iconHtml(item.icon, 15) + '<span class="rf-tab-label">' + item.label + '</span>';
-        b.addEventListener('click', function () { onTab(item.id); });
-        tabs.appendChild(b);
-        refs.tabs[item.id] = b;
-      })(TAB_ITEMS[i]);
-    }
-
-    var form = make('form', 'rf-search search-form', { role: 'search', 'aria-label': 'Buscar no catálogo', 'data-rf-search-form': '1' });
-    var ico = make('span', 'rf-search-icon', { 'aria-hidden': 'true' });
-    ico.innerHTML = iconHtml('search', 16);
-    var input = make('input', 'rf-search-input', {
-      type: 'search', name: 'q', placeholder: 'Buscar filmes, séries, animes...',
-      'aria-label': 'Buscar filmes, séries, animes e doramas no catálogo',
-      autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'search'
-    });
-    var submit = make('button', 'rf-search-btn', { type: 'submit' });
-    submit.textContent = 'Buscar';
-    form.appendChild(ico);
-    form.appendChild(input);
-    form.appendChild(submit);
-    form.addEventListener('submit', onSearchSubmit);
-
-    inner.appendChild(tabs);
-    inner.appendChild(form);
-    bar.appendChild(inner);
-
-    refs.subbar = bar;
-    refs.searchForm = form;
-    refs.searchInput = input;
-    return bar;
   }
 
   function buildDashboard() {
@@ -624,33 +609,23 @@
     '#root .premium-stream .modal.player-modal{min-height:0!important}',
     '#root .premium-stream .modal:not(.player-modal){min-height:0!important}',
     'body.rf-mode .modal-shade{z-index:100000!important}',
-    '@media (max-width:1279px){',
-    'body.rf-mode #rf-topbar .rf-topbar-inner{gap:12px}',
-    'body.rf-mode #rf-topbar .rf-nav{gap:2px;padding:4px}',
-    'body.rf-mode #rf-topbar .rf-nav-link{padding:0 9px;gap:5px;font-size:12.5px}',
-    'body.rf-mode #rf-topbar .rf-btn{padding:0 11px;gap:6px;font-size:12.5px}',
-    'body.rf-mode #rf-topbar .rf-actions{gap:6px}',
-    '}',
-    '@media (max-width:1100px){',
+    // Fallback heights/rows in case the theme sheet is missing; the theme itself
+    // declares the same tokens on `html body.rf-mode` (higher specificity).
+    'body.rf-mode{--rf-topbar-h:68px}',
+    '@media (max-width:1180px){',
     'body.rf-mode{--rf-topbar-h:100px}',
-    'body.rf-mode #rf-topbar .rf-topbar-inner{display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:6px 10px}',
-    'body.rf-mode #rf-topbar .rf-brand{order:1}',
-    'body.rf-mode #rf-topbar .rf-actions{order:2;margin-left:auto}',
+    'body.rf-mode #rf-topbar .rf-topbar-inner{display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:4px 10px}',
+    'body.rf-mode #rf-topbar .rf-brand{order:1;height:48px}',
+    'body.rf-mode #rf-topbar .rf-actions{order:2;height:48px;margin-left:auto}',
+    'body.rf-mode #rf-topbar .rf-search{display:none}',
+    'body.rf-mode #rf-topbar .rf-btn-search{display:inline-flex}',
     'body.rf-mode #rf-topbar .rf-nav{order:3;flex:1 1 100%;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}',
     'body.rf-mode #rf-topbar .rf-nav::-webkit-scrollbar{display:none}',
     '}',
-    '@media (max-width:760px){',
-    'body.rf-mode{--rf-subbar-h:92px}',
-    'body.rf-mode #rf-subbar .rf-subbar-inner{flex-wrap:wrap;align-content:center;gap:8px 10px}',
-    'body.rf-mode #rf-subbar .rf-tabs{order:1;flex:1 1 100%}',
-    'body.rf-mode #rf-subbar .rf-search{order:2;flex:1 1 100%;max-width:none}',
-    '}',
-    '@media (max-width:480px){',
+    '@media (max-width:640px){',
     'body.rf-mode{--rf-topbar-h:96px}',
     'body.rf-mode #rf-topbar .rf-btn{min-height:36px;padding:0 10px;font-size:12px;gap:5px}',
     'body.rf-mode #rf-topbar .rf-brand-text{font-size:18px}',
-    'body.rf-mode #rf-topbar .rf-brand .rf-icon{width:21px;height:21px}',
-    'body.rf-mode #rf-topbar .rf-nav{padding:3px}',
     'body.rf-mode #rf-topbar .rf-nav-link{min-height:32px}',
     '}'
   ].join('\n');
@@ -665,25 +640,22 @@
   }
 
   function unmountChrome() {
-    var nodes = [refs.topbar, refs.subbar, refs.dashboard];
+    var nodes = [refs.topbar, refs.dashboard];
     for (var i = 0; i < nodes.length; i++) {
       if (nodes[i] && nodes[i].parentNode) nodes[i].parentNode.removeChild(nodes[i]);
     }
-    refs.topbar = refs.subbar = refs.dashboard = refs.nav = refs.account = refs.support = null;
-    refs.searchForm = refs.searchInput = null;
+    refs.topbar = refs.dashboard = refs.nav = refs.account = refs.support = null;
+    refs.searchForm = refs.searchInput = refs.searchBtn = refs.brand = null;
     refs.navLinks = {};
-    refs.tabs = {};
     refs.stats = {};
   }
 
   function mountChrome() {
     removeAll('[data-rf-chrome]');
     var top = buildTopbar();
-    var sub = buildSubbar();
     buildDashboard();
     var body = document.body;
     body.insertBefore(top, body.firstChild || null);
-    body.insertBefore(sub, top.nextSibling || null);
     ensureStyle();
   }
 
@@ -897,29 +869,25 @@
     var pix = document.querySelector('.zo-pix-action, .zo-pix, .zo-pix-shortcut');
     setVisible(refs.support, !!pix);
 
-    // Subbar: catalog chrome — hidden on TV ao vivo / APK pages.
-    if (refs.subbar) setVisible(refs.subbar, !(view === 'live' || view === 'downloads'));
-    for (i = 0; i < TAB_ITEMS.length; i++) {
-      var tid = TAB_ITEMS[i].id;
-      setVisible(refs.tabs[tid], !!(tid === 'home' ? avail.home : avail[tid]));
-    }
+    // Search: only when the app actually offers a search view.
     if (refs.searchForm) setVisible(refs.searchForm, hasSearch);
+    if (refs.searchBtn) setVisible(refs.searchBtn, hasSearch);
 
-    // Active states (topbar links + category pills).
-    var activeNav = null, activeTab = null;
-    if (view === 'home') { activeNav = 'catalog'; activeTab = 'home'; }
+    // Active state (topbar links).
+    var activeNav = null;
+    if (view === 'home') activeNav = 'catalog';
     else if (view === 'live') activeNav = 'live';
     else if (view === 'list') activeNav = 'list';
     else {
       var sel = getCategorySelect();
       var cv = sel ? sel.value : '';
-      if (cv === 'movie') { activeTab = 'movies'; activeNav = 'movies'; }
-      else if (cv === 'tv') { activeTab = 'series'; activeNav = 'series'; }
-      else if (cv === 'anime') { activeTab = 'anime'; activeNav = 'anime'; }
-      else if (cv === 'dorama') { activeTab = 'dorama'; activeNav = 'dorama'; }
+      if (cv === 'movie') activeNav = 'movies';
+      else if (cv === 'tv') activeNav = 'series';
+      else if (cv === 'anime') activeNav = 'anime';
+      else if (cv === 'dorama') activeNav = 'dorama';
       else if (!sel) {
-        if (view === 'movies') { activeTab = 'movies'; activeNav = 'movies'; }
-        else if (view === 'series') { activeTab = 'series'; activeNav = 'series'; }
+        if (view === 'movies') activeNav = 'movies';
+        else if (view === 'series') activeNav = 'series';
       }
     }
     for (i = 0; i < NAV_ITEMS.length; i++) {
@@ -932,17 +900,6 @@
       if (nOn) { if (btn.getAttribute('aria-current') !== 'page') btn.setAttribute('aria-current', 'page'); }
       else if (btn.hasAttribute('aria-current')) btn.removeAttribute('aria-current');
     }
-    for (i = 0; i < TAB_ITEMS.length; i++) {
-      var id = TAB_ITEMS[i].id;
-      var tab = refs.tabs[id];
-      if (!tab) continue;
-      var tOn = id === activeTab;
-      setClass(tab, 'active', tOn);
-      setClass(tab, 'is-active', tOn);
-      var pressed = tOn ? 'true' : 'false';
-      if (tab.getAttribute('aria-pressed') !== pressed) tab.setAttribute('aria-pressed', pressed);
-    }
-
     // Keep our search box in sync with Ziezo's own search field.
     if (refs.searchInput) {
       var zi = ziezoSearchInput();

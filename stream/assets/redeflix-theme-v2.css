@@ -1,19 +1,19 @@
 /* ==========================================================================
-   ZIEZO Stream · RedeFlix Theme v1
-   File: stream/assets/redeflix-theme-v1.css  (self-contained, no remote assets)
+   ZIEZO Stream · RedeFlix Theme v2
+   File: stream/assets/redeflix-theme-v2.css  (self-contained, no remote assets)
 
    Reskins the ZIEZO Stream SPA with the RedeFlix catalog look:
-   near-black canvas, RedeFlix red accent, flat dark topbar + subbar with pill
-   tabs and search, stat cards, section header rows, 6-column poster grid with
-   type badges (Filme/Série/Anime/Dorama), "HD · VOD/Episódios" sublines,
-   clean detail/player modals and a minimal footer.
+   near-black canvas, ZIEZO warm gold accent (#dabe83), ONE dark topbar (logo +
+   nav + search + actions), stat cards, section header rows, 6-column poster
+   grid with type badges (Filme/Série/Anime/Dorama), "HD · VOD/Episódios"
+   sublines, clean detail/player modals and a minimal footer.
 
    Works in two layers:
    1. Always on — restyles the Ziezo shell (header, dock, rails, catalog grid,
       cards, modals, footer) so the catalog looks like RedeFlix even without JS.
-   2. body.rf-mode — added by redeflix-catalog-v1.js (companion enhancer). Only
+   2. body.rf-mode — added by redeflix-catalog-v2.js (companion enhancer). Only
       then do we hide Ziezo-only chrome/clutter and show the .rf-* chrome the
-      enhancer injects (#rf-topbar, #rf-subbar, #rf-dashboard, .rf-badge,
+      enhancer injects (#rf-topbar, #rf-dashboard, .rf-badge,
       .rf-subline, .rf-more, .rf-legacy markers).
 
    TV mode (.cinema.tv-mode) is never touched: every Ziezo rule is scoped to
@@ -41,10 +41,11 @@
   --rf-text: #f7f7f8;
   --rf-muted: #a8afbd;
   --rf-muted-2: #707889;
-  --rf-red: #fa1228;            /* RedeFlix brand red (≈ #e11d2e) */
-  --rf-red-2: #ff4456;
-  --rf-red-deep: #d4051d;
-  --rf-red-deeper: #c50519;
+  --rf-red: #dabe83;            /* ZIEZO warm gold accent */
+  --rf-red-2: #ead7ae;
+  --rf-red-deep: #b89b62;
+  --rf-red-deeper: #9c8150;
+  --rf-on-accent: #17130b;      /* text/icon on gold fills */
   --rf-blue: #2f7ff0;           /* Série badge */
   --rf-blue-soft: #38bdf8;
   --rf-amber: #f59e0b;          /* Anime badge / gold stat */
@@ -62,9 +63,8 @@
   --rf-gutter: clamp(16px, 4vw, 48px);
   --rf-gutter-m: 16px;
 
-  /* fixed bars — rf-mode chrome injected by redeflix-catalog-v1.js */
+  /* fixed bar — rf-mode chrome injected by redeflix-catalog-v1.js */
   --rf-topbar-h: 68px;
-  --rf-subbar-h: 62px;
   /* legacy Ziezo header height (fallback when the enhancer is absent) */
   --rf-header-h: 64px;
   --rf-header-h-m: 58px;
@@ -83,21 +83,19 @@
   :root { --rf-cols: 4; }
 }
 
-/* Chrome heights. Declared on `html body.rf-mode` so they outrank the fallback
+/* Chrome height. Declared on `html body.rf-mode` so it outranks the fallback
    tokens the enhancer injects from `body.rf-mode` in its SAFETY_CSS.
-   • topbar goes two-row below 1280px (brand + actions / scrollable nav)
-   • subbar stacks tabs + full-width search below 861px */
-@media (max-width: 1279px) {
+   • single topbar: desktop one row; below 1181px brand + actions / scrollable nav row */
+@media (max-width: 1180px) {
   html body.rf-mode { --rf-topbar-h: 100px; }
 }
 
 @media (max-width: 860px) {
   :root { --rf-cols: 3; --rf-gap: 14px; --rf-row-gap: 20px; }
-  html body.rf-mode { --rf-subbar-h: 100px; }
 }
 
 @media (max-width: 640px) {
-  html body.rf-mode { --rf-topbar-h: 94px; --rf-subbar-h: 90px; }
+  html body.rf-mode { --rf-topbar-h: 96px; }
 }
 
 @media (max-width: 600px) {
@@ -127,7 +125,7 @@ html body {
 }
 
 ::selection {
-  background: rgba(250, 18, 40, .35);
+  background: rgba(218, 190, 131, .35);
   color: #fff;
 }
 
@@ -182,7 +180,7 @@ select:focus-visible {
 
 /* ==========================================================================
    3. RedeFlix chrome injected by redeflix-catalog-v1.js
-      (body > header#rf-topbar, body > div#rf-subbar) — present in rf-mode
+      (body > header#rf-topbar) — present in rf-mode
    ========================================================================== */
 
 .rf-container {
@@ -191,7 +189,7 @@ select:focus-visible {
   box-sizing: border-box;
 }
 
-/* ---- topbar ---- */
+/* ---- topbar: single bar (logo + nav + search + actions) ---- */
 
 #rf-topbar.rf-topbar {
   position: fixed;
@@ -213,17 +211,19 @@ select:focus-visible {
 }
 
 #rf-topbar .rf-topbar-inner {
+  width: min(1360px, calc(100% - 2 * var(--rf-gutter)));
+  margin-inline: auto;
   height: var(--rf-topbar-h);
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 14px;
 }
 
 #rf-topbar .rf-brand {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  flex: 0 0 auto;
   padding: 0;
   margin: 0;
   background: transparent;
@@ -234,39 +234,52 @@ select:focus-visible {
   white-space: nowrap;
 }
 
-#rf-topbar .rf-brand .rf-icon {
-  width: 24px;
-  height: 24px;
-  color: var(--rf-red);
-  filter: drop-shadow(0 0 10px rgba(250, 18, 40, .5));
+/* original ZIEZO logo: white mark cropped from ziezo-logo.png (same crop as the old header) */
+#rf-topbar .rf-brand-mark {
+  display: block;
+  flex: 0 0 auto;
+  width: 39px;
+  height: 36px;
+  overflow: hidden;
+}
+
+#rf-topbar .rf-brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  transform: scale(2.9);
+  transform-origin: center;
 }
 
 #rf-topbar .rf-brand-text {
   display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  font-size: 20px;
-  font-weight: 900;
-  letter-spacing: -.02em;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: 2px;
   line-height: 1;
   color: #fff;
 }
 
 #rf-topbar .rf-brand-sub {
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: .16em;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 5.7px;
+  line-height: 1;
   text-transform: uppercase;
   color: var(--rf-red);
 }
 
 #rf-topbar .rf-nav {
-  justify-self: center;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   min-width: 0;
-  padding: 5px;
+  padding: 4px;
   background: rgba(255, 255, 255, .035);
   border: 1px solid var(--rf-border);
   border-radius: 10px;
@@ -275,9 +288,9 @@ select:focus-visible {
 #rf-topbar .rf-nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   min-height: 34px;
-  padding: 0 13px;
+  padding: 0 11px;
   border: 1px solid transparent;
   border-radius: 7px;
   background: transparent;
@@ -306,24 +319,87 @@ select:focus-visible {
 #rf-topbar .rf-nav-link.active,
 #rf-topbar .rf-nav-link.is-active,
 #rf-topbar .rf-nav-link[aria-current="page"] {
-  color: #fff;
-  background: linear-gradient(135deg, rgba(250, 18, 40, .26), rgba(250, 18, 40, .10));
-  border-color: rgba(250, 18, 40, .5);
-  box-shadow: 0 4px 14px rgba(250, 18, 40, .18), inset 0 0 0 1px rgba(250, 18, 40, .08);
+  color: var(--rf-red);
+  background: rgba(218, 190, 131, .12);
+  border-color: rgba(218, 190, 131, .5);
+  box-shadow: 0 4px 14px rgba(218, 190, 131, .14), inset 0 0 0 1px rgba(218, 190, 131, .08);
 }
 
 #rf-topbar .rf-nav-link.active .rf-icon,
 #rf-topbar .rf-nav-link.is-active .rf-icon,
 #rf-topbar .rf-nav-link[aria-current="page"] .rf-icon {
-  color: var(--rf-red-2);
+  color: var(--rf-red);
   opacity: 1;
 }
 
+#rf-topbar .rf-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 220px;
+  min-width: 0;
+  margin-left: auto;
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 2px 3px 2px 10px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+#rf-topbar .rf-search:focus-within {
+  border-color: var(--rf-red);
+  background: rgba(255, 255, 255, .06);
+  box-shadow: 0 0 0 3px rgba(218, 190, 131, .16);
+}
+
+#rf-topbar .rf-search-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--rf-muted-2);
+}
+
+#rf-topbar .rf-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+#rf-topbar .rf-search-input::placeholder { color: var(--rf-muted-2); }
+
+#rf-topbar .rf-search-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: var(--rf-red);
+  color: var(--rf-on-accent);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .18s ease;
+}
+
+#rf-topbar .rf-search-btn:hover { background: var(--rf-red-2); }
+#rf-topbar .rf-search-btn .rf-icon { width: 15px; height: 15px; }
+
 #rf-topbar .rf-actions {
-  justify-self: end;
   display: flex;
   align-items: center;
   gap: 10px;
+  flex: 0 0 auto;
 }
 
 #rf-topbar .rf-btn {
@@ -332,7 +408,7 @@ select:focus-visible {
   justify-content: center;
   gap: 8px;
   min-height: 40px;
-  padding: 0 16px;
+  padding: 0 15px;
   border-radius: 10px;
   border: 1px solid transparent;
   font-family: inherit;
@@ -363,177 +439,44 @@ select:focus-visible {
 
 #rf-topbar .rf-btn-primary {
   background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
-  border-color: rgba(250, 18, 40, .6);
-  color: #fff;
-  box-shadow: 0 6px 18px rgba(250, 18, 40, .28);
+  border-color: rgba(218, 190, 131, .6);
+  color: var(--rf-on-accent);
+  box-shadow: 0 6px 18px rgba(218, 190, 131, .22);
 }
 
 #rf-topbar .rf-btn-primary:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.06);
   transform: translateY(-1px);
 }
 
-/* ---- subbar: category tabs + search ---- */
+/* compact search trigger: only shown when the inline search field is hidden */
+#rf-topbar .rf-btn-search { display: none; width: 40px; padding: 0; }
 
-#rf-subbar.rf-subbar {
-  position: fixed;
-  top: calc(var(--rf-topbar-h) + env(safe-area-inset-top, 0px));
-  left: 0;
-  right: 0;
-  z-index: 85;
-  box-sizing: border-box;
-  height: var(--rf-subbar-h);
-  padding: 0;
-  background: rgba(13, 15, 21, .94);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--rf-border);
-  color: var(--rf-text);
-  font-family: var(--rf-font);
-  -webkit-tap-highlight-color: transparent;
+/* ---- compact chrome: laptop — drop nav icons + tighten paddings ---- */
+
+@media (max-width: 1399px) {
+  html body.rf-mode #rf-topbar .rf-topbar-inner { gap: 10px; }
+  html body.rf-mode #rf-topbar .rf-nav-link { padding: 0 10px; gap: 5px; font-size: 12.5px; }
+  html body.rf-mode #rf-topbar .rf-nav-link .rf-icon { display: none; }
+  html body.rf-mode #rf-topbar .rf-search { flex-basis: 190px; }
+  html body.rf-mode #rf-topbar .rf-btn { padding: 0 12px; gap: 6px; font-size: 13px; }
 }
 
-#rf-subbar .rf-subbar-inner {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
+/* ---- compact chrome: tablet — inline search collapses to an icon button and
+   the nav becomes a scrollable second row (still ONE bar) ---- */
 
-#rf-subbar .rf-tabs {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-#rf-subbar .rf-tabs::-webkit-scrollbar { display: none; }
-
-#rf-subbar .rf-tab {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 36px;
-  padding: 0 13px;
-  border-radius: 9px;
-  border: 1px solid var(--rf-border);
-  background: rgba(255, 255, 255, .03);
-  color: var(--rf-muted);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
-}
-
-#rf-subbar .rf-tab .rf-icon {
-  flex: 0 0 auto;
-  width: 15px;
-  height: 15px;
-}
-
-#rf-subbar .rf-tab:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, .07);
-  border-color: var(--rf-border-strong);
-}
-
-#rf-subbar .rf-tab.active,
-#rf-subbar .rf-tab.is-active,
-#rf-subbar .rf-tab[aria-pressed="true"] {
-  color: #fff;
-  background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deeper));
-  border-color: rgba(250, 18, 40, .6);
-  box-shadow: 0 4px 14px rgba(250, 18, 40, .25);
-}
-
-#rf-subbar .rf-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1 1 240px;
-  min-width: 0;
-  max-width: 360px;
-  box-sizing: border-box;
-  min-height: 40px;
-  padding: 3px 4px 3px 12px;
-  background: rgba(255, 255, 255, .04);
-  border: 1px solid var(--rf-border);
-  border-radius: 10px;
-  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
-}
-
-#rf-subbar .rf-search:focus-within {
-  border-color: var(--rf-red);
-  background: rgba(255, 255, 255, .06);
-  box-shadow: 0 0 0 3px rgba(250, 18, 40, .16);
-}
-
-#rf-subbar .rf-search-icon {
-  display: inline-flex;
-  flex: 0 0 auto;
-  color: var(--rf-muted-2);
-}
-
-#rf-subbar .rf-search-input {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 32px;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  outline: none;
-  color: #fff;
-  font-family: inherit;
-  font-size: 13px;
-}
-
-#rf-subbar .rf-search-input::placeholder { color: var(--rf-muted-2); }
-
-#rf-subbar .rf-search-btn {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 32px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 7px;
-  background: var(--rf-red);
-  color: #fff;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1;
-  cursor: pointer;
-  transition: background .18s ease;
-}
-
-#rf-subbar .rf-search-btn:hover { background: var(--rf-red-2); }
-
-/* ---- compact chrome: tablet — topbar nav becomes a scrollable second row ----
-   The enhancer (redeflix-catalog-v1.js) injects a minimal fallback for these
-   widths from `body.rf-mode …`; the `html body.rf-mode` prefix here outranks
-   that fallback so the theme layout + tokens below are the ones that apply. */
-
-@media (max-width: 1279px) {
+@media (max-width: 1180px) {
   html body.rf-mode #rf-topbar .rf-topbar-inner {
-    display: flex;
     flex-wrap: wrap;
-    align-items: center;
     align-content: center;
-    gap: 2px 12px;
+    align-items: center;
+    gap: 4px 10px;
   }
 
   html body.rf-mode #rf-topbar .rf-brand { order: 1; height: 48px; }
   html body.rf-mode #rf-topbar .rf-actions { order: 2; height: 48px; margin-left: auto; }
+  html body.rf-mode #rf-topbar .rf-search { display: none; }
+  html body.rf-mode #rf-topbar .rf-btn-search { display: inline-flex; }
 
   html body.rf-mode #rf-topbar .rf-nav {
     order: 3;
@@ -560,27 +503,6 @@ select:focus-visible {
   }
 }
 
-/* ---- compact chrome: small tablet — subbar stacks tabs + full-width search ---- */
-
-@media (max-width: 860px) {
-  html body.rf-mode #rf-subbar .rf-subbar-inner {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    justify-content: center;
-    gap: 8px;
-    padding: 8px 0;
-    box-sizing: border-box;
-  }
-
-  html body.rf-mode #rf-subbar .rf-tabs,
-  html body.rf-mode #rf-subbar .rf-search {
-    flex: 0 0 auto;
-    width: 100%;
-    max-width: none;
-  }
-}
-
 /* ---- compact chrome: phone ---- */
 
 @media (max-width: 640px) {
@@ -589,30 +511,21 @@ select:focus-visible {
   html body.rf-mode #rf-topbar .rf-actions { height: 44px; }
 
   html body.rf-mode #rf-topbar .rf-brand { gap: 7px; }
-  html body.rf-mode #rf-topbar .rf-brand .rf-icon { width: 22px; height: 22px; }
-  html body.rf-mode #rf-topbar .rf-brand-text { gap: 5px; font-size: 18px; }
-  html body.rf-mode #rf-topbar .rf-brand-sub { font-size: 9.5px; }
+  html body.rf-mode #rf-topbar .rf-brand-mark { width: 33px; height: 30px; }
+  html body.rf-mode #rf-topbar .rf-brand-text { gap: 4px; font-size: 18px; }
+  html body.rf-mode #rf-topbar .rf-brand-sub { font-size: 7.5px; letter-spacing: 5px; }
 
   html body.rf-mode #rf-topbar .rf-actions { gap: 7px; }
   html body.rf-mode #rf-topbar .rf-btn { min-height: 38px; padding: 0 11px; gap: 6px; border-radius: 9px; font-size: 13px; }
+  html body.rf-mode #rf-topbar .rf-btn-search { width: 38px; padding: 0; }
   html body.rf-mode #rf-topbar .rf-btn .rf-icon { width: 15px; height: 15px; }
 
   html body.rf-mode #rf-topbar .rf-nav { height: 40px; min-height: 40px; border-radius: 9px; }
   html body.rf-mode #rf-topbar .rf-nav-link { min-height: 32px; padding: 0 10px; gap: 6px; border-radius: 6px; font-size: 12px; }
-  html body.rf-mode #rf-topbar .rf-nav-link .rf-icon { width: 14px; height: 14px; }
-
-  html body.rf-mode #rf-subbar .rf-subbar-inner { gap: 6px; padding: 7px 0; }
-  html body.rf-mode #rf-subbar .rf-tabs { gap: 5px; }
-  html body.rf-mode #rf-subbar .rf-tab { min-height: 32px; padding: 0 11px; gap: 6px; border-radius: 8px; font-size: 12.5px; }
-  html body.rf-mode #rf-subbar .rf-tab .rf-icon { width: 14px; height: 14px; }
-  html body.rf-mode #rf-subbar .rf-search { box-sizing: border-box; min-height: 38px; padding: 2px 3px 2px 10px; border-radius: 9px; }
-  html body.rf-mode #rf-subbar .rf-search-icon svg { display: block; width: 15px; height: 15px; }
-  html body.rf-mode #rf-subbar .rf-search-input { height: 32px; font-size: 16px; } /* 16px: no iOS focus zoom */
-  html body.rf-mode #rf-subbar .rf-search-btn { padding: 0 14px; }
 }
 
-/* narrow phones: icon-only "Entrar" so brand + both actions fit on one row */
-@media (max-width: 380px) {
+/* narrow phones: icon-only "Entrar" so brand + actions fit on one row */
+@media (max-width: 400px) {
   html body.rf-mode #rf-topbar .rf-btn-login { padding: 0 10px; }
   html body.rf-mode #rf-topbar .rf-btn-login .rf-btn-label { display: none; }
 }
@@ -710,7 +623,7 @@ select:focus-visible {
 }
 
 #rf-dashboard .rf-stat-icon .rf-icon { width: 20px; height: 20px; }
-#rf-dashboard .rf-stat-icon--red,   #rf-dashboard .rf-stat-icon.red   { background: rgba(250, 18, 40, .12);  color: var(--rf-red); }
+#rf-dashboard .rf-stat-icon--red,   #rf-dashboard .rf-stat-icon.red   { background: rgba(218, 190, 131, .12);  color: var(--rf-red); }
 #rf-dashboard .rf-stat-icon--blue,  #rf-dashboard .rf-stat-icon.blue  { background: rgba(56, 189, 248, .12); color: var(--rf-blue-soft); }
 #rf-dashboard .rf-stat-icon--amber, #rf-dashboard .rf-stat-icon.amber { background: rgba(245, 158, 11, .12); color: var(--rf-amber); }
 #rf-dashboard .rf-stat-icon--green, #rf-dashboard .rf-stat-icon.green { background: rgba(33, 208, 122, .12); color: var(--rf-green); }
@@ -776,7 +689,7 @@ body.rf-mode .glass-dock-glow {
 /* ==========================================================================
    6. Main container + offset for the fixed chrome
       • non-rf-mode: legacy .glass-header height (--rf-header-h)
-      • rf-mode: #rf-topbar + #rf-subbar (--rf-topbar-h + --rf-subbar-h)
+      • rf-mode: single #rf-topbar (--rf-topbar-h)
    ========================================================================== */
 
 #root .premium-stream:not(.tv-mode) > main {
@@ -789,11 +702,6 @@ body.rf-mode .glass-dock-glow {
 }
 
 body.rf-mode #root .premium-stream:not(.tv-mode) > main {
-  padding-top: calc(var(--rf-topbar-h) + var(--rf-subbar-h) + 26px + env(safe-area-inset-top, 0px));
-}
-
-body.rf-mode[data-rf-view="live"] #root .premium-stream:not(.tv-mode) > main,
-body.rf-mode[data-rf-view="downloads"] #root .premium-stream:not(.tv-mode) > main {
   padding-top: calc(var(--rf-topbar-h) + 26px + env(safe-area-inset-top, 0px));
 }
 
@@ -806,11 +714,6 @@ body.rf-mode[data-rf-view="downloads"] #root .premium-stream:not(.tv-mode) > mai
   }
 
   body.rf-mode #root .premium-stream:not(.tv-mode) > main {
-    padding-top: calc(var(--rf-topbar-h) + var(--rf-subbar-h) + 16px + env(safe-area-inset-top, 0px));
-  }
-
-  body.rf-mode[data-rf-view="live"] #root .premium-stream:not(.tv-mode) > main,
-  body.rf-mode[data-rf-view="downloads"] #root .premium-stream:not(.tv-mode) > main {
     padding-top: calc(var(--rf-topbar-h) + 16px + env(safe-area-inset-top, 0px));
   }
 }
@@ -1013,16 +916,16 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .section-head .eyebrow {
   height: 44px;
   border-radius: 50%;
   background: var(--rf-red);
-  color: #fff;
-  box-shadow: 0 10px 26px rgba(250, 18, 40, .45);
+  color: var(--rf-on-accent);
+  box-shadow: 0 10px 26px rgba(218, 190, 131, .45);
   transition: transform .2s ease, opacity .2s ease;
 }
 
 @media (hover: hover) {
   #root .premium-stream:not(.tv-mode) .title-card:hover .cover-wrap {
     transform: translateY(-4px);
-    border-color: rgba(250, 18, 40, .55);
-    box-shadow: 0 12px 26px rgba(0, 0, 0, .55), 0 0 0 1px rgba(250, 18, 40, .25), 0 10px 30px rgba(250, 18, 40, .2);
+    border-color: rgba(218, 190, 131, .55);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, .55), 0 0 0 1px rgba(218, 190, 131, .25), 0 10px 30px rgba(218, 190, 131, .2);
   }
 
   #root .premium-stream:not(.tv-mode) .title-card:hover .cover-button img {
@@ -1066,8 +969,9 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .section-head .eyebrow {
 }
 
 #root .premium-stream:not(.tv-mode) .title-card .save-button:hover {
-  background: rgba(250, 18, 40, .92);
-  border-color: rgba(250, 18, 40, .9);
+  background: rgba(218, 190, 131, .92);
+  border-color: rgba(218, 190, 131, .9);
+  color: var(--rf-on-accent);
   transform: scale(1.06);
 }
 
@@ -1076,7 +980,7 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .section-head .eyebrow {
 #root .premium-stream:not(.tv-mode) .title-card .save-button[aria-pressed="true"] {
   background: var(--rf-red);
   border-color: transparent;
-  color: #fff;
+  color: var(--rf-on-accent);
 }
 
 @media (hover: none) {
@@ -1163,8 +1067,8 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .title-card .card-copy > p,
   height: 20px;
   padding: 0 6px;
   border-radius: var(--rf-radius-xs);
-  background: rgba(250, 18, 40, .94);
-  color: #fff;
+  background: rgba(218, 190, 131, .94);
+  color: var(--rf-on-accent);
   font-family: var(--rf-font);
   font-size: 10px;
   font-weight: 800;
@@ -1176,7 +1080,7 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .title-card .card-copy > p,
   box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
 }
 
-#root .premium-stream:not(.tv-mode) .rf-badge.rf-badge--filme { background: rgba(250, 18, 40, .94); color: #fff; }
+#root .premium-stream:not(.tv-mode) .rf-badge.rf-badge--filme { background: rgba(218, 190, 131, .94); color: var(--rf-on-accent); }
 #root .premium-stream:not(.tv-mode) .rf-badge.rf-badge--serie { background: var(--rf-blue); color: #fff; }
 #root .premium-stream:not(.tv-mode) .rf-badge.rf-badge--anime { background: var(--rf-amber); color: #1b1300; }
 #root .premium-stream:not(.tv-mode) .rf-badge.rf-badge--dorama { background: var(--rf-green); color: #04170d; }
@@ -1188,7 +1092,7 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .title-card .card-copy > p,
 
 #root .premium-stream:not(.tv-mode) .title-card .rank-number {
   background: rgba(8, 9, 13, .86);
-  border: 1px solid rgba(250, 18, 40, .45);
+  border: 1px solid rgba(218, 190, 131, .45);
   border-radius: var(--rf-radius-xs);
   color: var(--rf-red-2);
   font-family: var(--rf-font-mono);
@@ -1208,7 +1112,7 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .title-card .card-copy > p,
 }
 
 #root .premium-stream:not(.tv-mode) .continue-card .progress-track > i { background: var(--rf-red); }
-#root .premium-stream:not(.tv-mode) .continue-card .card-play.always { background: var(--rf-red); color: #fff; }
+#root .premium-stream:not(.tv-mode) .continue-card .card-play.always { background: var(--rf-red); color: var(--rf-on-accent); }
 
 @media (max-width: 600px) {
   #root .premium-stream:not(.tv-mode) .title-card .cover-wrap { border-radius: 10px; }
@@ -1355,8 +1259,8 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
 }
 
 #root .premium-stream:not(.tv-mode) .load-more:hover {
-  background: rgba(250, 18, 40, .12);
-  border-color: rgba(250, 18, 40, .55);
+  background: rgba(218, 190, 131, .12);
+  border-color: rgba(218, 190, 131, .55);
   color: #fff;
 }
 
@@ -1364,8 +1268,8 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
   display: block;
   margin: 14px 0;
   padding: 12px 14px;
-  background: rgba(250, 18, 40, .08);
-  border: 1px solid rgba(250, 18, 40, .35);
+  background: rgba(218, 190, 131, .08);
+  border: 1px solid rgba(218, 190, 131, .35);
   border-radius: 10px;
   color: var(--rf-text);
   font-size: 13px;
@@ -1401,7 +1305,7 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
   background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
   border: 0;
   border-radius: 9px;
-  color: #fff;
+  color: var(--rf-on-accent);
   font-family: var(--rf-font);
   font-size: 13px;
   font-weight: 800;
@@ -1445,13 +1349,13 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
 
 #root .premium-stream:not(.tv-mode) .zo-filter-btn:hover {
   background: rgba(255, 255, 255, .07);
-  border-color: rgba(250, 18, 40, .5);
+  border-color: rgba(218, 190, 131, .5);
 }
 
 #root .premium-stream:not(.tv-mode) .zo-filter-btn.ativo,
 #root .premium-stream:not(.tv-mode) .zo-filter-btn[aria-expanded="true"] {
-  background: rgba(250, 18, 40, .14);
-  border-color: rgba(250, 18, 40, .55);
+  background: rgba(218, 190, 131, .14);
+  border-color: rgba(218, 190, 131, .55);
   color: #fff;
 }
 
@@ -1482,12 +1386,12 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
   transition: border-color .18s ease, background .18s ease;
 }
 
-#root .premium-stream:not(.tv-mode) .zo-chip:hover { border-color: rgba(250, 18, 40, .5); }
+#root .premium-stream:not(.tv-mode) .zo-chip:hover { border-color: rgba(218, 190, 131, .5); }
 
 #root .premium-stream:not(.tv-mode) .zo-chip[aria-pressed="true"] {
   background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
-  border-color: rgba(250, 18, 40, .55);
-  color: #fff;
+  border-color: rgba(218, 190, 131, .55);
+  color: var(--rf-on-accent);
 }
 
 #root .premium-stream:not(.tv-mode) .zo-menu-foot button {
@@ -1505,7 +1409,7 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
 
 #root .premium-stream:not(.tv-mode) .zo-apply {
   background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
-  color: #fff;
+  color: var(--rf-on-accent);
   border: 0;
 }
 
@@ -1531,7 +1435,7 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
 
 #root .premium-stream:not(.tv-mode) .zo-card:hover img {
   outline: none;
-  border-color: rgba(250, 18, 40, .55);
+  border-color: rgba(218, 190, 131, .55);
   transform: translateY(-3px);
 }
 
@@ -1582,8 +1486,8 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
 }
 
 #root .premium-stream:not(.tv-mode) .zo-more:hover {
-  background: rgba(250, 18, 40, .12);
-  border-color: rgba(250, 18, 40, .55);
+  background: rgba(218, 190, 131, .12);
+  border-color: rgba(218, 190, 131, .55);
   color: #fff;
 }
 
@@ -1631,7 +1535,7 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
 }
 
 #root .premium-stream:not(.tv-mode) .glass-header .real-brand-mark img {
-  filter: drop-shadow(0 0 9px rgba(250, 18, 40, .35));
+  filter: drop-shadow(0 0 9px rgba(218, 190, 131, .35));
 }
 
 /* nav: bordered pill group, active = red pill + underline accent */
@@ -1668,9 +1572,9 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
 
 #root .premium-stream:not(.tv-mode) .glass-header .glass-top-links > button[aria-current="page"] {
   color: #fff;
-  background: linear-gradient(135deg, rgba(250, 18, 40, .26), rgba(250, 18, 40, .10));
-  border-color: rgba(250, 18, 40, .5);
-  box-shadow: 0 4px 14px rgba(250, 18, 40, .18);
+  background: linear-gradient(135deg, rgba(218, 190, 131, .26), rgba(218, 190, 131, .10));
+  border-color: rgba(218, 190, 131, .5);
+  box-shadow: 0 4px 14px rgba(218, 190, 131, .18);
 }
 
 #root .premium-stream:not(.tv-mode) .glass-header .glass-top-links > button[aria-current="page"]::after {
@@ -1731,13 +1635,13 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
   min-height: 40px;
   padding: 0 16px;
   gap: 6px;
-  border: 1px solid rgba(250, 18, 40, .55);
+  border: 1px solid rgba(218, 190, 131, .55);
   border-radius: var(--rf-radius-pill);
   background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
-  color: #fff;
+  color: var(--rf-on-accent);
   font-size: 13px;
   font-weight: 800;
-  box-shadow: 0 6px 18px rgba(250, 18, 40, .28);
+  box-shadow: 0 6px 18px rgba(218, 190, 131, .28);
   transition: filter .18s ease, transform .18s ease;
 }
 
@@ -1788,7 +1692,7 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
 #root .premium-stream:not(.tv-mode) .search-field:focus-within {
   border-color: var(--rf-red);
   background: rgba(255, 255, 255, .06);
-  box-shadow: 0 0 0 3px rgba(250, 18, 40, .16);
+  box-shadow: 0 0 0 3px rgba(218, 190, 131, .16);
 }
 
 #root .premium-stream:not(.tv-mode) .search-field input,
@@ -1812,7 +1716,7 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
   background: var(--rf-red);
   border: 0;
   border-radius: var(--rf-radius-sm);
-  color: #fff;
+  color: var(--rf-on-accent);
   font-size: 12.5px;
   font-weight: 800;
 }
@@ -1892,7 +1796,7 @@ body.rf-mode #root .premium-stream:not(.tv-mode) .browse-page > .eyebrow { displ
 
   #root .premium-stream:not(.tv-mode) .glass-mobile-dock > button[aria-current="page"] > svg {
     color: var(--rf-red);
-    filter: drop-shadow(0 0 10px rgba(250, 18, 40, .55));
+    filter: drop-shadow(0 0 10px rgba(218, 190, 131, .55));
   }
 
   #root .premium-stream:not(.tv-mode) .glass-mobile-dock > button[aria-current="page"]::before {
@@ -1942,9 +1846,9 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
   background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
   border: 0;
   border-radius: 10px;
-  color: #fff;
+  color: var(--rf-on-accent);
   font-weight: 800;
-  box-shadow: 0 8px 22px rgba(250, 18, 40, .28);
+  box-shadow: 0 8px 22px rgba(218, 190, 131, .28);
 }
 
 #root .premium-stream:not(.tv-mode) .hero-actions .secondary {
@@ -1959,7 +1863,7 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
   background: var(--rf-red);
   border: 0;
   border-radius: var(--rf-radius-xs);
-  color: #fff;
+  color: var(--rf-on-accent);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: .05em;
@@ -1987,7 +1891,7 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
   background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
   border: 0;
   border-radius: 9px;
-  color: #fff;
+  color: var(--rf-on-accent);
   font-weight: 800;
 }
 
@@ -2026,7 +1930,7 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
 
 #root .premium-stream:not(.tv-mode) .genre-tile:hover {
   background: var(--rf-surface-2);
-  border-color: rgba(250, 18, 40, .5);
+  border-color: rgba(218, 190, 131, .5);
   color: #fff;
 }
 
@@ -2079,6 +1983,7 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
 #root .premium-stream:not(.tv-mode) .modal > .modal-close:hover {
   background: var(--rf-red) !important;
   border-color: transparent !important;
+  color: var(--rf-on-accent) !important;
 }
 
 #root .premium-stream:not(.tv-mode) .modal:not(.player-modal) {
@@ -2143,9 +2048,9 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
   border: 0;
   border-radius: 10px;
   background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
-  color: #fff;
+  color: var(--rf-on-accent);
   font-weight: 800;
-  box-shadow: 0 8px 22px rgba(250, 18, 40, .28);
+  box-shadow: 0 8px 22px rgba(218, 190, 131, .28);
 }
 
 #root .premium-stream:not(.tv-mode) .modal:not(.player-modal) .detail-actions .secondary,
@@ -2204,7 +2109,7 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
 #root .premium-stream:not(.tv-mode) .modal .episode-play {
   background: var(--rf-red);
   border-radius: 9px;
-  color: #fff;
+  color: var(--rf-on-accent);
 }
 
 /* !important: runtime `.series-episodes .episode-list>*{border:1px solid
@@ -2337,8 +2242,8 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
 }
 
 #root .premium-stream:not(.tv-mode) .modal.player-modal .embed-tools .icon-button:hover {
-  background: rgba(250, 18, 40, .16) !important;
-  border-color: rgba(250, 18, 40, .5) !important;
+  background: rgba(218, 190, 131, .16) !important;
+  border-color: rgba(218, 190, 131, .5) !important;
   color: #fff !important;
 }
 
@@ -2384,7 +2289,7 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
 #root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access > select,
 #root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access > p,
 #root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access > small,
-#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access > button.secondary,
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access > button.secondary:not([data-rf-keep]),
 #root .premium-stream:not(.tv-mode) .modal.player-modal select[aria-label="Escolher player"] {
   display: none !important;
 }
@@ -2399,6 +2304,36 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
 
 #root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access:not(:has(> a, > .rf-player-link, > .rf-btn, > [data-rf-keep])) {
   display: none !important;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access > button.secondary[data-rf-keep] {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--rf-border-strong);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .04);
+  color: var(--rf-text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+#root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access > button.secondary[data-rf-keep]:hover {
+  background: rgba(218, 190, 131, .16);
+  border-color: rgba(218, 190, 131, .5);
+  color: var(--rf-red-2);
 }
 
 #root .premium-stream:not(.tv-mode) .modal.player-modal .embed-access a,
@@ -2419,8 +2354,8 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
 #root .premium-stream:not(.tv-mode) .modal.player-modal .embed-feedback {
   margin: 12px 20px;
   padding: 12px 14px;
-  background: rgba(250, 18, 40, .08);
-  border: 1px solid rgba(250, 18, 40, .35);
+  background: rgba(218, 190, 131, .08);
+  border: 1px solid rgba(218, 190, 131, .35);
   border-radius: 10px;
   color: var(--rf-text);
   font-size: 12.5px;
@@ -2585,8 +2520,8 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
 
 .rf-chip.is-active {
   background: linear-gradient(135deg, var(--rf-red), var(--rf-red-deep));
-  border-color: rgba(250, 18, 40, .55);
-  color: #fff;
+  border-color: rgba(218, 190, 131, .55);
+  color: var(--rf-on-accent);
 }
 
 .rf-empty {
@@ -2704,8 +2639,7 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
   #root .premium-stream:not(.tv-mode) .rf-more-arrow,
   #root .premium-stream:not(.tv-mode) .zo-card img,
   #rf-topbar .rf-btn,
-  #rf-topbar .rf-nav-link,
-  #rf-subbar .rf-tab {
+  #rf-topbar .rf-nav-link {
     transition: none !important;
   }
 
@@ -2719,8 +2653,7 @@ body:not(.rf-mode) #root .premium-stream:not(.tv-mode) .glass-feature-grid {
 }
 
 #rf-dashboard .rf-stats,
-#rf-topbar .rf-nav,
-#rf-subbar .rf-tabs {
+#rf-topbar .rf-nav {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, .18) transparent;
 }
