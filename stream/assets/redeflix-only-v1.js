@@ -1,4 +1,4 @@
-/* ZIEZO Stream · ReDeFlix como única fonte de reprodução. */
+/* ZIEZO Stream · ReDeFlix padrão, com WatchPlay apenas para títulos ausentes. */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -21,7 +21,7 @@
   var HOST = 'redeflixapi.autos';
   // ReDeFlix does not currently expose the newly released Harry Potter
   // series (TMDB 224377). Keep ReDeFlix as the default and use the working
-  // WatchPlay route only for this unavailable title.
+  // WatchPlay routes are used only for titles that ReDeFlix does not expose.
   var CONTINGENCY_TV = {
     '224377': 'https://v2.watchplay.shop/tvshow/', // Harry Potter (2026)
     '336108': 'https://v2.watchplay.shop/tvshow/'  // Rauls (2026)
