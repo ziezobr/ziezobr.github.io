@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-31T06:19:20.440Z",
+  "updatedAt": "2026-12-31T17:38:52.234Z",
   "source": "https://embedmovies.org/filmes",
-  "total": 25098,
+  "total": 25084,
   "counts": {
     "movie": {
       "reported": 17500,
@@ -14,9 +14,9 @@
       "received": 4245
     },
     "anime": {
-      "reported": 2883,
+      "reported": 2885,
       "pages": 97,
-      "received": 2883
+      "received": 2885
     },
     "dorama": {
       "reported": 550,
