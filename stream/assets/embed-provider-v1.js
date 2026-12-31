@@ -154,3 +154,12 @@
   document.addEventListener('fullscreenchange', function () { if (document.fullscreenElement) clearFallback(); });
   document.querySelectorAll('.embed-cinema').forEach(repair);
 })();
+
+// O bundle legado ainda é carregado pelo HTML; encadeamos o modo exclusivo
+// para remover imediatamente qualquer seletor antigo e fixar a ReDeFlix.
+(function () {
+  var script = document.createElement('script');
+  script.defer = true;
+  script.src = '/stream/assets/redeflix-only-v1.js?v=1';
+  document.head.appendChild(script);
+})();
