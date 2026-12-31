@@ -14,6 +14,7 @@ https://creativecommons.org/licenses/by/3.0/ */
 .zo-pix-details p{margin:0 0 10px}
 .zo-pix-keyrow{display:flex;flex-wrap:wrap;gap:8px}
 .zo-pix-keyrow input{min-width:0;width:100%;max-width:390px;min-height:44px;box-sizing:border-box;border:1px solid #725a30;border-radius:8px;padding:8px;color:#fff7e9;background:#0e0d0b;font:16px ui-monospace,monospace}
+.zo-pix-copyrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.zo-pix-copyrow textarea{min-width:0;width:100%;min-height:70px;box-sizing:border-box;border:1px solid #725a30;border-radius:8px;padding:8px;color:#fff7e9;background:#0e0d0b;font:11px/1.4 ui-monospace,monospace;resize:vertical}.zo-pix-copyrow button{min-height:44px;white-space:nowrap;padding:0 13px;color:#f3d99d;background:#241c10;border:1px solid #725a30}
 .zo-pix-status:not(:empty){margin-top:8px;color:#f3d99d}
 @media(max-width:620px){
 .zo-pix{width:calc(100% - 32px);margin:11px auto 12px}

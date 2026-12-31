@@ -13,6 +13,7 @@
 
   var ACTIONS = '[data-rf-action="support"]';
   var FALLBACK_KEY = '3e22623c-1bd2-49d4-b3aa-fd81922987e1';
+  var PIX_COPY_PASTE = '00020126580014br.gov.bcb.pix01363e22623c-1bd2-49d4-b3aa-fd81922987e15204000053039865802BR5915Henzo Rodrigues6005ZIEZO62070503***6304151A';
   var QR_SRC = '/stream/assets/apoio-pix-qr-v2.svg';
   try {
     var self = document.currentScript || document.querySelector('script[src*="ziezo-support-pix"]');
@@ -36,8 +37,11 @@
     '.rf-pix-info{flex:1 1 auto;min-width:0}',
     '.rf-pix-info p{margin:0 0 12px;font-size:13.5px;line-height:1.55;color:#c9cfda}',
     '.rf-pix-info strong{color:#f7f7f8}',
+    '.rf-pix-target{margin:0 0 14px!important;padding:11px 12px;border:1px solid rgba(218,190,131,.35);border-radius:10px;background:rgba(218,190,131,.08);color:#f3e4bd!important;font-size:13px!important;line-height:1.45!important}',
     '.rf-pix-keylabel{display:block;margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#a8afbd}',
     '.rf-pix-keybox{display:flex;flex-wrap:wrap;gap:8px}',
+    '.rf-pix-copybox{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}',
+    '.rf-pix-shade .rf-pix-copybox textarea{flex:1 1 100%;min-width:0;min-height:66px;padding:10px 12px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:#0b0d12;color:#f7f7f8;font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}',
     '.rf-pix-shade .rf-pix-keybox input.rf-pix-key{flex:1 1 100%;min-width:0;width:100%;height:44px;min-height:44px;padding:0 12px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:#0b0d12;color:#f7f7f8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-size:12.5px!important;font-weight:600!important;line-height:44px!important;letter-spacing:.01em}',
     '.rf-pix-copy{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--rf-red,#dabe83),var(--rf-red-deep,#b89b62));color:var(--rf-on-accent,#17130b);font:800 13px/1 var(--rf-font,"Segoe UI",system-ui,-apple-system,sans-serif);cursor:pointer;white-space:nowrap}',
     '.rf-pix-copy:hover{filter:brightness(1.06)}',
@@ -98,11 +102,14 @@
           '</div>' +
           '<div class="rf-pix-info">' +
             '<p id="rf-pix-desc">Um Pix de qualquer valor ajuda a manter o ZIEZO Stream no ar. Escaneie o QR Code ou use a chave abaixo. Escolha o valor e confira se o destinatário é <strong>Henzo Rodrigues</strong> antes de confirmar.</p>' +
+            '<p class="rf-pix-target"><strong>Meta total: R$ 120,00 · contribuição sugerida: R$ 5</strong><br>As contribuições são voluntárias e ajudam a contratar um player premium sem anúncios. Quando a meta total for atingida e o serviço puder ser contratado, a assinatura mensal de R$ 5 será iniciada. Até lá, o catálogo usa as fontes disponíveis; a reprodução depende do provedor.</p>' +
             '<label class="rf-pix-keylabel" for="rf-pix-key">Chave Pix aleatória</label>' +
             '<div class="rf-pix-keybox">' +
               '<input id="rf-pix-key" class="rf-pix-key" readonly spellcheck="false" autocomplete="off" aria-label="Chave Pix aleatória">' +
               '<button type="button" class="rf-pix-copy">' + COPY_ICON + '<span>Copiar chave Pix</span></button>' +
             '</div>' +
+            '<label class="rf-pix-keylabel" for="rf-pix-copy-paste">Pix copia e cola</label>' +
+            '<div class="rf-pix-copybox"><textarea id="rf-pix-copy-paste" readonly spellcheck="false" aria-label="Pix copia e cola">' + PIX_COPY_PASTE + '</textarea><button type="button" class="rf-pix-copy rf-pix-copy-paste">Copiar Pix copia e cola</button></div>' +
             '<p class="rf-pix-status" role="status" aria-live="polite"></p>' +
           '</div>' +
         '</div>' +
@@ -116,6 +123,22 @@
     input.value = currentKey();
     input.addEventListener('focus', function () { try { input.select(); } catch (e) {} });
     input.addEventListener('click', function () { try { input.select(); } catch (e) {} });
+
+    var copyPaste = el.querySelector('#rf-pix-copy-paste');
+    el.querySelector('.rf-pix-copy-paste').addEventListener('click', function () {
+      var val = PIX_COPY_PASTE;
+      var done = function (msg) { status.textContent = msg; };
+      var fallback = function () {
+        try {
+          copyPaste.focus({ preventScroll: true });
+          copyPaste.select();
+          if (document.execCommand && document.execCommand('copy')) { done('Pix copia e cola copiado.'); return; }
+        } catch (e) {}
+        done('Código selecionado. Use a opção Copiar do seu aparelho.');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).then(function () { done('Pix copia e cola copiado.'); }, fallback);
+      else fallback();
+    });
 
     el.querySelector('.rf-pix-copy').addEventListener('click', function () {
       var val = input.value;
