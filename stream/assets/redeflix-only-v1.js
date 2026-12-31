@@ -19,6 +19,10 @@
   document.head.appendChild(iosStyle);
 
   var HOST = 'redeflixapi.autos';
+  // ReDeFlix does not currently expose the newly released Harry Potter
+  // series (TMDB 224377). Keep ReDeFlix as the default and use the working
+  // WatchPlay route only for this unavailable title.
+  var CONTINGENCY_TV = { '224377': 'https://v2.watchplay.shop/tvshow/' };
   var fallback = null;
 
   function url(value) { try { return new URL(String(value || ''), location.href); } catch (_) { return null; } }
@@ -47,8 +51,22 @@
     if (type === 'tv' && season && episode) target += '/' + season + '/' + episode;
     return target;
   }
+  function contingencyRoute(raw) {
+    var current = url(raw);
+    if (!current) return null;
+    var parts = current.pathname.split('/').filter(Boolean);
+    var type = '', tmdb = '', season = '', episode = '';
+    if (current.hostname.toLowerCase() === HOST) {
+      type = parts[0] === 'serie' ? 'tv' : parts[0] === 'filme' ? 'movie' : '';
+      tmdb = id(parts[1]); season = id(parts[2]); episode = id(parts[3]);
+    } else if (parts[0] === 'serie' || parts[0] === 'tvshow') {
+      type = 'tv'; tmdb = id(parts[1]); season = id(parts[2]); episode = id(parts[3]);
+    }
+    if (type !== 'tv' || !tmdb || !season || !episode || !CONTINGENCY_TV[tmdb]) return null;
+    return CONTINGENCY_TV[tmdb] + tmdb + '/' + season + '/' + episode;
+  }
   function same(a, b) { var x = url(a), y = url(b); return !!x && !!y && x.href === y.href; }
-  function fixedSource(access) {
+  function fixedSource(access, label) {
     if (!access) return;
     var node = access.querySelector('.rf-player-source-fixed');
     if (!node) {
@@ -58,7 +76,8 @@
       node.setAttribute('role', 'status');
       access.insertBefore(node, access.firstChild);
     }
-    if (node.textContent !== 'Player ReDeFlix · fonte única') node.textContent = 'Player ReDeFlix · fonte única';
+    label = label || 'Player ReDeFlix · fonte única';
+    if (node.textContent !== label) node.textContent = label;
   }
   function clean(container) {
     container.querySelectorAll('select[aria-label="Escolher fonte do player"], select[aria-label="Escolher player"], .player-source-picker, .mobile-player-help, .embed-access .secondary, .embed-access a[target="_blank"], .embed-access .player-lock-note').forEach(function (node) {
@@ -70,9 +89,13 @@
     if (!container || !container.matches('.embed-cinema')) return;
     var frame = container.querySelector('iframe.embed-video, iframe');
     if (!frame) return;
-    var target = route(frame.getAttribute('src') || frame.src);
+    var raw = frame.getAttribute('src') || frame.src;
+    var contingency = contingencyRoute(raw);
+    var target = contingency || route(raw);
     if (!target) return;
-    container.setAttribute('data-ziezo-provider', 'redeflix');
+    var provider = contingency ? 'watchplay' : 'redeflix';
+    var providerName = contingency ? 'WatchPlay' : 'ReDeFlix';
+    container.setAttribute('data-ziezo-provider', provider);
     frame.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
     frame.setAttribute('allowfullscreen', '');
     frame.setAttribute('webkitallowfullscreen', '');
@@ -80,18 +103,19 @@
     frame.removeAttribute('sandbox');
     if (!same(frame.getAttribute('src'), target)) frame.setAttribute('src', target);
     var lock = container.querySelector('.player-source-lock');
-    if (lock && lock.textContent !== 'Fonte ativa · ReDeFlix') lock.textContent = 'Fonte ativa · ReDeFlix';
+    if (lock && lock.textContent !== 'Fonte ativa · ' + providerName) lock.textContent = 'Fonte ativa · ' + providerName;
     var brand = container.querySelector('.player-protection');
-    if (brand && brand.textContent !== 'Player · ReDeFlix') brand.textContent = 'Player · ReDeFlix';
+    if (brand && brand.textContent !== 'Player · ' + providerName) brand.textContent = 'Player · ' + providerName;
     var eyebrow = container.querySelector('.embed-heading .eyebrow');
-    if (eyebrow && eyebrow.textContent !== 'PLAYER ZIEZO · REDEFLIX') eyebrow.textContent = 'PLAYER ZIEZO · REDEFLIX';
+    var eyebrowText = 'PLAYER ZIEZO · ' + providerName.toUpperCase();
+    if (eyebrow && eyebrow.textContent !== eyebrowText) eyebrow.textContent = eyebrowText;
     container.querySelectorAll('.embed-notes p').forEach(function (note) {
       if (/VidRift|RedeMuvi|sem sandbox/i.test(note.textContent || '')) {
-        note.textContent = 'ReDeFlix carregado como fonte única. Vídeo, áudio e legendas dependem da disponibilidade do provedor.';
+        note.textContent = contingency ? 'ReDeFlix não disponibilizou este título. WatchPlay foi usado como contingência.' : 'ReDeFlix carregado como fonte única. Vídeo, áudio e legendas dependem da disponibilidade do provedor.';
       }
     });
     clean(container);
-    fixedSource(container.querySelector('.embed-access'));
+    fixedSource(container.querySelector('.embed-access'), contingency ? 'Player WatchPlay · contingência' : 'Player ReDeFlix · fonte única');
   }
   function clearFallback() {
     if (!fallback) return;
