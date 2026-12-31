@@ -18,7 +18,7 @@
   var RF_ORIGIN = 'https://embed.redemuvi.lat';
   var RF_FALLBACK_ORIGIN = 'https://embed.redemuviapi.lat';
   var EM_ORIGIN = 'https://myembed.shop';
-  var EM_SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-presentation';
+  var EM_SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-popups allow-presentation';
   var RF_PARAMS = '?color=DABE83&noLink=1';
   var RF_ALLOW = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
   var RF_ALLOW_TOKENS = ['accelerometer', 'autoplay', 'clipboard-write', 'encrypted-media', 'gyroscope', 'picture-in-picture', 'fullscreen'];
