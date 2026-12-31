@@ -9,6 +9,6 @@
   var bootstrap = document.createElement('script');
   bootstrap.defer = true;
   bootstrap.dataset.ziezoRedeflixBootstrap = '1';
-  bootstrap.src = '/stream/assets/redeflix-only-v1.js?v=3';
+  bootstrap.src = '/stream/assets/redeflix-only-v1.js?v=4';
   document.head.appendChild(bootstrap);
 })();
