@@ -5,6 +5,11 @@
   if (window.__ZIEZO_REDEFLIX_ONLY__) return;
   window.__ZIEZO_REDEFLIX_ONLY__ = true;
 
+  var iosStyle = document.createElement('link');
+  iosStyle.rel = 'stylesheet';
+  iosStyle.href = '/stream/assets/ios-layout-v1.css?v=1';
+  document.head.appendChild(iosStyle);
+
   var HOST = 'redeflixapi.autos';
   var fallback = null;
 

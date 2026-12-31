@@ -1,0 +1,126 @@
+/* ZIEZO Stream · acabamento iOS (dark glass, toque confortável e responsivo) */
+:root {
+  color-scheme: dark;
+  --ios-bg: #090a0d;
+  --ios-surface: rgba(25, 27, 33, .78);
+  --ios-surface-solid: #17191f;
+  --ios-border: rgba(255, 255, 255, .12);
+  --ios-highlight: #e8c877;
+  --ios-text: #f7f6f2;
+  --ios-muted: #a5a8b2;
+  --ios-radius: 22px;
+  --ios-shadow: 0 18px 48px rgba(0, 0, 0, .32);
+}
+
+html { background: var(--ios-bg); }
+body.rf-mode {
+  background:
+    radial-gradient(900px 420px at 5% -8%, rgba(232, 200, 119, .12), transparent 62%),
+    radial-gradient(850px 450px at 100% 0%, rgba(106, 140, 255, .09), transparent 66%),
+    var(--ios-bg) !important;
+  color: var(--ios-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100dvh; }
+#root .rf-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(12, 13, 17, .72) !important;
+  border-bottom: 1px solid var(--ios-border) !important;
+  -webkit-backdrop-filter: saturate(155%) blur(24px);
+  backdrop-filter: saturate(155%) blur(24px);
+}
+#root .rf-topbar-inner { min-height: 66px; padding-inline: max(18px, env(safe-area-inset-left)); }
+#root .rf-nav-link, #root .rf-btn, #root .rf-btn-login, #root .rf-btn-search {
+  min-height: 42px;
+  border-radius: 999px !important;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+#root .rf-nav-link:hover, #root .rf-btn:hover, #root .rf-btn-login:hover, #root .rf-btn-search:hover { transform: translateY(-1px); }
+#root .rf-nav-link[aria-current="page"] { background: rgba(232, 200, 119, .16) !important; color: var(--ios-highlight) !important; }
+
+#root .rf-container, #root .rf-dashboard { width: min(1240px, calc(100% - 32px)); margin-inline: auto; }
+#root .rf-pagehead { padding-block: clamp(28px, 6vw, 64px) 22px; }
+#root .rf-pagehead-title { letter-spacing: -.045em; font-weight: 780; }
+#root .rf-pagehead-subtitle, #root .rf-subline { color: var(--ios-muted); }
+
+#root .rf-stats { gap: 14px; }
+#root .rf-stat {
+  min-height: 104px;
+  border: 1px solid var(--ios-border) !important;
+  border-radius: var(--ios-radius) !important;
+  background: linear-gradient(145deg, rgba(37, 39, 47, .86), rgba(20, 22, 27, .72)) !important;
+  box-shadow: var(--ios-shadow);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+#root .rf-stat-icon { border-radius: 15px !important; }
+
+#root .catalog-grid {
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)) !important;
+  gap: 22px 15px !important;
+}
+#root .title-card {
+  border: 1px solid transparent !important;
+  border-radius: var(--ios-radius) !important;
+  background: rgba(255, 255, 255, .035) !important;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .18);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+#root .title-card:hover, #root .title-card:focus-within {
+  transform: translateY(-4px);
+  border-color: rgba(232, 200, 119, .36) !important;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, .34);
+}
+#root .title-card img, #root .title-card .card-poster { border-radius: var(--ios-radius) !important; }
+#root .card-copy { padding: 11px 11px 13px !important; }
+#root .card-play { border-radius: 999px !important; }
+
+#root .rf-search, #root .rf-search-input, #root input, #root select {
+  border-radius: 15px !important;
+  border-color: var(--ios-border) !important;
+  background: rgba(255, 255, 255, .055) !important;
+  color: var(--ios-text) !important;
+}
+#root .rf-search-input { min-height: 48px; }
+
+#root .modal-shade, #root .player-modal-shade {
+  background: rgba(3, 4, 8, .7) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  backdrop-filter: blur(22px) saturate(130%);
+}
+#root .modal, #root .modal.player-modal {
+  border: 1px solid var(--ios-border) !important;
+  border-radius: 28px !important;
+  background: linear-gradient(160deg, rgba(31, 33, 40, .96), rgba(14, 16, 21, .96)) !important;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .58) !important;
+}
+#root .modal-close { border-radius: 999px !important; }
+
+#root .glass-mobile-dock {
+  margin: 0 12px max(12px, env(safe-area-inset-bottom));
+  border: 1px solid rgba(255, 255, 255, .14) !important;
+  border-radius: 24px !important;
+  background: rgba(21, 23, 29, .78) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .38);
+}
+#root .glass-mobile-dock button { border-radius: 18px !important; }
+
+@media (max-width: 700px) {
+  #root .rf-container, #root .rf-dashboard { width: min(100% - 24px, 620px); }
+  #root .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px 9px !important; }
+  #root .title-card { border-radius: 17px !important; }
+  #root .card-copy { padding: 8px 8px 10px !important; }
+  #root .rf-pagehead { padding-top: 24px; }
+  #root .modal, #root .modal.player-modal { border-radius: 23px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .title-card, #root .rf-nav-link, #root .rf-btn { transition: none; }
+}
