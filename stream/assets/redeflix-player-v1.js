@@ -17,12 +17,14 @@
 
   var RF_ORIGIN = 'https://embed.redemuvi.lat';
   var RF_FALLBACK_ORIGIN = 'https://embed.redemuviapi.lat';
+  var EM_ORIGIN = 'https://myembed.shop';
+  var EM_SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-presentation';
   var RF_PARAMS = '?color=DABE83&noLink=1';
   var RF_ALLOW = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
   var RF_ALLOW_TOKENS = ['accelerometer', 'autoplay', 'clipboard-write', 'encrypted-media', 'gyroscope', 'picture-in-picture', 'fullscreen'];
   var RF_REFERRER = 'strict-origin-when-cross-origin';
   var MAX_SAFE = 9007199254740991;
-  var TAG = '[ZiezoRedeMuvi]';
+  var TAG = '[ZiezoPlayer]';
 
   function debug() {
     if (!window.__RF_DEBUG) return;
@@ -59,15 +61,20 @@
     var u = parseUrl(raw.trim());
     return !!(u && (u.origin === RF_ORIGIN || u.origin === RF_FALLBACK_ORIGIN) && /^\/(?:movie|series|serie|tv|filme)\/[^\/]+/.test(u.pathname));
   }
+  function isEmbedMoviesUrl(raw) {
+    if (typeof raw !== 'string' || !raw.trim()) return false;
+    var u = parseUrl(raw.trim());
+    return !!(u && u.origin === EM_ORIGIN && /^\/(?:filme|serie|movie|series)\/[^\/]+/.test(u.pathname));
+  }
 
   /* 2. Deteccao de players/URLs legadas ----------------------------------- */
   var LEGACY_HOST_RE = /(?:^|\.)(?:redeflixapi\.autos|watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com)$/i;
-  var LEGACY_LABEL_RE = /(?:^|\.)(?:redeflixapi|watchplay|streambetter|embedmovies|embedtv|myembed|reidosembeds|vipcanais|embedcanaisdetv)(?:[.-]|$)/i;
-  var LEGACY_URL_RE = /(?:^|[\/@.:])(?:[a-z0-9-]+\.)*(?:redeflixapi\.autos|watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com|embedmovies\.[a-z]{2,})(?::\d+)?(?:[\/?#]|$)/i;
-  var LEGACY_HINT_RE = /redeflixapi|watchplay|streambetter|myembed|embedtv|reidosembeds|vipcanais|embedcanaisdetv|embedmovies/i;
-  var PROVIDER_RE = /\b(?:redeflix|watchplay|streambetter|embedmovies|playerflix|embedtv|reidosembeds|vipcanais|reidoscanais)\b/i;
-  var PROVIDER_NAME_RE = /\b(?:redeflix|watchplay|streambetter|embedmovies|playerflix|embedtv|reidosembeds|vipcanais|reidoscanais)\b/gi;
-  var LEGACY_TEXT_URL_RE = /(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:redeflixapi\.autos|watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com|embedmovies\.[a-z]{2,})(?::\d+)?(?:\/[^\s"'<>)]*)?/gi;
+  var LEGACY_LABEL_RE = /(?:^|\.)(?:redeflixapi|watchplay|streambetter|embedtv|myembed\.biz|reidosembeds|vipcanais|embedcanaisdetv)(?:[.-]|$)/i;
+  var LEGACY_URL_RE = /(?:^|[\/@.:])(?:[a-z0-9-]+\.)*(?:redeflixapi\.autos|watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com)(?::\d+)?(?:[\/?#]|$)/i;
+  var LEGACY_HINT_RE = /redeflixapi|watchplay|streambetter|myembed\.biz|embedtv|reidosembeds|vipcanais|embedcanaisdetv/i;
+  var PROVIDER_RE = /\b(?:redeflix|watchplay|streambetter|playerflix|embedtv|reidosembeds|vipcanais|reidoscanais)\b/i;
+  var PROVIDER_NAME_RE = /\b(?:redeflix|watchplay|streambetter|playerflix|embedtv|reidosembeds|vipcanais|reidoscanais)\b/gi;
+  var LEGACY_TEXT_URL_RE = /(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:redeflixapi\.autos|watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com)(?::\d+)?(?:\/[^\s"'<>)]*)?/gi;
 
   function isLegacyHost(host) {
     var h = String(host || '').toLowerCase();
@@ -158,7 +165,7 @@
 
   var WARNED_SANDBOX = typeof WeakSet === 'function' ? new WeakSet() : null;
 
-  function ensureIframeAttrs(frame) {
+  function ensureIframeAttrs(frame, isEmbedMovies) {
     var changed = false;
     var allow = frame.getAttribute('allow') || '';
     if (!allow.trim()) {
@@ -179,14 +186,21 @@
     var title = (frame.getAttribute('title') || '').trim();
     if (!title) { frame.setAttribute('title', deriveIframeTitle(frame)); changed = true; }
     else if (title.search(PROVIDER_NAME_RE) >= 0 || title.search(LEGACY_TEXT_URL_RE) >= 0) { frame.setAttribute('title', rewriteProviderText(title)); changed = true; }
-    // RedeFlix bloqueia qualquer iframe com sandbox ("Please remove the iframe from the sandbox"),
-    // entao o atributo e removido dos iframes RedeFlix; loading do app e preservado.
-    if (frame.hasAttribute('sandbox')) {
-      frame.removeAttribute('sandbox');
-      changed = true;
-      debug('sandbox removido do iframe RedeFlix', frame.getAttribute('src'));
+    if (isEmbedMovies) {
+      // EmbedMovies: bloqueia pop-ups usando sandbox sem allow-popups
+      if (frame.getAttribute('sandbox') !== EM_SANDBOX) {
+        frame.setAttribute('sandbox', EM_SANDBOX);
+        changed = true;
+      }
+    } else {
+      // RedeMuvi: nao usar sandbox nem bloquear pop-ups/anuncios
+      if (frame.hasAttribute('sandbox')) {
+        frame.removeAttribute('sandbox');
+        changed = true;
+        debug('sandbox removido do iframe RedeMuvi', frame.getAttribute('src'));
+      }
     }
-    if (changed) debug('atributos RedeFlix garantidos no iframe', frame.getAttribute('src'));
+    if (changed) debug('atributos garantidos no iframe', frame.getAttribute('src'));
   }
 
   function guardIframes() {
@@ -198,7 +212,8 @@
       if (srcAttr == null || srcAttr === '') continue;
       resolved = frame.src || srcAttr;
       if (isLegacyPlayerUrl(resolved) || isLegacyPlayerUrl(srcAttr)) { purgeIframe(frame); continue; }
-      if (isRedeFlixUrl(resolved) || isRedeFlixUrl(srcAttr)) ensureIframeAttrs(frame);
+      if (isEmbedMoviesUrl(resolved) || isEmbedMoviesUrl(srcAttr)) { ensureIframeAttrs(frame, true); continue; }
+      if (isRedeFlixUrl(resolved) || isRedeFlixUrl(srcAttr)) ensureIframeAttrs(frame, false);
       // qualquer outro iframe (ads, YouTube, analytics) fica intocado
     }
   }
