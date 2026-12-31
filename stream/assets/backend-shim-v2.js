@@ -37,8 +37,8 @@ window.fetch=async(...a)=>{const r=await f(...a);
 
 /* Tela cheia: garante allow/allowfullscreen nos iframes do player RedeFlix.
    Sem botão flutuante: o app já tem "Tela cheia do player" e "Horizontal" (.rotate-player). */
-(()=>{const ALLOW='autoplay; encrypted-media; fullscreen; picture-in-picture';
- const ensure=()=>{document.querySelectorAll('iframe.embed-video,iframe[src*="redeflixapi.autos"]').forEach(f=>{
+(()=>{const ALLOW='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+ const ensure=()=>{document.querySelectorAll('iframe.embed-video,iframe[src*="embed.redemuvi.lat"],iframe[src*="embed.redemuviapi.lat"],iframe[src*="multiembed.mov"]').forEach(f=>{
   if(!f.hasAttribute('allowfullscreen'))f.setAttribute('allowfullscreen','');
   if(!f.hasAttribute('webkitallowfullscreen'))f.setAttribute('webkitallowfullscreen','');
   if(!/\bfullscreen\b/.test(f.getAttribute('allow')||''))f.setAttribute('allow',ALLOW);});};

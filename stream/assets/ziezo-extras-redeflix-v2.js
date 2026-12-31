@@ -76,12 +76,7 @@ setInterval(ensureAdminButton,1500);ensureAdminButton();
 window.addEventListener('zo-admin-open',askAndOpen);
 })();
 
-/* Selo DUBLADO na janela do player RedeFlix */
-(() => {
-'use strict';
-const add=()=>{const h=document.querySelector('.player-modal .embed-heading .eyebrow');if(!h||h.dataset.dub)return;h.dataset.dub='1';h.textContent=h.textContent.replace(/PLAYER ZIEZO\s*·\s*/,'')+' · DUBLADO';};
-new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add();
-})();
+/* Selo RedeMuvi na janela do player (preserva escolha de idioma do usuário dentro do player) */
 
 /* Janela do player limpa: esconde botões redundantes */
 (() => {

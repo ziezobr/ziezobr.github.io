@@ -15,12 +15,14 @@
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   if (window.__RF_PLAYER_GUARD__) return;
 
-  var RF_ORIGIN = 'https://redeflixapi.autos';
-  var RF_ALLOW = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-  var RF_ALLOW_TOKENS = ['autoplay', 'encrypted-media', 'fullscreen', 'picture-in-picture'];
+  var RF_ORIGIN = 'https://embed.redemuvi.lat';
+  var RF_FALLBACK_ORIGIN = 'https://embed.redemuviapi.lat';
+  var RF_PARAMS = '?color=DABE83&noLink=1';
+  var RF_ALLOW = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+  var RF_ALLOW_TOKENS = ['accelerometer', 'autoplay', 'clipboard-write', 'encrypted-media', 'gyroscope', 'picture-in-picture', 'fullscreen'];
   var RF_REFERRER = 'strict-origin-when-cross-origin';
   var MAX_SAFE = 9007199254740991;
-  var TAG = '[ZiezoRedeFlix]';
+  var TAG = '[ZiezoRedeMuvi]';
 
   function debug() {
     if (!window.__RF_DEBUG) return;
@@ -33,12 +35,12 @@
   }
   function filme(tmdbId) {
     if (!isIntInRange(tmdbId, 1)) throw new Error('Título inválido para o player.');
-    return RF_ORIGIN + '/filme/' + tmdbId;
+    return RF_ORIGIN + '/movie/' + tmdbId + RF_PARAMS;
   }
   function serie(tmdbId, season, episode) {
     if (!isIntInRange(tmdbId, 1)) throw new Error('Título inválido para o player.');
     if (!isIntInRange(season, 0) || !isIntInRange(episode, 1)) throw new Error('Episódio inválido.');
-    return RF_ORIGIN + '/serie/' + tmdbId + '/' + season + '/' + episode;
+    return RF_ORIGIN + '/series/' + tmdbId + '/' + season + '/' + episode + RF_PARAMS;
   }
   var SLUG_RE = /^[a-z0-9-]+$/;
   function canal(slug) {
@@ -55,17 +57,17 @@
   function isRedeFlixUrl(raw) {
     if (typeof raw !== 'string' || !raw.trim()) return false;
     var u = parseUrl(raw.trim());
-    return !!(u && u.origin === RF_ORIGIN && /^\/(?:filme|serie|canal|reel)\/[^\/]+/.test(u.pathname));
+    return !!(u && (u.origin === RF_ORIGIN || u.origin === RF_FALLBACK_ORIGIN) && /^\/(?:movie|series|serie|tv|filme)\/[^\/]+/.test(u.pathname));
   }
 
   /* 2. Deteccao de players/URLs legadas ----------------------------------- */
-  var LEGACY_HOST_RE = /(?:^|\.)(?:watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com)$/i;
-  var LEGACY_LABEL_RE = /(?:^|\.)(?:watchplay|streambetter|embedmovies|embedtv|myembed|reidosembeds|vipcanais|embedcanaisdetv)(?:[.-]|$)/i;
-  var LEGACY_URL_RE = /(?:^|[\/@.:])(?:[a-z0-9-]+\.)*(?:watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com|embedmovies\.[a-z]{2,})(?::\d+)?(?:[\/?#]|$)/i;
-  var LEGACY_HINT_RE = /watchplay|streambetter|myembed|embedtv|reidosembeds|vipcanais|embedcanaisdetv|embedmovies/i;
-  var PROVIDER_RE = /\b(?:watchplay|streambetter|embedmovies|playerflix|embedtv|reidosembeds|vipcanais|reidoscanais)\b/i;
-  var PROVIDER_NAME_RE = /\b(?:watchplay|streambetter|embedmovies|playerflix|embedtv|reidosembeds|vipcanais|reidoscanais)\b/gi;
-  var LEGACY_TEXT_URL_RE = /(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com|embedmovies\.[a-z]{2,})(?::\d+)?(?:\/[^\s"'<>)]*)?/gi;
+  var LEGACY_HOST_RE = /(?:^|\.)(?:redeflixapi\.autos|watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com)$/i;
+  var LEGACY_LABEL_RE = /(?:^|\.)(?:redeflixapi|watchplay|streambetter|embedmovies|embedtv|myembed|reidosembeds|vipcanais|embedcanaisdetv)(?:[.-]|$)/i;
+  var LEGACY_URL_RE = /(?:^|[\/@.:])(?:[a-z0-9-]+\.)*(?:redeflixapi\.autos|watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com|embedmovies\.[a-z]{2,})(?::\d+)?(?:[\/?#]|$)/i;
+  var LEGACY_HINT_RE = /redeflixapi|watchplay|streambetter|myembed|embedtv|reidosembeds|vipcanais|embedcanaisdetv|embedmovies/i;
+  var PROVIDER_RE = /\b(?:redeflix|watchplay|streambetter|embedmovies|playerflix|embedtv|reidosembeds|vipcanais|reidoscanais)\b/i;
+  var PROVIDER_NAME_RE = /\b(?:redeflix|watchplay|streambetter|embedmovies|playerflix|embedtv|reidosembeds|vipcanais|reidoscanais)\b/gi;
+  var LEGACY_TEXT_URL_RE = /(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:redeflixapi\.autos|watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com|embedmovies\.[a-z]{2,})(?::\d+)?(?:\/[^\s"'<>)]*)?/gi;
 
   function isLegacyHost(host) {
     var h = String(host || '').toLowerCase();
@@ -151,7 +153,7 @@
     var scope = frame.closest ? frame.closest('.embed-cinema, .player-modal, .modal, .live-player, dialog, [role="dialog"]') : null;
     var heading = scope ? scope.querySelector('h2, h3') : null;
     var name = heading ? normText(heading) : '';
-    return name && name.length <= 140 ? 'Assistir ' + name : 'Player RedeFlix';
+    return name && name.length <= 140 ? 'Assistir ' + name : 'Player RedeMuvi';
   }
 
   var WARNED_SANDBOX = typeof WeakSet === 'function' ? new WeakSet() : null;
@@ -267,9 +269,9 @@
     var out = text.replace(LEGACY_TEXT_URL_RE, function (m) {
       var clean = m.replace(/[.,;:!?]+$/, '');
       var derived = deriveRedeFlixHref(clean);
-      return derived ? derived + m.slice(clean.length) : 'redeflixapi.autos';
+      return derived ? derived + m.slice(clean.length) : 'embed.redemuvi.lat';
     });
-    return out.replace(PROVIDER_NAME_RE, function (m) { return m === m.toUpperCase() ? 'REDEFLIX' : 'RedeFlix'; });
+    return out.replace(PROVIDER_NAME_RE, function (m) { return m === m.toUpperCase() ? 'REDEMUVI' : 'RedeMuvi'; });
   }
 
   function cleanPlayerText() {
