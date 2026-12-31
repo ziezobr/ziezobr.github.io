@@ -50,7 +50,7 @@
       node.setAttribute('role', 'status');
       access.insertBefore(node, access.firstChild);
     }
-    node.textContent = 'Player ReDeFlix · fonte única';
+    if (node.textContent !== 'Player ReDeFlix · fonte única') node.textContent = 'Player ReDeFlix · fonte única';
   }
   function clean(container) {
     container.querySelectorAll('select[aria-label="Escolher fonte do player"], select[aria-label="Escolher player"], .player-source-picker, .mobile-player-help, .embed-access .secondary, .embed-access a[target="_blank"], .embed-access .player-lock-note').forEach(function (node) {
@@ -72,9 +72,9 @@
     frame.removeAttribute('sandbox');
     if (!same(frame.getAttribute('src'), target)) frame.setAttribute('src', target);
     var lock = container.querySelector('.player-source-lock');
-    if (lock) lock.textContent = 'Fonte ativa · ReDeFlix';
+    if (lock && lock.textContent !== 'Fonte ativa · ReDeFlix') lock.textContent = 'Fonte ativa · ReDeFlix';
     var brand = container.querySelector('.player-protection');
-    if (brand) brand.textContent = 'Player · ReDeFlix';
+    if (brand && brand.textContent !== 'Player · ReDeFlix') brand.textContent = 'Player · ReDeFlix';
     clean(container);
     fixedSource(container.querySelector('.embed-access'));
   }
