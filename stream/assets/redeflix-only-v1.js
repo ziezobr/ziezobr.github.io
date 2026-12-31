@@ -4,6 +4,14 @@
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   if (window.__ZIEZO_REDEFLIX_ONLY__) return;
   window.__ZIEZO_REDEFLIX_ONLY__ = true;
+  // The previous safety-net script watches every iframe and deletes the
+  // official ReDeFlix URL as soon as this controller rewrites it. Stop that
+  // legacy observer before installing the ReDeFlix-only observer below.
+  try {
+    if (window.ZiezoRedeFlix && typeof window.ZiezoRedeFlix.destroy === 'function') {
+      window.ZiezoRedeFlix.destroy();
+    }
+  } catch (_) {}
 
   var iosStyle = document.createElement('link');
   iosStyle.rel = 'stylesheet';
@@ -75,6 +83,13 @@
     if (lock && lock.textContent !== 'Fonte ativa · ReDeFlix') lock.textContent = 'Fonte ativa · ReDeFlix';
     var brand = container.querySelector('.player-protection');
     if (brand && brand.textContent !== 'Player · ReDeFlix') brand.textContent = 'Player · ReDeFlix';
+    var eyebrow = container.querySelector('.embed-heading .eyebrow');
+    if (eyebrow && eyebrow.textContent !== 'PLAYER ZIEZO · REDEFLIX') eyebrow.textContent = 'PLAYER ZIEZO · REDEFLIX';
+    container.querySelectorAll('.embed-notes p').forEach(function (note) {
+      if (/VidRift|RedeMuvi|sem sandbox/i.test(note.textContent || '')) {
+        note.textContent = 'ReDeFlix carregado como fonte única. Vídeo, áudio e legendas dependem da disponibilidade do provedor.';
+      }
+    });
     clean(container);
     fixedSource(container.querySelector('.embed-access'));
   }
