@@ -235,7 +235,7 @@ function s(e) {
 }
 function c({ view: a, query: c, kids: l, onSelect: u, onSave: d, saved: f, user: p, onAuthRequest: m }) {
 	let h = (e) => {
-		e.type === "tv" && e.id === 336108 || e.type === "movie" && e.id === 1875778 ? window.location.assign("/stream/institucional/") : u(e);
+		e.type === "movie" && e.id === 1875778 ? window.location.assign("/stream/institucional/") : u(e);
 	}, g = a === "search" ? c : "", [_, v] = __ReactRuntime.useState("auto"), [y, b] = __ReactRuntime.useState(i), [x, S] = __ReactRuntime.useState(""), [C, w] = __ReactRuntime.useState(!i), [T, E] = __ReactRuntime.useState(0), [D, O] = __ReactRuntime.useState(a === "movies" ? "movie" : a === "series" ? "tv" : "all"), [k, A] = __ReactRuntime.useState("catalog"), [j, M] = __ReactRuntime.useState(36);
 	__ReactRuntime.useEffect(() => {
 		let e = !0;

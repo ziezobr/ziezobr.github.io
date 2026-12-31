@@ -46,7 +46,7 @@ function s(e) {
 }
 function c({ view: a, query: c, kids: l, onSelect: u, onSave: d, saved: f, user: p, onAuthRequest: m }) {
 	let h = (e) => {
-		e.type === "tv" && e.id === 336108 || e.type === "movie" && e.id === 1875778 ? window.location.assign("/stream/institucional/") : u(e);
+		e.type === "movie" && e.id === 1875778 ? window.location.assign("/stream/institucional/") : u(e);
 	}, g = a === "search" ? c : "", [_, v] = e.useState("auto"), [y, b] = e.useState(i), [x, S] = e.useState(""), [C, w] = e.useState(!i), [T, E] = e.useState(0), [D, O] = e.useState(a === "movies" ? "movie" : a === "series" ? "tv" : "all"), [k, A] = e.useState("catalog"), [j, M] = e.useState(36);
 	e.useEffect(() => {
 		let e = !0;
