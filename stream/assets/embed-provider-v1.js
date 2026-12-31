@@ -9,6 +9,7 @@
 
   var VIDRIFT_HOST = 'embed.vidrift.net';
   var REDEMUVI_HOSTS = ['embed.redemuvi.lat', 'embed.redemuviapi.lat'];
+  var REDEFLIX_HOST = 'redeflixapi.my';
   var EMBED_SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-presentation';
   var ALLOW = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   var fallback = null;
@@ -28,6 +29,9 @@
     } else if (REDEMUVI_HOSTS.indexOf(url.hostname.toLowerCase()) !== -1) {
       type = parts[0] === 'tv' ? 'tv' : parts[0] === 'movie' ? 'movie' : '';
       tmdb = id(parts[1]); season = id(parts[2]); episode = id(parts[3]);
+    } else if (url.hostname.toLowerCase() === REDEFLIX_HOST) {
+      type = parts[0] === 'serie' ? 'tv' : parts[0] === 'filme' ? 'movie' : '';
+      tmdb = id(parts[1]); season = id(parts[2]); episode = id(parts[3]);
     } else if (/\.watchplay\.shop$/i.test(url.hostname)) {
       type = parts[0] === 'tvshow' ? 'tv' : parts[0] === 'movie' ? 'movie' : '';
       tmdb = id(parts[1]); season = id(parts[2]); episode = id(parts[3]);
@@ -36,12 +40,14 @@
     var embed = 'https://v1.watchplay.shop/' + (type === 'tv' ? 'tvshow' : 'movie') + '/' + tmdb;
     var vidrift = 'https://' + VIDRIFT_HOST + '/embed/' + type + '/' + tmdb;
     var redemuvi = 'https://embed.redemuvi.lat/' + (type === 'tv' ? 'tv' : 'movie') + '/' + tmdb;
+    var redeflix = 'https://' + REDEFLIX_HOST + '/' + (type === 'tv' ? 'serie' : 'filme') + '/' + tmdb;
     if (type === 'tv' && season && episode) {
       embed += '/' + season + '/' + episode;
       vidrift += '/' + season + '/' + episode;
       redemuvi += '/' + season + '/' + episode;
+      redeflix += '/' + season + '/' + episode;
     }
-    return { embed: embed, vidrift: vidrift, redemuvi: redemuvi };
+    return { embed: embed, vidrift: vidrift, redemuvi: redemuvi, redeflix: redeflix };
   }
   function same(a, b) {
     var left = urlOf(a), right = urlOf(b);
@@ -59,7 +65,7 @@
   }
   function setActiveLabel(container, provider) {
     var label = container.querySelector('.player-source-lock');
-    var names = { embed: 'Embed', vidrift: 'VidRift', redemuvi: 'RedeMuvi' };
+    var names = { embed: 'Embed', vidrift: 'VidRift', redemuvi: 'RedeMuvi', redeflix: 'ReDeFlix' };
     var next = 'Fonte ativa · ' + (names[provider] || 'Embed');
     if (label && label.textContent !== next) label.textContent = next;
   }
@@ -71,11 +77,11 @@
     if (!picker) {
       picker = document.createElement('label');
       picker.className = 'player-source-picker';
-      picker.innerHTML = '<span>Fonte do player</span><select aria-label="Escolher fonte do player"><option value="embed">Embed · principal</option><option value="redemuvi">RedeMuvi · alternativa</option><option value="vidrift">VidRift · alternativa</option></select>';
+      picker.innerHTML = '<span>Fonte do player</span><select aria-label="Escolher fonte do player"><option value="embed">Embed · principal</option><option value="redeflix">ReDeFlix · alternativa</option><option value="redemuvi">RedeMuvi · alternativa</option><option value="vidrift">VidRift · alternativa</option></select>';
       access.insertBefore(picker, access.firstChild);
       var select = picker.querySelector('select');
       if (select) select.addEventListener('change', function () {
-        var next = select.value === 'vidrift' ? 'vidrift' : select.value === 'redemuvi' ? 'redemuvi' : 'embed';
+        var next = select.value === 'vidrift' ? 'vidrift' : select.value === 'redemuvi' ? 'redemuvi' : select.value === 'redeflix' ? 'redeflix' : 'embed';
         container.setAttribute('data-ziezo-provider', next);
         setActiveLabel(container, next);
         setFrame(frame, next, routes(frame.getAttribute('src')) || urls);
@@ -87,7 +93,7 @@
   }
   function repair(container) {
     if (!container || !container.matches('.embed-cinema')) return;
-    var frame = container.querySelector('iframe.embed-video, iframe[src*="vidrift"], iframe[src*="watchplay"], iframe[src*="redemuvi"]');
+    var frame = container.querySelector('iframe.embed-video, iframe[src*="vidrift"], iframe[src*="watchplay"], iframe[src*="redemuvi"], iframe[src*="redeflixapi"]');
     if (!frame) return;
     var urls = routes(frame.getAttribute('src') || frame.src);
     if (!urls) return;
