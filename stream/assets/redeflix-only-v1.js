@@ -23,6 +23,10 @@
     if (current.hostname.toLowerCase() === HOST) {
       type = parts[0] === 'serie' ? 'tv' : parts[0] === 'filme' ? 'movie' : '';
       tmdb = id(parts[1]); season = id(parts[2]); episode = id(parts[3]);
+    } else if (parts[0] === 'filme' || parts[0] === 'serie') {
+      // MyEmbed / bundles legados já usam a mesma convenção da ReDeFlix.
+      type = parts[0] === 'serie' ? 'tv' : 'movie';
+      tmdb = id(parts[1]); season = id(parts[2]); episode = id(parts[3]);
     } else if (parts[0] === 'movie' || parts[0] === 'tvshow') {
       type = parts[0] === 'tvshow' ? 'tv' : 'movie';
       tmdb = id(parts[1]); season = id(parts[2]); episode = id(parts[3]);
@@ -101,7 +105,16 @@
   style.textContent = '.rf-player-source-fixed{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:42px;padding:10px 12px;border:1px solid rgba(218,190,131,.34);border-radius:10px;background:rgba(218,190,131,.08);color:#f3e4bd;font-size:13px;font-weight:800}.embed-cinema[data-ziezo-mobile-fullscreen="1"]{position:fixed!important;inset:0!important;z-index:10000!important;width:100vw!important;height:100dvh!important;min-height:0!important;border-radius:0!important;overflow:hidden!important;background:#000!important}.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-screen{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important}.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-screen iframe{width:100%!important;height:100%!important}.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-heading{position:absolute!important;z-index:4!important;inset:0 0 auto!important;padding:calc(12px + env(safe-area-inset-top)) 16px 12px!important;background:linear-gradient(#050705e8,transparent)!important;pointer-events:none!important}.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-tools{pointer-events:auto!important}.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-access,.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-controls,.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-notes{display:none!important}';
   document.head.appendChild(style);
   var observer = new MutationObserver(function () { document.querySelectorAll('.embed-cinema').forEach(repair); if (fallback && !fallback.container.isConnected) clearFallback(); });
-  observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  // O player React é recriado ao trocar título/episódio; observar somente a
+  // árvore evita um ciclo de trabalho a cada atualização de atributo do iframe.
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('load', function (event) {
+    var frame = event.target;
+    if (frame && frame.tagName === 'IFRAME') {
+      var owner = frame.closest('.embed-cinema');
+      if (owner) repair(owner);
+    }
+  }, true);
   document.addEventListener('click', function (event) {
     var target = event.target;
     if (!target || !target.closest) return;
