@@ -196,11 +196,10 @@
         changed = true;
       }
     } else {
-      // RedeMuvi: nao usar sandbox nem bloquear pop-ups/anuncios
-      if (frame.hasAttribute('sandbox')) {
-        frame.removeAttribute('sandbox');
+      // RedeMuvi: mantém o player dentro da página, sem pop-ups ou navegação externa.
+      if (frame.getAttribute('sandbox') !== EM_SANDBOX) {
+        frame.setAttribute('sandbox', EM_SANDBOX);
         changed = true;
-        debug('sandbox removido do iframe RedeMuvi', frame.getAttribute('src'));
       }
     }
     if (changed) debug('atributos garantidos no iframe', frame.getAttribute('src'));
