@@ -75,9 +75,21 @@
     }, 900);
   }
 
+  function ensureDonationNotice() {
+    var info = document.querySelector('.rf-pix-info');
+    if (!info || info.querySelector('.rf-pix-target')) return;
+    var note = document.createElement('p');
+    note.className = 'rf-pix-target';
+    note.style.cssText = 'margin:0 0 14px;padding:11px 12px;border:1px solid rgba(218,190,131,.35);border-radius:10px;background:rgba(218,190,131,.08);color:#f3e4bd;font-size:13px;line-height:1.45';
+    note.innerHTML = '<strong>Meta sugerida: R$ 5</strong><br>Ajuda a manter uma fonte premium sem anúncios, quando disponível. A contribuição é voluntária; a reprodução e a disponibilidade continuam dependendo do provedor.';
+    var label = info.querySelector('.rf-pix-keylabel');
+    info.insertBefore(note, label || info.firstChild);
+  }
+
   function repair() {
     repairScroll();
     retryCatalogOnce();
+    ensureDonationNotice();
   }
 
   document.addEventListener('DOMContentLoaded', repair, { once: true });
@@ -85,8 +97,6 @@
   window.setInterval(repair, 1200);
   new MutationObserver(repair).observe(document.documentElement, {
     childList: true,
-    subtree: true,
-    attributes: true,
-    attributeFilter: ['src', 'class', 'allow']
+    subtree: true
   });
 })();
