@@ -68,13 +68,16 @@
   }
 
   /* 2. Deteccao de players/URLs legadas ----------------------------------- */
-  var LEGACY_HOST_RE = /(?:^|\.)(?:redeflixapi\.autos|watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com)$/i;
-  var LEGACY_LABEL_RE = /(?:^|\.)(?:redeflixapi|watchplay|streambetter|embedtv|myembed\.biz|reidosembeds|vipcanais|embedcanaisdetv)(?:[.-]|$)/i;
-  var LEGACY_URL_RE = /(?:^|[\/@.:])(?:[a-z0-9-]+\.)*(?:redeflixapi\.autos|watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com)(?::\d+)?(?:[\/?#]|$)/i;
-  var LEGACY_HINT_RE = /redeflixapi|watchplay|streambetter|myembed\.biz|embedtv|reidosembeds|vipcanais|embedcanaisdetv/i;
-  var PROVIDER_RE = /\b(?:redeflix|watchplay|streambetter|playerflix|embedtv|reidosembeds|vipcanais|reidoscanais)\b/i;
-  var PROVIDER_NAME_RE = /\b(?:redeflix|watchplay|streambetter|playerflix|embedtv|reidosembeds|vipcanais|reidoscanais)\b/gi;
-  var LEGACY_TEXT_URL_RE = /(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:redeflixapi\.autos|watchplay\.shop|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com)(?::\d+)?(?:\/[^\s"'<>)]*)?/gi;
+  var LEGACY_HOST_RE = /(?:^|\.)(?:redeflixapi\.autos|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com)$/i;
+  var LEGACY_LABEL_RE = /(?:^|\.)(?:redeflixapi|streambetter|embedtv|myembed\.biz|reidosembeds|vipcanais|embedcanaisdetv)(?:[.-]|$)/i;
+  var LEGACY_URL_RE = /(?:^|[\/@.:])(?:[a-z0-9-]+\.)*(?:redeflixapi\.autos|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com)(?::\d+)?(?:[\/?#]|$)/i;
+  var LEGACY_HINT_RE = /redeflixapi|streambetter|myembed\.biz|embedtv|reidosembeds|vipcanais|embedcanaisdetv/i;
+  // WatchPlay is an active provider in the current player selector. Keep it
+  // out of the legacy cleanup/rewrite rules so the safety net does not rename
+  // or remove the visible WatchPlay option after React renders the modal.
+  var PROVIDER_RE = /\b(?:redeflix|streambetter|playerflix|embedtv|reidosembeds|vipcanais|reidoscanais)\b/i;
+  var PROVIDER_NAME_RE = /\b(?:redeflix|streambetter|playerflix|embedtv|reidosembeds|vipcanais|reidoscanais)\b/gi;
+  var LEGACY_TEXT_URL_RE = /(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:redeflixapi\.autos|streambetter\.(?:lat|xyz|me)|myembed\.biz|embedtv\.cc|reidosembeds\.online|vipcanais\.net|embedcanaisdetv\.com)(?::\d+)?(?:\/[^\s"'<>)]*)?/gi;
 
   function isLegacyHost(host) {
     var h = String(host || '').toLowerCase();
