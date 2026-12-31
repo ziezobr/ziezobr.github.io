@@ -53,7 +53,8 @@
   }
   function setActiveLabel(container, provider) {
     var label = container.querySelector('.player-source-lock');
-    if (label) label.textContent = 'Fonte ativa · ' + (provider === 'embed' ? 'Embed' : 'VidRift');
+    var next = 'Fonte ativa · ' + (provider === 'embed' ? 'Embed' : 'VidRift');
+    if (label && label.textContent !== next) label.textContent = next;
   }
   function addPicker(container, frame, urls) {
     var access = container.querySelector('.embed-access');
