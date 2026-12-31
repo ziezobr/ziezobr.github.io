@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const key = '3e22623c-1bd2-49d4-b3aa-fd81922987e1';
+  const pixCopyPaste = '00020126580014br.gov.bcb.pix01363e22623c-1bd2-49d4-b3aa-fd81922987e15204000053039865802BR5915Henzo Rodrigues6005ZIEZO62070503***6304151A';
   const seenKey = 'ziezo.stream.apoio-pix.v1';
   const root = document.getElementById('root');
   if (!root) return;
@@ -37,7 +38,7 @@
         panel.innerHTML = `<section role="dialog" aria-modal="true" aria-labelledby="zo-pix-tv-title">
           <h2 id="zo-pix-tv-title">Apoiar via Pix</h2>
           <img src="${qr}" alt="QR Code Pix para apoiar o ZIEZO Stream" width="252" height="252">
-          <p>Escaneie pelo app do seu banco. Escolha o valor e confira se o destinatário é <strong>Henzo Rodrigues</strong>.</p>
+          <p>Meta total: <strong>R$ 120,00</strong>. Contribuição sugerida: <strong>R$ 5</strong>. Escaneie pelo app do seu banco e confira se o destinatário é <strong>Henzo Rodrigues</strong>.</p>
           <button type="button">Fechar</button>
         </section>`;
         const button = panel.querySelector('button');
@@ -68,16 +69,20 @@
       <button type="button" class="zo-pix-close" aria-label="Fechar aviso de apoio">×</button>
     </div>
     <div id="zo-pix-details" class="zo-pix-details" hidden>
-      <div class="zo-pix-qr"><img src="${qr}" alt="QR Code Pix para apoiar o ZIEZO Stream" width="144" height="144" loading="lazy"><p>Escaneie pelo app do seu banco, escolha o valor e confira se o destinatário é <strong>Henzo Rodrigues</strong>.</p></div>
-      <p>No app do seu banco, escolha <strong>Pix por chave aleatória</strong>, cole a chave e confira se o destinatário é <strong>Henzo Rodrigues</strong> antes de confirmar.</p>
+      <div class="zo-pix-qr"><img src="${qr}" alt="QR Code Pix para apoiar o ZIEZO Stream" width="144" height="144" loading="lazy"><p><strong>Meta total: R$ 120,00</strong><br>Contribuição sugerida: <strong>R$ 5</strong><br>Escaneie pelo app do seu banco e confira se o destinatário é <strong>Henzo Rodrigues</strong>.</p></div>
+      <p>As contribuições são voluntárias e ajudam a contratar um player premium sem anúncios. Quando a meta total for atingida e o serviço puder ser contratado, a assinatura mensal de R$ 5 será iniciada.</p>
+      <p>No app do seu banco, escolha <strong>Pix por chave aleatória</strong>, cole a chave ou use o código Pix copia e cola, e confira se o destinatário é <strong>Henzo Rodrigues</strong> antes de confirmar.</p>
       <div class="zo-pix-keyrow"><input readonly aria-label="Chave Pix aleatória" spellcheck="false"><button type="button" class="zo-pix-copykey">Copiar chave Pix</button></div>
+      <div class="zo-pix-copyrow"><textarea readonly aria-label="Pix copia e cola" spellcheck="false"></textarea><button type="button" class="zo-pix-copypaste">Copiar Pix copia e cola</button></div>
       <div class="zo-pix-status" role="status"></div>
     </div>`;
     const action = el.querySelector('.zo-pix-action');
     const panel = el.querySelector('.zo-pix-details');
     const input = el.querySelector('input');
+    const copyPaste = el.querySelector('textarea');
     const status = el.querySelector('[role=status]');
     input.value = key;
+    copyPaste.value = pixCopyPaste;
     action.addEventListener('click', () => {
       remember();
       panel.hidden = !panel.hidden;
@@ -93,6 +98,16 @@
         input.focus();
         input.select();
         status.textContent = 'Chave selecionada. Use a opção Copiar do seu aparelho.';
+      }
+    });
+    el.querySelector('.zo-pix-copypaste').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pixCopyPaste);
+        status.textContent = 'Pix copia e cola copiado.';
+      } catch {
+        copyPaste.focus();
+        copyPaste.select();
+        status.textContent = 'Código selecionado. Use a opção Copiar do seu aparelho.';
       }
     });
     return el;
