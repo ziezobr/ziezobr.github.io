@@ -76,6 +76,41 @@ setInterval(ensureAdminButton,1500);ensureAdminButton();
 window.addEventListener('zo-admin-open',askAndOpen);
 })();
 
+/* Maintenance gate: the public release stays paused until the owner confirms
+ * the catalog update. Use ?admin=1 for the owner's review session. */
+(() => {
+  'use strict';
+  const params = new URLSearchParams(location.search);
+  if (params.get('admin') === '1') return;
+  const gate = document.createElement('div');
+  gate.id = 'ziezo-maintenance-gate';
+  gate.innerHTML = `
+    <div class="ziezo-maintenance-card" role="dialog" aria-modal="true" aria-labelledby="ziezo-maintenance-title">
+      <img src="/stream/maintenance.png" alt="Opa, já já voltamos! Estamos em manutenção." />
+      <h1 id="ziezo-maintenance-title">Acesso temporariamente pausado</h1>
+      <p>Estamos validando uma atualização do catálogo. Tente novamente em alguns minutos.</p>
+      <button type="button" class="ziezo-maintenance-retry">Tentar novamente</button>
+    </div>`;
+  const style = document.createElement('style');
+  style.textContent = `
+    #ziezo-maintenance-gate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:auto;padding:18px;background:#080808;color:#f7f7f7;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+    #ziezo-maintenance-gate .ziezo-maintenance-card{width:min(860px,100%);display:grid;justify-items:center;text-align:center;gap:12px}
+    #ziezo-maintenance-gate img{display:block;width:min(100%,820px);height:auto;border-radius:18px;box-shadow:0 18px 70px #000}
+    #ziezo-maintenance-gate h1{margin:4px 0 0;font-size:clamp(20px,4vw,30px)}
+    #ziezo-maintenance-gate p{margin:0;color:#bdbdbd;font-size:15px}
+    #ziezo-maintenance-gate button{border:0;border-radius:999px;background:#ffc400;color:#111;font-weight:800;font-size:16px;padding:14px 26px;cursor:pointer;box-shadow:0 8px 24px #ffc40033}
+    #ziezo-maintenance-gate button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    @media(max-width:600px){#ziezo-maintenance-gate{padding:12px}#ziezo-maintenance-gate img{border-radius:12px}#ziezo-maintenance-gate p{font-size:14px}}
+  `;
+  (document.head || document.documentElement).appendChild(style);
+  const mount = () => {
+    document.body.prepend(gate);
+    document.body.style.overflow = 'hidden';
+    gate.querySelector('.ziezo-maintenance-retry')?.addEventListener('click', () => location.reload());
+  };
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount, { once: true });
+})();
+
 /* Selo RedeMuvi na janela do player (preserva escolha de idioma do usuário dentro do player) */
 
 /* Janela do player limpa: esconde botões redundantes */
