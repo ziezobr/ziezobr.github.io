@@ -6,6 +6,23 @@
  * detalhes (fetch) e temporada lembrada por título.
  */
 
+/* Bloqueia pop-ups JavaScript externos disparados pela página Ziezo.
+ * O iframe VidRift é de outro domínio e controla seu próprio contexto. */
+(() => {
+  'use strict';
+  const open = window.open;
+  window.open = (url, target, features) => {
+    if (!url) return null;
+    try {
+      const destination = new URL(String(url), window.location.href);
+      if (destination.origin !== window.location.origin) return null;
+    } catch {
+      return null;
+    }
+    return open.call(window, url, target, features);
+  };
+})();
+
 /* Presença + botão/painel Admin (senha no backend) */
 (() => {
 'use strict';
