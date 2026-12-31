@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-31T17:38:52.234Z",
+  "updatedAt": "2026-12-31T17:46:38.093Z",
   "source": "https://embedmovies.org/filmes",
-  "total": 25084,
+  "total": 25085,
   "counts": {
     "movie": {
       "reported": 17500,
@@ -9,9 +9,9 @@
       "received": 17500
     },
     "tv": {
-      "reported": 4245,
+      "reported": 4246,
       "pages": 142,
-      "received": 4245
+      "received": 4246
     },
     "anime": {
       "reported": 2885,
