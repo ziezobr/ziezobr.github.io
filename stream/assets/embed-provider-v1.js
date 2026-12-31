@@ -4,6 +4,18 @@
 (function () {
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  // O projeto agora usa somente ReDeFlix. Não inicialize o controlador legado
+  // (WatchPlay/VidRift/RedeMuvi), que mantinha observers e selectors antigos.
+  if (location.pathname.indexOf('/stream') === 0) {
+    if (!document.querySelector('script[data-ziezo-redeflix-bootstrap]')) {
+      var bootstrap = document.createElement('script');
+      bootstrap.defer = true;
+      bootstrap.dataset.ziezoRedeflixBootstrap = '1';
+      bootstrap.src = '/stream/assets/redeflix-only-v1.js?v=1';
+      document.head.appendChild(bootstrap);
+    }
+    return;
+  }
   if (window.__ZIEZO_EMBED_PROVIDER__) return;
   window.__ZIEZO_EMBED_PROVIDER__ = true;
 
