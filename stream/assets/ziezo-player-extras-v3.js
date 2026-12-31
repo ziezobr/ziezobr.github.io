@@ -26,6 +26,7 @@
   /* ------------------------------------------------------------ constants */
 
   var EMBEDMOVIES_BASE = 'https://myembed.shop/';
+  var WATCHPLAY_BASE = 'https://v1.watchplay.shop/';
   var REDEMUVI_BASE = 'https://embed.redemuvi.lat/';
   var REDEMUVI_PARAMS = '?color=DABE83&noLink=1';
   var EMBEDMOVIES_SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-presentation';
@@ -262,7 +263,7 @@
   /* --------------------------------------------------------------- providers */
 
   var pref = null;
-  try { var sp = sessionStorage.getItem(PREF_KEY); if (sp === 'embedmovies' || sp === 'redemuvi') pref = sp; } catch (e) {}
+  try { var sp = sessionStorage.getItem(PREF_KEY); if (sp === 'watchplay' || sp === 'embedmovies' || sp === 'redemuvi') pref = sp; } catch (e) {}
 
   function superUrl(item, ep) {
     return redeflixUrl(item, ep);
@@ -275,6 +276,17 @@
       return EMBEDMOVIES_BASE + 'serie/' + encodeURIComponent(item.id) + '/' + encodeURIComponent(se) + '/' + encodeURIComponent(en);
     }
     return EMBEDMOVIES_BASE + 'filme/' + encodeURIComponent(item.id);
+  }
+
+  function watchplayUrl(item, ep) {
+    var type = item.type === 'tv' ? 'tvshow' : 'movie';
+    var url = WATCHPLAY_BASE + type + '/' + encodeURIComponent(item.id);
+    if (item.type === 'tv') {
+      var se = ep && ep.season != null ? ep.season : 1;
+      var en = ep && ep.episode != null ? ep.episode : 1;
+      url += '/' + encodeURIComponent(se) + '/' + encodeURIComponent(en);
+    }
+    return url;
   }
 
   function redeflixUrl(item, ep) {
@@ -511,7 +523,7 @@
   function applyAux(emit) {
     var p = player;
     if (!p.item || !p.provider) return;
-    var label = p.provider === 'redemuvi' ? 'REDEMUVI' : 'EMBEDMOVIES';
+    var label = p.provider === 'watchplay' ? 'WATCHPLAY' : p.provider === 'redemuvi' ? 'REDEMUVI' : 'EMBEDMOVIES';
     var e = emit.querySelector('.embed-heading .eyebrow');
     if (e) {
       var want = 'PLAYER ZIEZO · ' + label;
@@ -526,13 +538,13 @@
 
   function setProvider(prov, byUser) {
     if (byUser) {
-      pref = (prov === 'embedmovies' || prov === 'redemuvi') ? prov : null;
+      pref = (prov === 'watchplay' || prov === 'embedmovies' || prov === 'redemuvi') ? prov : null;
       try { if (pref) sessionStorage.setItem(PREF_KEY, pref); else sessionStorage.removeItem(PREF_KEY); } catch (e) {}
     }
     var p = player;
     if (!p.item || !p.modal) return;
-    if (prov !== 'redemuvi' && prov !== 'embedmovies') prov = 'embedmovies';
-    var url = prov === 'redemuvi' ? redeflixUrl(p.item, p.ep) : embedMoviesUrl(p.item, p.ep);
+    if (prov !== 'watchplay' && prov !== 'redemuvi' && prov !== 'embedmovies') prov = 'watchplay';
+    var url = prov === 'watchplay' ? watchplayUrl(p.item, p.ep) : prov === 'redemuvi' ? redeflixUrl(p.item, p.ep) : embedMoviesUrl(p.item, p.ep);
     if (!url) { prov = 'embedmovies'; url = embedMoviesUrl(p.item, p.ep); }
     var changed = p.provider !== prov || p.url !== url;
     p.provider = prov;
@@ -550,7 +562,7 @@
       if (changed && iframe.getAttribute('src') !== url) {
         try { iframe.setAttribute('src', url); } catch (e2) {}
       }
-      try { iframe.setAttribute('title', 'Assistir ' + p.item.title + (p.ep ? ' · T' + p.ep.season + ' E' + p.ep.episode : '') + ' · ' + (prov === 'redemuvi' ? 'RedeMuvi' : 'EmbedMovies')); } catch (e3) {}
+      try { iframe.setAttribute('title', 'Assistir ' + p.item.title + (p.ep ? ' · T' + p.ep.season + ' E' + p.ep.episode : '') + ' · ' + (prov === 'watchplay' ? 'WatchPlay' : prov === 'redemuvi' ? 'RedeMuvi' : 'EmbedMovies')); } catch (e3) {}
     }
     if (changed && p.bar) p.bar.setAttribute('data-rf-key', '');
     applyAux(emit);
@@ -673,12 +685,15 @@
     grp.className = 'rf-prov';
     grp.setAttribute('role', 'group');
     grp.setAttribute('aria-label', 'Escolher player');
+    grp.appendChild(provBtn('watchplay', 'WatchPlay', 'principal', p.provider === 'watchplay', false));
     grp.appendChild(provBtn('embedmovies', 'EmbedMovies', '', p.provider === 'embedmovies', false));
     grp.appendChild(provBtn('redemuvi', 'RedeMuvi', 'secundário', p.provider === 'redemuvi', false));
     bar.appendChild(grp);
 
     var noteTxt = '';
-    if (p.provider === 'embedmovies') {
+    if (p.provider === 'watchplay') {
+      noteTxt = 'WatchPlay ativo (player principal). Se não iniciar, teste EmbedMovies ou RedeMuvi.';
+    } else if (p.provider === 'embedmovies') {
       noteTxt = 'Player EmbedMovies ativo (pop-ups bloqueados). Se preferir, troque para RedeMuvi.';
     } else if (p.provider === 'redemuvi') {
       noteTxt = 'RedeMuvi (player secundário) selecionado — mantenha anúncios e pop-ups liberados para reproduzir.';
@@ -807,7 +822,7 @@
       player.bar = null;
       resetStartHint();
 
-      var want = pref === 'redemuvi' ? 'redemuvi' : 'embedmovies';
+      var want = pref === 'redemuvi' ? 'redemuvi' : pref === 'embedmovies' ? 'embedmovies' : 'watchplay';
       setProvider(want, false);
     }
 
