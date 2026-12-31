@@ -1,0 +1,92 @@
+/* ZIEZO Stream · compatibilidade mobile do catálogo e player
+ * Mantém o layout existente e corrige os casos em que o Safari/Chrome
+ * deixam a página presa sem rolagem ou cortam o iframe em tela cheia.
+ */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (window.__ZIEZO_MOBILE_RESILIENCE__) return;
+  window.__ZIEZO_MOBILE_RESILIENCE__ = true;
+
+  var style = document.createElement('style');
+  style.id = 'ziezo-mobile-resilience-v1';
+  style.textContent = [
+    'html{min-height:100%;overflow-y:auto}',
+    'body{min-height:100dvh}',
+    'body:not(.player-fullscreen){overflow-y:auto}',
+    'main,#root{min-height:100dvh}',
+    '.embed-cinema{touch-action:pan-y}',
+    '@media(max-width:700px){',
+      '.cinema{min-height:100dvh;overflow-x:hidden!important;overflow-y:visible!important}',
+      '.browse-page,.provider-catalog,.tmdb-browser{min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}',
+      '.modal-shade{align-items:flex-start!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}',
+      '.modal,.modal.modal-wide,.modal.player-modal{max-height:calc(100dvh - 20px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}',
+      '.modal.player-modal{width:100vw!important;max-width:100vw!important;border-radius:0!important}',
+      '.modal.player-modal .embed-cinema{min-height:100dvh!important;border-radius:0!important}',
+      '.modal.player-modal .embed-screen{max-height:none!important}',
+      '.embed-cinema[data-ziezo-mobile-fullscreen="1"]{inset:0!important;width:100vw!important;height:100dvh!important}',
+      '.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-screen{height:100dvh!important;max-height:none!important}',
+      '.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-screen iframe{height:100%!important;min-height:0!important}',
+      '.embed-cinema:fullscreen,.embed-cinema:-webkit-full-screen{width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;padding:0!important;margin:0!important;border:0!important}',
+      '.embed-cinema:fullscreen .embed-screen,.embed-cinema:-webkit-full-screen .embed-screen{height:100dvh!important;max-height:none!important;aspect-ratio:auto!important}',
+      '.embed-cinema:fullscreen .embed-screen iframe,.embed-cinema:-webkit-full-screen .embed-screen iframe{width:100%!important;height:100%!important;min-height:0!important}',
+    '}'
+  ].join('');
+  (document.head || document.documentElement).appendChild(style);
+
+  function isPlayerFullscreen() {
+    return !!document.querySelector('.embed-cinema[data-ziezo-mobile-fullscreen="1"]') ||
+      !!document.fullscreenElement || document.body.classList.contains('player-fullscreen');
+  }
+
+  function repairFrames() {
+    document.querySelectorAll('iframe.embed-video, .embed-cinema iframe').forEach(function (frame) {
+      frame.setAttribute('allowfullscreen', '');
+      frame.setAttribute('webkitallowfullscreen', '');
+      var allow = frame.getAttribute('allow') || '';
+      ['autoplay', 'encrypted-media', 'picture-in-picture', 'fullscreen'].forEach(function (token) {
+        if (allow.toLowerCase().indexOf(token) === -1) allow += (allow ? '; ' : '') + token;
+      });
+      frame.setAttribute('allow', allow);
+      frame.style.maxWidth = '100%';
+    });
+  }
+
+  function repairScroll() {
+    var hasOverlay = !!document.querySelector('.modal-shade,.auth-overlay');
+    if (!hasOverlay && !isPlayerFullscreen()) {
+      if (document.body.style.overflow === 'hidden') document.body.style.overflow = '';
+      if (document.documentElement.style.overflowY === 'hidden') document.documentElement.style.overflowY = 'auto';
+    }
+    repairFrames();
+  }
+
+  var catalogRetries = 0;
+  var lastCatalogRetry = 0;
+  function retryCatalogOnce() {
+    if (catalogRetries >= 2 || Date.now() - lastCatalogRetry < 5000) return;
+    var alert = document.querySelector('.provider-catalog [role="alert"]');
+    var button = alert && alert.querySelector('button');
+    if (!button || document.querySelector('.provider-catalog .title-card')) return;
+    catalogRetries++;
+    lastCatalogRetry = Date.now();
+    window.setTimeout(function () {
+      if (button.isConnected && !document.querySelector('.provider-catalog .title-card')) button.click();
+    }, 900);
+  }
+
+  function repair() {
+    repairScroll();
+    retryCatalogOnce();
+  }
+
+  document.addEventListener('DOMContentLoaded', repair, { once: true });
+  repair();
+  window.setInterval(repair, 1200);
+  new MutationObserver(repair).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['src', 'class', 'allow']
+  });
+})();
