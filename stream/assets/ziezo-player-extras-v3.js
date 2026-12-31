@@ -26,7 +26,8 @@
   /* ------------------------------------------------------------ constants */
 
   var SUPER_BASE = 'https://multiembed.mov/';
-  var REDEFLIX_BASE = 'https://redeflixapi.autos/';
+  var REDEFLIX_BASE = 'https://embed.redemuvi.lat/';
+  var EMBED_PARAMS = '?color=DABE83&noLink=1';
   var PREF_KEY = 'rf-player-provider';
 
   var INDEX_URLS = [];
@@ -252,15 +253,9 @@
   }
 
   function redeflixHas(item, ep) {
-    if (!idx || !item) return false;
-    if (item.type === 'movie') return idx.movies.has(Number(item.id));
-    var s = seasonsMap(item);
-    if (!s) return false;
-    if (ep && ep.season != null) {
-      var eps = episodesOf(s, ep.season);
-      return !!eps && eps.indexOf(Number(ep.episode)) !== -1;
-    }
-    return seasonsList(s).length > 0;
+    if (!item || item.id == null) return false;
+    if (item.type === 'tv' && ep && (ep.season == null || ep.episode == null)) return false;
+    return true;
   }
 
   /* --------------------------------------------------------------- providers */
@@ -281,9 +276,9 @@
   function redeflixUrl(item, ep) {
     if (item.type === 'tv') {
       if (!ep || ep.season == null || ep.episode == null) return null;
-      return REDEFLIX_BASE + 'serie/' + encodeURIComponent(item.id) + '/' + encodeURIComponent(ep.season) + '/' + encodeURIComponent(ep.episode);
+      return REDEFLIX_BASE + 'series/' + encodeURIComponent(item.id) + '/' + encodeURIComponent(ep.season) + '/' + encodeURIComponent(ep.episode) + EMBED_PARAMS;
     }
-    return REDEFLIX_BASE + 'filme/' + encodeURIComponent(item.id);
+    return REDEFLIX_BASE + 'movie/' + encodeURIComponent(item.id) + EMBED_PARAMS;
   }
 
   /* ------------------------------------------------------------ details UI */
@@ -512,14 +507,13 @@
   function applyAux(emit) {
     var p = player;
     if (!p.item || !p.provider) return;
-    var label = p.provider === 'super' ? 'SUPEREMBED' : 'REDEFLIX';
+    var label = p.provider === 'super' ? 'SUPEREMBED' : 'REDEMUVI';
     var e = emit.querySelector('.embed-heading .eyebrow');
     if (e) {
-      var want = 'PLAYER ZIEZO · ' + label + ' · DUBLADO';
+      var want = 'PLAYER ZIEZO · ' + label;
       if (e.textContent !== want) e.textContent = want;
-      try { e.dataset.dub = '1'; } catch (err) {}
     }
-    var a = emit.querySelector('.embed-access a[target="_blank"][href*="redeflixapi.autos"]');
+    var a = emit.querySelector('.embed-access a[target="_blank"][href*="redemuvi"], .embed-access a[target="_blank"][href*="redeflixapi.autos"]');
     if (a) {
       var wantHref = p.provider === 'super' ? p.url : redeflixUrl(p.item, p.ep);
       if (wantHref && a.getAttribute('href') !== wantHref) a.setAttribute('href', wantHref);
@@ -549,8 +543,8 @@
       if (iframe && iframe.getAttribute('src') !== url) {
         try { iframe.setAttribute('src', url); } catch (e2) {}
       }
-      if (prov === 'redeflix') blockRedeFlixAds();
-      try { iframe && iframe.setAttribute('title', 'Assistir ' + p.item.title + (p.ep ? ' · T' + p.ep.season + ' E' + p.ep.episode : '') + ' · ' + (prov === 'super' ? 'SuperEmbed' : 'RedeFlix')); } catch (e3) {}
+      if (prov === 'redeflix') stopAdTicker();
+      try { iframe && iframe.setAttribute('title', 'Assistir ' + p.item.title + (p.ep ? ' · T' + p.ep.season + ' E' + p.ep.episode : '') + ' · ' + (prov === 'super' ? 'SuperEmbed' : 'RedeMuvi')); } catch (e3) {}
       if (p.bar) p.bar.setAttribute('data-rf-key', '');
     }
     applyAux(emit);
@@ -627,66 +621,16 @@
   }
 
   function syncStartHint(emit) {
-    var p = player;
     var screen = emit.querySelector('.embed-screen');
     if (!screen) return;
     var el = screen.querySelector(':scope > .rf-start-hint');
-    if (!p.provider || p.provider !== 'redeflix') {
-      if (el && el.parentNode) el.parentNode.removeChild(el);
-      return;
-    }
-    if (!el) {
-      el = document.createElement('div');
-      el.className = 'rf-start-hint';
-      el.setAttribute('data-rf-own', 'player-extras');
-      el.setAttribute('aria-hidden', 'true');
-      var box = document.createElement('span');
-      box.className = 'rf-sh-txt';
-      var main = document.createElement('span');
-      main.textContent = 'Toque para assistir';
-      var sub = document.createElement('small');
-      sub.textContent = 'Dublado · 1 toque';
-      box.appendChild(main);
-      box.appendChild(sub);
-      el.appendChild(box);
-      screen.appendChild(el);
-    }
-    var key = currentHintKey();
-    if (hintHidden === key) { el.classList.add('is-hidden'); return; }
-    el.classList.remove('is-hidden');
-    if (hintKey !== key) {
-      hintKey = key;
-      clearTimeout(hintTimer);
-      hintTimer = setTimeout(hideStartHint, 30000);
-    }
+    if (el && el.parentNode) el.parentNode.removeChild(el);
   }
 
-  /* ----------------------------------------- bloqueio de anúncios do player RedeFlix */
-
-  // O player-popunder.js do embed RedeFlix guarda um "orçamento" de anúncio na
-  // própria página e aceita { rfAdBudget:'state', used:true } vindo da janela que
-  // o incorpora. Marcando o orçamento como usado antes do player-shell carregar,
-  // a camada de anúncio (popunder + desvio do primeiro toque) nem é criada.
+  /* ----------------------------------------- RedeMuvi: nao bloquear anuncios (player exige anuncios ativos) */
   var adTicker = 0;
-
-  function blockRedeFlixAds() {
-    var m = player.modal;
-    if (!m) { stopAdTicker(); return; }
-    var frames = m.querySelectorAll('iframe');
-    for (var i = 0; i < frames.length; i++) {
-      var f = frames[i];
-      var src = f.getAttribute('src') || '';
-      if (src.indexOf('redeflixapi.autos/') === -1) continue;
-      try { if (f.contentWindow) f.contentWindow.postMessage({ rfAdBudget: 'state', used: true }, '*'); } catch (e) {}
-    }
-  }
-
-  function startAdTicker() {
-    if (adTicker) return;
-    adTicker = setInterval(blockRedeFlixAds, 25);
-    blockRedeFlixAds();
-  }
-
+  function blockRedeFlixAds() {}
+  function startAdTicker() {}
   function stopAdTicker() {
     if (!adTicker) return;
     clearInterval(adTicker);
@@ -723,22 +667,17 @@
     grp.className = 'rf-prov';
     grp.setAttribute('role', 'group');
     grp.setAttribute('aria-label', 'Escolher player');
-    grp.appendChild(provBtn('redeflix', 'RedeFlix', '', p.provider === 'redeflix', idxState === 'ready' && !avail));
+    grp.appendChild(provBtn('redeflix', 'RedeMuvi', '', p.provider === 'redeflix', idxState === 'ready' && !avail));
     grp.appendChild(provBtn('super', 'SuperEmbed', 'secundário', p.provider === 'super', false));
     bar.appendChild(grp);
 
     var noteTxt = '';
-    if (idxState === 'idle' || idxState === 'loading') noteTxt = 'Verificando disponibilidade no RedeFlix…';
-    else if (p.provider === 'redeflix') {
+    if (p.provider === 'redeflix') {
       noteTxt = item.type === 'tv'
-        ? 'No player RedeFlix, toque no botão ▶ para iniciar o episódio.'
-        : 'No player RedeFlix, toque no botão ▶ para iniciar o filme.';
+        ? 'Player RedeMuvi ativo (seletor de servidores e áudio dentro do player).'
+        : 'Player RedeMuvi ativo (seletor de servidores e áudio dentro do player).';
     } else if (p.provider === 'super') {
-      noteTxt = avail
-        ? 'SuperEmbed (player secundário) selecionado.'
-        : (idxState === 'error'
-          ? 'Catálogo RedeFlix indisponível para conferência — usando o SuperEmbed (player secundário).'
-          : 'Fora do catálogo do player RedeFlix — usando o SuperEmbed (player secundário).');
+      noteTxt = 'SuperEmbed (player secundário) selecionado.';
       if (item.type === 'tv' && !seasons) noteTxt += ' Troque de episódio pelos controles do próprio SuperEmbed.';
     }
     var note = document.createElement('span');
