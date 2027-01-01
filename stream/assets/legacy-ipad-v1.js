@@ -100,8 +100,12 @@
     xhr.send(null);
   }
   style();
-  root.innerHTML = '<div class="legacy-app"><div class="legacy-wrap"><div class="legacy-brand">ZIEZO STREAM</div><h1>O que vamos assistir?</h1><p class="legacy-note">Modo compatibilidade para Safari antigo. O catálogo e os players continuam disponíveis.</p><input id="legacy-search" class="legacy-search" type="search" placeholder="Buscar filmes e séries" autocomplete="off"><div id="legacy-status" class="legacy-status">Selecione um título ou pesquise no catálogo.</div><div id="legacy-grid" class="legacy-grid"></div></div></div>';
-  document.getElementById('legacy-search').onkeyup = function () { search(this.value); };
-  document.getElementById('legacy-search').onchange = function () { search(this.value); };
-  render(items, false);
+  function mount() {
+    root.innerHTML = '<div class="legacy-app"><div class="legacy-wrap"><div class="legacy-brand">ZIEZO STREAM</div><h1>O que vamos assistir?</h1><p class="legacy-note">Modo compatibilidade para Safari antigo. O catálogo e os players continuam disponíveis.</p><input id="legacy-search" class="legacy-search" type="search" placeholder="Buscar filmes e séries" autocomplete="off"><div id="legacy-status" class="legacy-status">Selecione um título ou pesquise no catálogo.</div><div id="legacy-grid" class="legacy-grid"></div></div></div>';
+    document.getElementById('legacy-search').onkeyup = function () { search(this.value); };
+    document.getElementById('legacy-search').onchange = function () { search(this.value); };
+    render(items, false);
+  }
+  mount();
+  if (forced) window.setTimeout(function () { if (!document.getElementById('legacy-search')) mount(); }, 700);
 }());
