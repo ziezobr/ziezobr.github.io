@@ -107,5 +107,5 @@
     render(items, false);
   }
   mount();
-  if (forced) window.setTimeout(function () { if (!document.getElementById('legacy-search')) mount(); }, 700);
+  if (forced) window.setInterval(function () { if (!document.getElementById('legacy-search')) mount(); }, 250);
 }());
