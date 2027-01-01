@@ -80,6 +80,66 @@
     return null;
   }
   function same(a, b) { var x = url(a), y = url(b); return !!x && !!y && x.href === y.href; }
+  function mediaInfo(raw) {
+    var current = url(raw);
+    if (!current) return null;
+    var parts = current.pathname.split('/').filter(Boolean);
+    var type = '', tmdb = '', season = '', episode = '';
+    if (current.hostname.toLowerCase() === HOST) {
+      type = parts[0] === 'serie' ? 'tv' : parts[0] === 'filme' ? 'movie' : '';
+      tmdb = id(parts[1]); season = id(parts[2]); episode = id(parts[3]);
+    } else if (parts[0] === 'serie' || parts[0] === 'tvshow') {
+      type = 'tv'; tmdb = id(parts[1]); season = id(parts[2]); episode = id(parts[3]);
+    } else if (parts[0] === 'filme' || parts[0] === 'movie') {
+      type = 'movie'; tmdb = id(parts[1]);
+    } else if (parts[0] === 'embed' && (parts[1] === 'movie' || parts[1] === 'tv')) {
+      type = parts[1] === 'tv' ? 'tv' : 'movie'; tmdb = id(parts[2]); season = id(parts[3]); episode = id(parts[4]);
+    }
+    return type && tmdb ? { type: type, tmdb: tmdb, season: season, episode: episode } : null;
+  }
+  function mobileFallbackCandidates(raw) {
+    var info = mediaInfo(raw);
+    if (!info) return [];
+    var path = info.type === 'tv' ? 'tvshow/' + info.tmdb + (info.season && info.episode ? '/' + info.season + '/' + info.episode : '') : 'movie/' + info.tmdb;
+    var candidates = ['https://v2.watchplay.shop/' + path, 'https://v1.watchplay.shop/' + path];
+    var redef = route(raw);
+    if (redef) candidates.push(redef);
+    var out = [];
+    candidates.forEach(function (candidate) { if (!same(candidate, raw) && out.indexOf(candidate) === -1) out.push(candidate); });
+    return out;
+  }
+  function isMobile() { return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || ''); }
+  function installMobileFallback(container, frame, raw) {
+    if (!isMobile()) return;
+    var candidates = mobileFallbackCandidates(raw);
+    if (!candidates.length) return;
+    var access = container.querySelector('.embed-access');
+    if (!access) return;
+    var button = access.querySelector('.rf-mobile-fallback');
+    if (!button) {
+      button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'secondary rf-mobile-fallback';
+      button.setAttribute('data-rf-keep', '1');
+      access.appendChild(button);
+    }
+    var index = Number(frame.getAttribute('data-rf-fallback-index') || 0);
+    button.textContent = index ? 'Tentar outra fonte (' + (index + 1) + ')' : 'Tentar outra fonte';
+    var tryNext = function () {
+      if (index >= candidates.length) { button.textContent = 'Fontes alternativas indisponíveis'; button.disabled = true; return; }
+      var next = candidates[index++];
+      frame.setAttribute('data-rf-fallback-index', String(index));
+      button.disabled = true;
+      button.textContent = 'Carregando outra fonte…';
+      frame.setAttribute('src', next);
+      window.setTimeout(function () { button.disabled = false; button.textContent = index < candidates.length ? 'Tentar outra fonte (' + (index + 1) + ')' : 'Tentar a última fonte'; }, 1200);
+    };
+    button.onclick = tryNext;
+    if (!frame.__ziezoFallbackBound) {
+      frame.__ziezoFallbackBound = true;
+      frame.addEventListener('error', tryNext);
+    }
+  }
   function vidriftMovie(raw) {
     var current = url(raw);
     if (!current) return false;
@@ -126,7 +186,7 @@
     var provider = useVidRift ? 'vidrift' : (contingency ? 'watchplay' : 'redeflix');
     var providerName = useVidRift ? 'VidRift' : (contingency ? 'WatchPlay' : 'ReDeFlix');
     container.setAttribute('data-ziezo-provider', provider);
-    frame.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+    frame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
     frame.setAttribute('allowfullscreen', '');
     frame.setAttribute('webkitallowfullscreen', '');
     frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
@@ -146,6 +206,7 @@
     });
     clean(container);
     fixedSource(container.querySelector('.embed-access'), useVidRift ? 'Player VidRift · recomendado para este título' : (contingency ? 'Player WatchPlay · contingência' : 'Player ReDeFlix · fonte única'));
+    installMobileFallback(container, frame, raw);
   }
   function clearFallback() {
     if (!fallback) return;

@@ -81,7 +81,7 @@
     var note = document.createElement('p');
     note.className = 'rf-pix-target';
     note.style.cssText = 'margin:0 0 14px;padding:11px 12px;border:1px solid rgba(218,190,131,.35);border-radius:10px;background:rgba(218,190,131,.08);color:#f3e4bd;font-size:13px;line-height:1.45';
-    note.innerHTML = '<strong>Meta total: R$ 120,00 · contribuição sugerida: R$ 5</strong><br>As contribuições são voluntárias e ajudam a contratar um player premium sem anúncios. Quando a meta total for atingida e o serviço puder ser contratado, a assinatura mensal de R$ 5 será iniciada. Até lá, o catálogo usa as fontes disponíveis; a reprodução depende do provedor.';
+    note.innerHTML = '<strong>Meta do player premium: R$ 100,00 · contribuição sugerida: R$ 5</strong><br>As contribuições são voluntárias e serão usadas para contratar um player premium sem anúncios e mais estável. Depois que a meta for atingida e o player for contratado, poderá ser iniciada uma mensalidade de R$ 5 para mantê-lo ativo. Até lá, o catálogo usa as fontes disponíveis; a reprodução depende do provedor.';
     var label = info.querySelector('.rf-pix-keylabel');
     info.insertBefore(note, label || info.firstChild);
   }
