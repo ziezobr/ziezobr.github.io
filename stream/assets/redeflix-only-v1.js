@@ -69,6 +69,14 @@
     return CONTINGENCY_TV[tmdb] + tmdb + '/' + season + '/' + episode;
   }
   function same(a, b) { var x = url(a), y = url(b); return !!x && !!y && x.href === y.href; }
+  function vidriftMovie(raw) {
+    var current = url(raw);
+    if (!current) return false;
+    var parts = current.pathname.split('/').filter(Boolean);
+    return parts.some(function (part, index) {
+      return part === '18785' && index > 0 && (parts[index - 1] === 'filme' || parts[index - 1] === 'movie');
+    });
+  }
   function fixedSource(access, label) {
     if (!access) return;
     var node = access.querySelector('.rf-player-source-fixed');
@@ -94,10 +102,11 @@
     if (!frame) return;
     var raw = frame.getAttribute('src') || frame.src;
     var contingency = contingencyRoute(raw);
-    var target = contingency || route(raw);
+    var useVidRift = vidriftMovie(raw);
+    var target = useVidRift ? 'https://embed.vidrift.net/embed/movie/18785' : (contingency || route(raw));
     if (!target) return;
-    var provider = contingency ? 'watchplay' : 'redeflix';
-    var providerName = contingency ? 'WatchPlay' : 'ReDeFlix';
+    var provider = useVidRift ? 'vidrift' : (contingency ? 'watchplay' : 'redeflix');
+    var providerName = useVidRift ? 'VidRift' : (contingency ? 'WatchPlay' : 'ReDeFlix');
     container.setAttribute('data-ziezo-provider', provider);
     frame.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
     frame.setAttribute('allowfullscreen', '');
@@ -114,11 +123,11 @@
     if (eyebrow && eyebrow.textContent !== eyebrowText) eyebrow.textContent = eyebrowText;
     container.querySelectorAll('.embed-notes p').forEach(function (note) {
       if (/VidRift|RedeMuvi|sem sandbox/i.test(note.textContent || '')) {
-        note.textContent = contingency ? 'ReDeFlix não disponibilizou este título. WatchPlay foi usado como contingência.' : 'ReDeFlix carregado como fonte única. Vídeo, áudio e legendas dependem da disponibilidade do provedor.';
+        note.textContent = useVidRift ? 'VidRift foi selecionado para este título porque a fonte padrão não iniciou. Vídeo, áudio e legendas dependem do provedor.' : (contingency ? 'ReDeFlix não disponibilizou este título. WatchPlay foi usado como contingência.' : 'ReDeFlix carregado como fonte única. Vídeo, áudio e legendas dependem da disponibilidade do provedor.');
       }
     });
     clean(container);
-    fixedSource(container.querySelector('.embed-access'), contingency ? 'Player WatchPlay · contingência' : 'Player ReDeFlix · fonte única');
+    fixedSource(container.querySelector('.embed-access'), useVidRift ? 'Player VidRift · recomendado para este título' : (contingency ? 'Player WatchPlay · contingência' : 'Player ReDeFlix · fonte única'));
   }
   function clearFallback() {
     if (!fallback) return;
