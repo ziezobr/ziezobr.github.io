@@ -102,7 +102,7 @@
           '</div>' +
           '<div class="rf-pix-info">' +
             '<p id="rf-pix-desc">Um Pix de qualquer valor ajuda a manter o ZIEZO Stream no ar. Escaneie o QR Code ou use a chave abaixo. Escolha o valor e confira se o destinatário é <strong>Henzo Rodrigues</strong> antes de confirmar.</p>' +
-            '<p class="rf-pix-target"><strong>Meta total: R$ 120,00 · contribuição sugerida: R$ 5</strong><br>As contribuições são voluntárias e ajudam a contratar um player premium sem anúncios. Quando a meta total for atingida e o serviço puder ser contratado, a assinatura mensal de R$ 5 será iniciada. Até lá, o catálogo usa as fontes disponíveis; a reprodução depende do provedor.</p>' +
+            '<p class="rf-pix-target"><strong>Meta do player premium: R$ 100,00 · contribuição sugerida: R$ 5</strong><br>As contribuições são voluntárias e serão usadas para contratar um player premium sem anúncios e mais estável. Depois que a meta for atingida e o player for contratado, poderá ser iniciada uma mensalidade de R$ 5 para mantê-lo ativo. Até lá, o catálogo usa as fontes disponíveis; a reprodução depende do provedor.</p>' +
             '<label class="rf-pix-keylabel" for="rf-pix-key">Chave Pix aleatória</label>' +
             '<div class="rf-pix-keybox">' +
               '<input id="rf-pix-key" class="rf-pix-key" readonly spellcheck="false" autocomplete="off" aria-label="Chave Pix aleatória">' +

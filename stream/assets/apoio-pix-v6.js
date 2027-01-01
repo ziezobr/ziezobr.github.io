@@ -38,7 +38,7 @@
         panel.innerHTML = `<section role="dialog" aria-modal="true" aria-labelledby="zo-pix-tv-title">
           <h2 id="zo-pix-tv-title">Apoiar via Pix</h2>
           <img src="${qr}" alt="QR Code Pix para apoiar o ZIEZO Stream" width="252" height="252">
-          <p>Meta total: <strong>R$ 120,00</strong>. Contribuição sugerida: <strong>R$ 5</strong>. Escaneie pelo app do seu banco e confira se o destinatário é <strong>Henzo Rodrigues</strong>.</p>
+          <p>Meta do player premium: <strong>R$ 100,00</strong>. Contribuição sugerida: <strong>R$ 5</strong>. Escaneie pelo app do seu banco e confira se o destinatário é <strong>Henzo Rodrigues</strong>.</p>
           <button type="button">Fechar</button>
         </section>`;
         const button = panel.querySelector('button');
@@ -69,8 +69,8 @@
       <button type="button" class="zo-pix-close" aria-label="Fechar aviso de apoio">×</button>
     </div>
     <div id="zo-pix-details" class="zo-pix-details" hidden>
-      <div class="zo-pix-qr"><img src="${qr}" alt="QR Code Pix para apoiar o ZIEZO Stream" width="144" height="144" loading="lazy"><p><strong>Meta total: R$ 120,00</strong><br>Contribuição sugerida: <strong>R$ 5</strong><br>Escaneie pelo app do seu banco e confira se o destinatário é <strong>Henzo Rodrigues</strong>.</p></div>
-      <p>As contribuições são voluntárias e ajudam a contratar um player premium sem anúncios. Quando a meta total for atingida e o serviço puder ser contratado, a assinatura mensal de R$ 5 será iniciada.</p>
+      <div class="zo-pix-qr"><img src="${qr}" alt="QR Code Pix para apoiar o ZIEZO Stream" width="144" height="144" loading="lazy"><p><strong>Meta do player premium: R$ 100,00</strong><br>Contribuição sugerida: <strong>R$ 5</strong><br>Escaneie pelo app do seu banco e confira se o destinatário é <strong>Henzo Rodrigues</strong>.</p></div>
+      <p>As contribuições são voluntárias e serão usadas para contratar um player premium, sem anúncios e com maior estabilidade. Depois que a meta de R$ 100,00 for atingida e o player for contratado, poderá ser iniciada uma mensalidade de R$ 5 para mantê-lo ativo.</p>
       <p>No app do seu banco, escolha <strong>Pix por chave aleatória</strong>, cole a chave ou use o código Pix copia e cola, e confira se o destinatário é <strong>Henzo Rodrigues</strong> antes de confirmar.</p>
       <div class="zo-pix-keyrow"><input readonly aria-label="Chave Pix aleatória" spellcheck="false"><button type="button" class="zo-pix-copykey">Copiar chave Pix</button></div>
       <div class="zo-pix-copyrow"><textarea readonly aria-label="Pix copia e cola" spellcheck="false"></textarea><button type="button" class="zo-pix-copypaste">Copiar Pix copia e cola</button></div>
