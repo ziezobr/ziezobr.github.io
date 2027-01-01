@@ -27,6 +27,9 @@
     '336108': 'https://v2.watchplay.shop/tvshow/', // Rauls (2026)
     '259909': 'https://v1.watchplay.shop/tvshow/'  // Dexter: Ressurreição (dublado)
   };
+  var CONTINGENCY_MOVIE = {
+    '1003596': 'https://v2.watchplay.shop/movie/' // Vingadores: Doutor Destino (dublado)
+  };
   var fallback = null;
 
   function url(value) { try { return new URL(String(value || ''), location.href); } catch (_) { return null; } }
@@ -65,9 +68,16 @@
       tmdb = id(parts[1]); season = id(parts[2]); episode = id(parts[3]);
     } else if (parts[0] === 'serie' || parts[0] === 'tvshow') {
       type = 'tv'; tmdb = id(parts[1]); season = id(parts[2]); episode = id(parts[3]);
+    } else if (parts[0] === 'filme' || parts[0] === 'movie') {
+      type = 'movie'; tmdb = id(parts[1]);
+    } else if (parts[0] === 'embed' && parts[1] === 'movie') {
+      type = 'movie'; tmdb = id(parts[2]);
     }
-    if (type !== 'tv' || !tmdb || !season || !episode || !CONTINGENCY_TV[tmdb]) return null;
-    return CONTINGENCY_TV[tmdb] + tmdb + '/' + season + '/' + episode;
+    if (type === 'tv' && tmdb && season && episode && CONTINGENCY_TV[tmdb]) {
+      return CONTINGENCY_TV[tmdb] + tmdb + '/' + season + '/' + episode;
+    }
+    if (type === 'movie' && tmdb && CONTINGENCY_MOVIE[tmdb]) return CONTINGENCY_MOVIE[tmdb] + tmdb;
+    return null;
   }
   function same(a, b) { var x = url(a), y = url(b); return !!x && !!y && x.href === y.href; }
   function vidriftMovie(raw) {
@@ -75,7 +85,7 @@
     if (!current) return false;
     var parts = current.pathname.split('/').filter(Boolean);
     for (var i = 0; i < parts.length; i += 1) {
-      if ((parts[i] === '18785' || parts[i] === '1003596') && i > 0 && (parts[i - 1] === 'filme' || parts[i - 1] === 'movie')) return parts[i];
+      if (parts[i] === '18785' && i > 0 && (parts[i - 1] === 'filme' || parts[i - 1] === 'movie')) return parts[i];
     }
     return '';
   }
