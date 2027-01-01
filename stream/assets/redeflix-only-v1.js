@@ -73,9 +73,10 @@
     var current = url(raw);
     if (!current) return false;
     var parts = current.pathname.split('/').filter(Boolean);
-    return parts.some(function (part, index) {
-      return part === '18785' && index > 0 && (parts[index - 1] === 'filme' || parts[index - 1] === 'movie');
-    });
+    for (var i = 0; i < parts.length; i += 1) {
+      if ((parts[i] === '18785' || parts[i] === '1003596') && i > 0 && (parts[i - 1] === 'filme' || parts[i - 1] === 'movie')) return parts[i];
+    }
+    return '';
   }
   function fixedSource(access, label) {
     if (!access) return;
@@ -102,8 +103,9 @@
     if (!frame) return;
     var raw = frame.getAttribute('src') || frame.src;
     var contingency = contingencyRoute(raw);
-    var useVidRift = vidriftMovie(raw);
-    var target = useVidRift ? 'https://embed.vidrift.net/embed/movie/18785' : (contingency || route(raw));
+    var vidriftId = vidriftMovie(raw);
+    var useVidRift = Boolean(vidriftId);
+    var target = useVidRift ? 'https://embed.vidrift.net/embed/movie/' + vidriftId : (contingency || route(raw));
     if (!target) return;
     var provider = useVidRift ? 'vidrift' : (contingency ? 'watchplay' : 'redeflix');
     var providerName = useVidRift ? 'VidRift' : (contingency ? 'WatchPlay' : 'ReDeFlix');
