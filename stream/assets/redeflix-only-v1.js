@@ -98,6 +98,7 @@
       (label || node).remove();
     });
   }
+  var repairCache = new WeakMap();
   function repair(container) {
     if (!container || !container.matches('.embed-cinema')) return;
     var frame = container.querySelector('iframe.embed-video, iframe');
@@ -108,6 +109,10 @@
     var useVidRift = Boolean(vidriftId);
     var target = useVidRift ? 'https://embed.vidrift.net/embed/movie/' + vidriftId : (contingency || route(raw));
     if (!target) return;
+    var signature = raw + '|' + target;
+    var previous = repairCache.get(container);
+    if (previous && previous.frame === frame && previous.signature === signature && container.querySelector('.rf-player-source-fixed')) return;
+    repairCache.set(container, { frame: frame, signature: signature });
     var provider = useVidRift ? 'vidrift' : (contingency ? 'watchplay' : 'redeflix');
     var providerName = useVidRift ? 'VidRift' : (contingency ? 'WatchPlay' : 'ReDeFlix');
     container.setAttribute('data-ziezo-provider', provider);
@@ -158,9 +163,20 @@
   style.id = 'ziezo-redeflix-only-v1';
   style.textContent = '.rf-player-source-fixed{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:42px;padding:10px 12px;border:1px solid rgba(218,190,131,.34);border-radius:10px;background:rgba(218,190,131,.08);color:#f3e4bd;font-size:13px;font-weight:800}.embed-cinema[data-ziezo-mobile-fullscreen="1"]{position:fixed!important;inset:0!important;z-index:10000!important;width:100vw!important;height:100dvh!important;min-height:0!important;border-radius:0!important;overflow:hidden!important;background:#000!important}.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-screen{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important}.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-screen iframe{width:100%!important;height:100%!important}.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-heading{position:absolute!important;z-index:4!important;inset:0 0 auto!important;padding:calc(12px + env(safe-area-inset-top)) 16px 12px!important;background:linear-gradient(#050705e8,transparent)!important;pointer-events:none!important}.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-tools{pointer-events:auto!important}.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-access,.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-controls,.embed-cinema[data-ziezo-mobile-fullscreen="1"] .embed-notes{display:none!important}';
   document.head.appendChild(style);
-  var observer = new MutationObserver(function () { document.querySelectorAll('.embed-cinema').forEach(repair); if (fallback && !fallback.container.isConnected) clearFallback(); });
-  // O player React é recriado ao trocar título/episódio; observar somente a
-  // árvore evita um ciclo de trabalho a cada atualização de atributo do iframe.
+  var repairScheduled = false;
+  function scan() {
+    repairScheduled = false;
+    document.querySelectorAll('.embed-cinema').forEach(repair);
+    if (fallback && !fallback.container.isConnected) clearFallback();
+  }
+  function scheduleScan() {
+    if (repairScheduled) return;
+    repairScheduled = true;
+    window.setTimeout(scan, 100);
+  }
+  var observer = new MutationObserver(scheduleScan);
+  // O player React é recriado ao trocar título/episódio; a fila evita que as
+  // próprias limpezas do controlador disparem dezenas de varreduras seguidas.
   observer.observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('load', function (event) {
     var frame = event.target;
@@ -180,5 +196,5 @@
   }, true);
   document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && fallback) clearFallback(); });
   document.addEventListener('fullscreenchange', function () { if (document.fullscreenElement) clearFallback(); });
-  document.querySelectorAll('.embed-cinema').forEach(repair);
+  scan();
 })();
