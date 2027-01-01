@@ -24,7 +24,8 @@
   // WatchPlay routes are used only for titles that ReDeFlix does not expose.
   var CONTINGENCY_TV = {
     '224377': 'https://v2.watchplay.shop/tvshow/', // Harry Potter (2026)
-    '336108': 'https://v2.watchplay.shop/tvshow/'  // Rauls (2026)
+    '336108': 'https://v2.watchplay.shop/tvshow/', // Rauls (2026)
+    '259909': 'https://v1.watchplay.shop/tvshow/'  // Dexter: Ressurreição (dublado)
   };
   var fallback = null;
 
