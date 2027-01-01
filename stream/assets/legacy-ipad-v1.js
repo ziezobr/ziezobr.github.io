@@ -32,7 +32,7 @@
   var channelsLoaded = false;
   var channelsLoading = false;
   var playerHost = 'https://redeflixapi.autos';
-  var fallback = { 224377: true, 336108: true };
+  var vidRiftFirst = { 224377: true, 336108: true };
   var activeView = 'all';
   var activeQuery = '';
   var sortMode = 'catalog';
@@ -59,9 +59,11 @@
     var type = row[1] === 'movie' || row[1] === 'tv' || row[1] === 'anime' || row[1] === 'dorama' ? row[1] : 'movie';
     return { id: Number(row[0]), type: type, title: row[2] || 'Sem título', year: row[3] || '', rating: Number(row[4] || 0), poster: posterPath(row[5]), backdrop: posterPath(row[6]) };
   }
-  function playerUrl(item, season, episode) {
+  function playerUrl(item, season, episode, provider) {
     var isSeries = item.type !== 'movie';
-    if (isSeries && fallback[item.id]) return 'https://v2.watchplay.shop/tvshow/' + item.id + '/' + (season || 1) + '/' + (episode || 1);
+    var source = provider || (vidRiftFirst[item.id] ? 'vidrift' : 'redeflix');
+    if (source === 'vidrift') return 'https://embed.vidrift.net/embed/' + (isSeries ? 'tv' : 'movie') + '/' + item.id + (isSeries ? '/' + (season || 1) + '/' + (episode || 1) : '');
+    if (source === 'watchplay') return 'https://v2.watchplay.shop/' + (isSeries ? 'tvshow' : 'movie') + '/' + item.id + (isSeries ? '/' + (season || 1) + '/' + (episode || 1) : '');
     return playerHost + '/' + (isSeries ? 'serie' : 'filme') + '/' + item.id + (isSeries ? '/' + (season || 1) + '/' + (episode || 1) : '');
   }
   function style() {
@@ -79,15 +81,23 @@
   function showPlayer(item) {
     var modal = document.createElement('div');
     var seriesControls = item.type !== 'movie' ? '<div class="legacy-episode">Temporada <input id="legacy-season" type="number" min="1" value="1"> Episódio <input id="legacy-episode-number" type="number" min="1" value="1"> <button class="legacy-episode-button" type="button">Abrir episódio</button></div>' : '';
+    var defaultSource = vidRiftFirst[item.id] ? 'vidrift' : 'redeflix';
     modal.className = 'legacy-modal';
-    modal.innerHTML = '<div class="legacy-modal-head"><strong>' + esc(item.title) + '</strong><button class="legacy-close" type="button">Voltar ao catálogo</button></div>' + seriesControls + '<iframe class="legacy-frame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" src="' + esc(playerUrl(item, 1, 1)) + '"></iframe>';
+    modal.innerHTML = '<div class="legacy-modal-head"><strong>' + esc(item.title) + '</strong><button class="legacy-close" type="button">Voltar ao catálogo</button></div><div class="legacy-source">Fonte <select id="legacy-source"><option value="' + defaultSource + '">Automática · ' + (defaultSource === 'vidrift' ? 'VidRift' : 'ReDeFlix') + '</option><option value="redeflix">ReDeFlix</option><option value="vidrift">VidRift</option><option value="watchplay">WatchPlay</option></select><button class="legacy-source-button" type="button">Trocar fonte</button><span> · toque em ▶ dentro do player</span></div>' + seriesControls + '<iframe class="legacy-frame" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" src="' + esc(playerUrl(item, 1, 1, defaultSource)) + '"></iframe>';
     modal.getElementsByTagName('button')[0].onclick = function () { if (modal.parentNode) modal.parentNode.removeChild(modal); };
+    modal.getElementsByClassName('legacy-source-button')[0].onclick = function () {
+      var source = modal.querySelector('#legacy-source').value;
+      var season = item.type === 'movie' ? 1 : (Number(modal.querySelector('#legacy-season').value) || 1);
+      var episode = item.type === 'movie' ? 1 : (Number(modal.querySelector('#legacy-episode-number').value) || 1);
+      modal.getElementsByTagName('iframe')[0].src = playerUrl(item, season, episode, source);
+    };
     if (item.type !== 'movie') {
       var openButton = modal.getElementsByClassName('legacy-episode-button')[0];
       openButton.onclick = function () {
         var season = Number(modal.querySelector('#legacy-season').value) || 1;
         var episode = Number(modal.querySelector('#legacy-episode-number').value) || 1;
-        modal.getElementsByTagName('iframe')[0].src = playerUrl(item, season, episode);
+        var source = modal.querySelector('#legacy-source').value;
+        modal.getElementsByTagName('iframe')[0].src = playerUrl(item, season, episode, source);
       };
     }
     document.body.appendChild(modal);
