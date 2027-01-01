@@ -32,7 +32,7 @@
   var channelsLoaded = false;
   var channelsLoading = false;
   var playerHost = 'https://redeflixapi.autos';
-  var vidRiftFirst = { 224377: true, 336108: true };
+  var watchPlayFirst = { 224377: true, 336108: true };
   var activeView = 'all';
   var activeQuery = '';
   var sortMode = 'catalog';
@@ -61,7 +61,7 @@
   }
   function playerUrl(item, season, episode, provider) {
     var isSeries = item.type !== 'movie';
-    var source = provider || (vidRiftFirst[item.id] ? 'vidrift' : 'redeflix');
+    var source = provider || (watchPlayFirst[item.id] ? 'watchplay' : 'redeflix');
     if (source === 'vidrift') return 'https://embed.vidrift.net/embed/' + (isSeries ? 'tv' : 'movie') + '/' + item.id + (isSeries ? '/' + (season || 1) + '/' + (episode || 1) : '');
     if (source === 'watchplay') return 'https://v2.watchplay.shop/' + (isSeries ? 'tvshow' : 'movie') + '/' + item.id + (isSeries ? '/' + (season || 1) + '/' + (episode || 1) : '');
     return playerHost + '/' + (isSeries ? 'serie' : 'filme') + '/' + item.id + (isSeries ? '/' + (season || 1) + '/' + (episode || 1) : '');
@@ -81,9 +81,9 @@
   function showPlayer(item) {
     var modal = document.createElement('div');
     var seriesControls = item.type !== 'movie' ? '<div class="legacy-episode">Temporada <input id="legacy-season" type="number" min="1" value="1"> Episódio <input id="legacy-episode-number" type="number" min="1" value="1"> <button class="legacy-episode-button" type="button">Abrir episódio</button></div>' : '';
-    var defaultSource = vidRiftFirst[item.id] ? 'vidrift' : 'redeflix';
+    var defaultSource = watchPlayFirst[item.id] ? 'watchplay' : 'redeflix';
     modal.className = 'legacy-modal';
-    modal.innerHTML = '<div class="legacy-modal-head"><strong>' + esc(item.title) + '</strong><button class="legacy-close" type="button">Voltar ao catálogo</button></div><div class="legacy-source">Fonte <select id="legacy-source"><option value="' + defaultSource + '">Automática · ' + (defaultSource === 'vidrift' ? 'VidRift' : 'ReDeFlix') + '</option><option value="redeflix">ReDeFlix</option><option value="vidrift">VidRift</option><option value="watchplay">WatchPlay</option></select><button class="legacy-source-button" type="button">Trocar fonte</button><span> · toque em ▶ dentro do player</span></div>' + seriesControls + '<iframe class="legacy-frame" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" src="' + esc(playerUrl(item, 1, 1, defaultSource)) + '"></iframe>';
+    modal.innerHTML = '<div class="legacy-modal-head"><strong>' + esc(item.title) + '</strong><button class="legacy-close" type="button">Voltar ao catálogo</button></div><div class="legacy-source">Fonte <select id="legacy-source"><option value="' + defaultSource + '">Automática · ' + (defaultSource === 'watchplay' ? 'WatchPlay (Safari)' : 'ReDeFlix') + '</option><option value="redeflix">ReDeFlix</option><option value="watchplay">WatchPlay (Safari)</option><option value="vidrift">VidRift</option></select><button class="legacy-source-button" type="button">Trocar fonte</button><span> · toque em ▶ dentro do player</span></div>' + seriesControls + '<iframe class="legacy-frame" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" src="' + esc(playerUrl(item, 1, 1, defaultSource)) + '"></iframe>';
     modal.getElementsByTagName('button')[0].onclick = function () { if (modal.parentNode) modal.parentNode.removeChild(modal); };
     modal.getElementsByClassName('legacy-source-button')[0].onclick = function () {
       var source = modal.querySelector('#legacy-source').value;
