@@ -92,10 +92,23 @@
     ensureDonationNotice();
   }
 
-  document.addEventListener('DOMContentLoaded', repair, { once: true });
+  // React changes the catalog tree frequently while images/providers load. A
+  // direct MutationObserver callback plus a permanent interval made older
+  // phones spend the whole frame budget rescanning the page, which looked like
+  // a frozen screen. Coalesce all changes into one small pass instead.
+  var repairScheduled = false;
+  function scheduleRepair() {
+    if (repairScheduled) return;
+    repairScheduled = true;
+    window.setTimeout(function () {
+      repairScheduled = false;
+      repair();
+    }, 120);
+  }
+
+  document.addEventListener('DOMContentLoaded', scheduleRepair, { once: true });
   repair();
-  window.setInterval(repair, 1200);
-  new MutationObserver(repair).observe(document.documentElement, {
+  new MutationObserver(scheduleRepair).observe(document.documentElement, {
     childList: true,
     subtree: true
   });
