@@ -2,7 +2,7 @@
   'use strict';
   const key = '3e22623c-1bd2-49d4-b3aa-fd81922987e1';
   const pixCopyPaste = '00020126580014br.gov.bcb.pix01363e22623c-1bd2-49d4-b3aa-fd81922987e15204000053039865802BR5915Henzo Rodrigues6005ZIEZO62070503***6304151A';
-  const seenKey = 'ziezo.stream.apoio-pix.v1';
+  const seenKey = 'ziezo.stream.apoio-pix.v2';
   const root = document.getElementById('root');
   if (!root) return;
   let banner, shortcut, tvButton, tvPanel, observed, seen = false, queued = false;
