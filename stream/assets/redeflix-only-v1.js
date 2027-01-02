@@ -19,7 +19,7 @@
   document.head.appendChild(iosStyle);
 
   var HOST = 'redeflixapi.autos';
-  var preferred = new Map();
+  var preferred = new WeakMap();
   var fallback = null;
 
   function url(value) { try { return new URL(String(value || ''), location.href); } catch (_) { return null; } }
@@ -57,8 +57,8 @@
       ReDeFlix: 'https://' + HOST + (tv ? '/serie/' : '/filme/') + suffix,
       VidRift: 'https://embed.vidrift.net/embed/' + info.type + '/' + suffix
     };
-    var special = tv ? ['224377','336108','259909'].includes(info.tmdb) : ['1003596','18785'].includes(info.tmdb);
-    var providerName = preferred.get(key) || (special ? 'VidRift' : 'ReDeFlix');
+    var selected = preferred.get(container);
+    var providerName = selected && selected.key === key ? selected.name : 'ReDeFlix';
     var target = sources[providerName];
     var access = container.querySelector('.embed-access');
     var previous = repairCache.get(container);
@@ -94,7 +94,7 @@
     var other = providerName === 'VidRift' ? 'ReDeFlix' : 'VidRift';
     button.textContent = 'Trocar para ' + other;
     button.onclick = function () {
-      preferred.set(key, other);
+      preferred.set(container, {key: key, name: other});
       repair(container);
     };
   }
