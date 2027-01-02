@@ -199,7 +199,7 @@ var n = (e) => e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(),
 function o(e = !1) {
 	if (i && !e) return Promise.resolve(i);
 	if (a) return a;
-	let t = new URL("catalog/embedmovies.json", new URL(".", location.href));
+	let t = new URL("catalog/embedmovies.json?v=union1", new URL(".", location.href));
 	e && t.searchParams.set("v", String(Date.now()));
 	let n = new AbortController(), r = setTimeout(() => n.abort(), 2e4);
 	return a = fetch(t, {
@@ -271,7 +271,7 @@ function c({ view: a, query: c, kids: l, onSelect: u, onSave: d, saved: f, user:
 	if (_ === "tmdb" || _ === "auto" && y && !N.length && g.trim() && p) return __ReactRuntime.createElement(__ReactRuntime.Fragment, null, __ReactRuntime.createElement("button", {
 		className: "secondary",
 		onClick: () => v("provider")
-	}, "Voltar ao catálogo EmbedMovies"), __ReactRuntime.createElement(__OriginalTMDBBrowse, {
+	}, "Voltar ao catálogo ZIEZO"), __ReactRuntime.createElement(__OriginalTMDBBrowse, {
 		view: a,
 		query: g,
 		kids: l,
@@ -282,7 +282,7 @@ function c({ view: a, query: c, kids: l, onSelect: u, onSave: d, saved: f, user:
 		onAuthRequest: m || (() => {})
 	}));
 	let P = N.slice(0, j).map(s);
-	return __ReactRuntime.createElement("div", { className: "provider-catalog" }, __ReactRuntime.createElement("div", { className: "browse-filters" }, __ReactRuntime.createElement("div", null, __ReactRuntime.createElement("strong", null, y ? `${N.length.toLocaleString("pt-BR")} títulos` : "Catálogo EmbedMovies"), __ReactRuntime.createElement("small", null, "Filmes, séries, animes e doramas")), __ReactRuntime.createElement("div", null, __ReactRuntime.createElement("select", {
+	return __ReactRuntime.createElement("div", { className: "provider-catalog" }, __ReactRuntime.createElement("div", { className: "browse-filters" }, __ReactRuntime.createElement("div", null, __ReactRuntime.createElement("strong", null, y ? `${N.length.toLocaleString("pt-BR")} títulos` : "Catálogo ZIEZO"), __ReactRuntime.createElement("small", null, "Filmes, séries, animes e doramas")), __ReactRuntime.createElement("div", null, __ReactRuntime.createElement("select", {
 		"aria-label": "Categoria do catálogo",
 		value: D,
 		onChange: (e) => O(e.target.value)
@@ -315,7 +315,7 @@ function c({ view: a, query: c, kids: l, onSelect: u, onSave: d, saved: f, user:
 			className: "cover-button",
 			"aria-label": `Ver detalhes de ${t.title}`,
 			onClick: () => h(t)
-		}, __ReactRuntime.createElement("img", {
+		}, t.poster === "/stream/icons/icon-512.png" ? __ReactRuntime.createElement("span", {style:{display:"grid",placeItems:"center",height:"100%",padding:"10%",background:"linear-gradient(145deg,#282637,#101016)",color:"#efdfbc",overflowWrap:"anywhere",fontWeight:700}},t.title) : __ReactRuntime.createElement("img", {
 			src: t.poster,
 			alt: t.title,
 			loading: "lazy",
