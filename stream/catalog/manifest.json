@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-31T17:46:38.093Z",
-  "source": "https://embedmovies.org/filmes",
-  "total": 25085,
+  "updatedAt": "2027-01-02T00:35:53.508Z",
+  "source": "EmbedMovies + ReDeFlix + TMDB",
+  "total": 36177,
   "counts": {
     "movie": {
       "reported": 17500,
@@ -24,5 +24,21 @@
       "received": 550
     }
   },
-  "excluded": 76
+  "excluded": 76,
+  "redeflix": {
+    "movie": {
+      "listed": 20779,
+      "overlap": 12259,
+      "added": 8385,
+      "unresolvedOrExcluded": 135
+    },
+    "tv": {
+      "listed": 6854,
+      "overlap": 4139,
+      "added": 2706,
+      "unresolvedOrExcluded": 9
+    }
+  },
+  "seriesSnapshot": "2026-12-28T01:17:06Z",
+  "featuredAdded": 1
 }

@@ -939,10 +939,10 @@
         var d = new Date(c.updatedAt);
         if (!isNaN(d.getTime())) { try { when = ' · atualizado em ' + d.toLocaleDateString('pt-BR'); } catch (e) {} }
       }
-      setStat('movies', fmt(c.movie), 'Filmes disponíveis', 'Catálogo EmbedMovies' + when);
+      setStat('movies', fmt(c.movie), 'Filmes no catálogo', 'Catálogo ZIEZO' + when);
       setStat('series', fmt(c.tv + c.anime), 'Séries & Animes', fmt(c.tv) + ' séries + ' + fmt(c.anime) + ' animes');
-      setStat('doramas', fmt(c.dorama), 'Doramas', 'Catálogo EmbedMovies' + when);
-      setStat('total', fmt(c.total), 'Títulos no catálogo', 'Catálogo EmbedMovies' + when);
+      setStat('doramas', fmt(c.dorama), 'Doramas', 'Catálogo ZIEZO' + when);
+      setStat('total', fmt(c.total), 'Títulos no catálogo', 'Catálogo ZIEZO' + when);
       return;
     }
     // Honest fallback while (or if) the catalog JSON is not available: count what is rendered.
@@ -958,12 +958,12 @@
   function catalogUrls() {
     var out = [];
     function add(u) { if (u && out.indexOf(u) === -1) out.push(u); }
-    try { add(new URL('catalog/embedmovies.json', new URL('.', location.href)).href); } catch (e) {}
+    try { add(new URL('catalog/embedmovies.json?v=union1', new URL('.', location.href)).href); } catch (e) {}
     try {
       var scripts = document.querySelectorAll('script[src]');
       for (var i = 0; i < scripts.length; i++) {
         var src = scripts[i].src || '';
-        if (src.indexOf('redeflix-catalog') !== -1) { add(new URL('../catalog/embedmovies.json', src).href); break; }
+        if (src.indexOf('redeflix-catalog') !== -1) { add(new URL('../catalog/embedmovies.json?v=union1', src).href); break; }
       }
     } catch (e2) {}
     return out;
