@@ -78,6 +78,9 @@
     var eyebrowText = 'PLAYER ZIEZO · ' + providerName.toUpperCase();
     if (eyebrow && eyebrow.textContent !== eyebrowText) eyebrow.textContent = eyebrowText;
     if (!access) return;
+    access.querySelectorAll('button.secondary').forEach(function (control) {
+      if (/episódio|temporada/i.test(control.textContent)) control.setAttribute('data-rf-keep', '1');
+    });
     access.querySelectorAll('.player-lock-note').forEach(function(node){ node.remove(); });
     var note = container.querySelector('.embed-notes p');
     if (note) note.textContent = 'Se o vídeo ficar em 0:00, tente a outra fonte. O áudio depende do provedor.';
